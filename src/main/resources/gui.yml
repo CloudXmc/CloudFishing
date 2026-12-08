@@ -1,0 +1,105 @@
+# 钓鱼箱子GUI；白玻璃边框内容与服主menu目录原文一致。
+# 本配置由CloudFishing读取，不需要PlayerMenu；不执行任意控制台命令。
+# 页面固定54格，点击背包鱼后等待3秒估价；每次仅出售1条，顶部仅展示副本。
+title: '鱼获估价回收'
+# 确认状态名称预留，页面内按钮切换确认。
+confirm-title: '确认鱼获回收'
+# 白玻璃边框严格保留原name/lore，不修改标点、颜色或用词。
+border:
+  # 原版材质ID。
+  material: WHITE_STAINED_GLASS_PANE
+  # 用户原name逐字。
+  name: '§e✧ 闪闪发光的边框 ✧'
+  # 用户原Lore逐字。
+  lore:
+    - '§7嘿嘿嘿～'
+    - '§7戳我干嘛呀小坏蛋～'
+# estimate按钮；遵循灰色说明、青色重点、空行分段的菜单风格。
+estimate:
+  # 按钮材质。
+  material: PAPER
+  # MiniMessage显示名。
+  name: '<aqua><bold>鱼获估价</bold></aqua>'
+  # 支持amount/price/balance占位符。
+  lore:
+    - ''
+    - '<gray>▪ <aqua>已选鱼获</aqua> <dark_gray>»</dark_gray> <white><amount></white> 条</gray>'
+    - '<gray>▪ <aqua>预计收益</aqua> <dark_gray>»</dark_gray> <white><price></white> 金币</gray>'
+    - '<gray>▪ <aqua>金币余额</aqua> <dark_gray>»</dark_gray> <white><balance></white></gray>'
+    - ''
+    - '<dark_gray>每次回收1条，切换鱼获重新估价</dark_gray>'
+# 估价期间按钮；seconds为剩余整数秒（1～3），此时不能出售。
+estimating:
+  # 原版材质ID。
+  material: CLOCK
+  # MiniMessage显示名。
+  name: '<#89dceb>估价中 · <seconds>秒</#89dceb>'
+  # 倒计时期间隐藏报价，不扣除鱼获。
+  lore:
+    - ''
+    - '<gray>正在评估这条鱼的价值</gray>'
+    - '<dark_gray>估价完成后即可回收，每次1条</dark_gray>'
+# sell按钮；遵循灰色说明、青色重点、空行分段的菜单风格。
+sell:
+  # 按钮材质。
+  material: EMERALD
+  # MiniMessage显示名。
+  name: '<green><bold>回收鱼获</bold></green>'
+  # 支持amount/price/balance占位符。
+  lore:
+    - ''
+    - '<gray>仅回收选中鱼获中的1条</gray>'
+    - '<gray>预计获得 <gold><price></gold> 金币</gray>'
+    - ''
+    - '<green>➥ 点击确认</green>'
+# confirm按钮；遵循灰色说明、青色重点、空行分段的菜单风格。
+confirm:
+  # 按钮材质。
+  material: LIME_DYE
+  # MiniMessage显示名。
+  name: '<green><bold>确认回收</bold></green>'
+  # 支持amount/price/balance占位符。
+  lore:
+    - ''
+    - '<gray>回收 <white><amount></white> 条鱼</gray>'
+    - '<gray>获得 <gold><price></gold> 金币</gray>'
+    - '<dark_gray>报价30秒内有效，回收无法撤销</dark_gray>'
+    - ''
+    - '<green>➥ 再次点击回收</green>'
+# close按钮；遵循灰色说明、青色重点、空行分段的菜单风格。
+close:
+  # 按钮材质。
+  material: BARRIER
+  # MiniMessage显示名。
+  name: '<red><bold>关闭界面</bold></red>'
+  # 支持amount/price/balance占位符。
+  lore:
+    - ''
+    - '<gray>关闭前不扣鱼</gray>'
+    - ''
+    - '<red>➥ 点击关闭</red>'
+# back按钮；遵循灰色说明、青色重点、空行分段的菜单风格。
+back:
+  # 按钮材质。
+  material: ARROW
+  # MiniMessage显示名。
+  name: '<aqua><bold>返回估价</bold></aqua>'
+  # 支持amount/price/balance占位符。
+  lore:
+    - ''
+    - '<gray>继续选择鱼获</gray>'
+    - ''
+    - '<aqua>➥ 点击返回</aqua>'
+# empty按钮；遵循灰色说明、青色重点、空行分段的菜单风格。
+empty:
+  # 按钮材质。
+  material: COD
+  # MiniMessage显示名。
+  name: '<aqua><bold>放入鱼获</bold></aqua>'
+  # 支持amount/price/balance占位符。
+  lore:
+    - ''
+    - '<gray>点击背包鱼获，等待3秒估价</gray>'
+    - '<dark_gray>仅回收真实钓获</dark_gray>'
+    - ''
+    - '<aqua>➥ 点击鱼获估价</aqua>'

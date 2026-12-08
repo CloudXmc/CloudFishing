@@ -1,0 +1,14 @@
+package org.cloudxmc.fishing.model;
+
+import org.cloudxmc.fishing.config.FishingSettings.Fish;
+import java.util.List;
+
+public final class FishingMath {
+    private FishingMath(){}
+    public static double chance(double bait,double bonus,double maximum){return Math.max(0,Math.min(maximum,bait+bonus));}
+    public static Fish choose(List<Fish> fish,double random){long sum=fish.stream().mapToLong(Fish::weight).sum();double draw=Math.min(Math.nextDown(1.0),Math.max(0,random))*sum;
+        for(Fish f:fish){draw-=f.weight();if(draw<0)return f;}return fish.getLast();}
+    public static double value(double kg,int stars,double base){if(!Double.isFinite(kg)||kg<=0||kg>10000||stars<1||stars>5)return 0;
+        return Math.round(Math.min(100000000,kg*base*(.6+stars*.2))*100)/100.0;}
+    public static int consume(int remaining){if(remaining<1||remaining>100)throw new IllegalArgumentException("uses");return remaining-1;}
+}

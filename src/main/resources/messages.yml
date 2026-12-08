@@ -1,0 +1,188 @@
+# 全部MiniMessage文本，不使用硬编码玩家文案；占位符由插件替换。
+prefix: '<#555555>[<#89dceb>钓鱼系统</#89dceb>]</#555555> '
+# 玩家与权限。
+only-player: '<red>请在游戏内执行。</red>'
+no-permission: '<red>你没有权限。</red>'
+help: '<#cdd6f4>/cf info | cancel | sell | give | bait | reload</#cdd6f4>'
+no-rod: '<yellow>请手持特殊鱼竿。</yellow>'
+info: '<#89dceb><rod></#89dceb> <#cdd6f4>耐久 <uses>/100 · 加成 +<bonus>%</#cdd6f4>'
+# 抛竿检查。
+no-bait: '<#f9e2af>请将鱼饵放在副手。</#f9e2af>'
+disabled: '<#f9e2af>钓鱼暂未开放。</#f9e2af>'
+overworld-only: '<#f9e2af>请在主世界钓鱼。</#f9e2af>'
+busy: '<#f9e2af>请先结束本次钓鱼。</#f9e2af>'
+capacity: '<#f9e2af>钓鱼人数已满。</#f9e2af>'
+changed: '<#f9e2af>物品已变更，抛竿取消。</#f9e2af>'
+missing-item: '<#f38ba8>物品未加载：<id></#f38ba8>'
+missing-assets-log: '<yellow>CE缺少 <count> 个配置物品，示例：<id>。请安装鱼类和鱼竿资源包。</yellow>'
+# 游戏结束。
+cancelled: '<#cdd6f4>已收竿。</#cdd6f4>'
+escaped: '<#f9e2af>鱼逃走了。</#f9e2af>'
+timeout: '<#f9e2af>超时，鱼逃走了。</#f9e2af>'
+line-broken: '<#f38ba8>张力过高，断线了。</#f38ba8>'
+bait-failed: '<#f9e2af>鱼脱钩了。</#f9e2af>'
+caught: '<#a6e3a1>钓获 <fish> ×1</#a6e3a1>'
+rod-broken: '<#f38ba8>鱼竿已损坏。</#f38ba8>'
+full: '<#f9e2af>背包已满，未领取鱼获。</#f9e2af>'
+# 管理命令。
+unknown-type: '<#f38ba8>类型有误，请按 Tab 查看。</#f38ba8>'
+offline: '<yellow>该玩家不在线。</yellow>'
+given: '<#a6e3a1>已发放 <rod>。</#a6e3a1>'
+reload-start: '<#cdd6f4>正在重载……</#cdd6f4>'
+reload-busy: '<yellow>配置正在重载。</yellow>'
+reload-ok: '<#a6e3a1>重载完成。</#a6e3a1>'
+reload-failed: '<#f38ba8>重载失败：<reason></#f38ba8>'
+startup-failed: '<red>钓鱼插件配置加载失败：<reason></red>'
+# 动作栏。条形与指针是可信MiniMessage样式，其余占位符纯文本。
+waiting: '<#cdd6f4>等待咬钩 · <bait> · <chance>%</#cdd6f4>'
+game: '<aqua><mode></aqua> <progress_bar> <progress>% · <signal>'
+signals:
+  # 手竿/海钓竿张力条。
+  tension: '<gray>张力</gray> <tension_bar> <tension>% <hint>'
+  # 路亚阶段。
+  lure-pull: '<yellow>右键抽动</yellow>'
+  lure-pause: '<green>停顿诱鱼</green>'
+  # 海钓的不同阶段。
+  surf-pull: '<#a6e3a1>潜行收线</#a6e3a1>'
+  surf-release: '<#f38ba8>松手放线</#f38ba8>'
+  # 手竿。
+  pole: '<#cdd6f4>潜行拉，松手放</#cdd6f4>'
+  # 矶钓和飞蝇。
+  iso: '<yellow>漂讯</yellow> <cursor_bar> <gray>金色区右键</gray>'
+  fly: '<light_purple>节拍</light_purple> <cursor_bar> <gray>金色区右键</gray>'
+  # 进度完成后真实抬头收鱼，不强制修改视角。
+  landing: '<#f9e2af>抬头收鱼！</#f9e2af>'
+  # 时机玩法的右键提示。
+  timing: '<#f9e2af>金色区右键</#f9e2af>'
+  # 文字回退显示动态目标区，不显示固定中心。
+  random-target: '<yellow>指针 <cursor>% · 目标 <target>% ±<width>%</yellow>'
+modes:
+  # 五类操作名称。
+  lure: '路亚·抽停'
+  pole: '手竿·收杆'
+  iso: '矶钓·漂讯'
+  surf: '海钓·搏鱼'
+  fly: '飞蝇·节拍'
+
+# 鱼类Lore严格两行；第一行星级，第二行重量长度，不加其他说明。
+fish-lore:
+  # 例⭑⭑⭑⭑⭑。
+  stars: '<!i><yellow><stars></yellow>'
+  # 自动量纲，例如500g 25cm、1.2kg 1.5m、1g 5mm；不手动追加单位。
+  size: '<!i><gray><weight_display> <length_display></gray>'
+# 仅神话和传说调用，其他档位即使5星也不公告。
+catch-broadcast: '<#89dceb><player></#89dceb><#cdd6f4> 使用<#f9e2af><rod></#f9e2af>，钓获了<#89dceb><fish></#89dceb> <#a6e3a1><weight_display></#a6e3a1>！</#cdd6f4>'
+# 饵料发放。
+bait-given: '<#a6e3a1>已发放 <bait>。</#a6e3a1>'
+# 回收界面提示；边框原文在gui.yml。
+sale:
+  # CE样品鱼没有签名，不能回收。
+  invalid: '<#f9e2af>仅回收真实钓获的鱼。</#f9e2af>'
+  # 每次只估价并出售1条，切换背包槽位会重新估价；不托管原物品。
+  limit: '<#f9e2af>每次回收1条。</#f9e2af>'
+  # 空选择。
+  empty: '<#f9e2af>点击背包鱼获加入。</#f9e2af>'
+  # 快照或报价30秒过期。
+  changed: '<#f9e2af>报价已失效，请重选。</#f9e2af>'
+  # 缺少Vault经济前置时仍可估价。
+  no-economy: '<#f9e2af>经济未就绪，仅可估价。</#f9e2af>'
+  # 0金额不出售。
+  zero: '<#f9e2af>鱼获暂无回收价。</#f9e2af>'
+  # Vault明确失败后原物品恢复。
+  failed: '<#f38ba8>回收失败，鱼已保留。</#f38ba8>'
+  # 经济提供者抛异常：禁止自动返鱼，以免已经到账后重复获利；日志保留恢复数据。
+  uncertain: '<#f38ba8>交易异常，请联系管理员：<transaction></#f38ba8>'
+  # 成功反馈。
+  sold: '<#a6e3a1>回收 <amount> 条，获得 <price> 金币。</#a6e3a1>'
+
+# 咬钩时只提示一次；HUD绿色上箭头=收线，红色暂停=放线，金色区=右键，白色上箭头=抬头。
+instructions:
+  # 路亚每次停顿时长独立变化，按绿色箭头抽动。
+  lure: '<#89dceb>路亚</#89dceb><#cdd6f4>：绿灯右键，红灯停；满格抬头。</#cdd6f4>'
+  # 手竿也会出现随机挣扎。
+  pole: '<#89dceb>手竿</#89dceb><#cdd6f4>：绿灯潜行，红灯松手；满格抬头。</#cdd6f4>'
+  # 金色区每轮变化。
+  iso: '<#89dceb>矶钓</#89dceb><#cdd6f4>：金色区右键；满格抬头。</#cdd6f4>'
+  # 海钓冲刺和停顿长度均随机。
+  surf: '<#89dceb>海钓</#89dceb><#cdd6f4>：绿灯潜行，红灯松手；满格抬头。</#cdd6f4>'
+  # 飞蝇速度和目标均变化。
+  fly: '<#89dceb>飞蝇</#89dceb><#cdd6f4>：金色区右键；满格抬头。</#cdd6f4>'
+
+# 公屏里程碑保存到history，重启不会重复首次；同一次钓获只发送优先级最高的一条。
+milestones:
+  # 玩家第一次真实领取鱼获；首次被取消或背包满不计。
+  first-catch: '<#a6e3a1>恭喜 <#89dceb><player></#89dceb> 使用<#f9e2af><rod></#f9e2af>，首次钓获<#89dceb><fish></#89dceb>！</#a6e3a1>'
+  # 已存在的全服同种鱼重量纪录被严格超过时公告；首次发现鱼种只建立基线。
+  record: '<#89dceb><player></#89dceb><#cdd6f4> 使用<#f9e2af><rod></#f9e2af>，钓获<#89dceb><fish></#89dceb> <#FFD700><weight_display></#FFD700>，刷新纪录！</#cdd6f4>'
+  # 次数单独播报一次；count是达成的档位，不包含失败和取消。
+  catch-count: '<#89dceb><player></#89dceb><#cdd6f4> 使用<#f9e2af><rod></#f9e2af>，钓获达<#FFD700><count>次</#FFD700>！</#cdd6f4>'
+  # 普通钓获/首钓悬浮详情；两种单位已完整包含，不追加kg/cm。
+  catch-details: '<#89dceb><player></#89dceb> <#cdd6f4>使用</#cdd6f4> <#f9e2af><rod></#f9e2af><newline><#89dceb><fish></#89dceb> <#f9e2af><stars></#f9e2af><newline><#a6e3a1><weight_display> · <length_display></#a6e3a1>'
+  # 纪录悬浮额外显示原纪录与原纪录持有者。
+  record-details: '<#89dceb><fish></#89dceb> <#f9e2af><stars></#f9e2af><newline><#a6e3a1>本次 <weight_display> · <length_display></#a6e3a1><newline><#cdd6f4>原纪录 <previous_weight_display> · <previous-player></#cdd6f4>'
+# 公屏统一灰色前缀，参考服主提供的Noir色板；不修改其他插件语言。
+public-prefix: '<#555555>[<#89dceb>钓鱼系统</#89dceb>]</#555555> '
+# 公告鱼竿名=档位名称+类型名称，取当前会话快照；例钻石路亚竿。
+rods:
+  # 五种类型，名称可自由修改。
+  types:
+    # 路亚。
+    lure: 路亚竿
+    # 手竿。
+    pole: 手竿
+    # 矶钓。
+    iso: 矶钓竿
+    # 海钓。
+    surf: 海钓竿
+    # 飞蝇。
+    fly: 飞蝇竿
+  # 五档名称，不按玩家临时改名识别。
+  tiers:
+    # 铂金。
+    platinum: 铂金
+    # 黄金。
+    gold: 黄金
+    # 钻石。
+    diamond: 钻石
+    # 合金。
+    alloy: 合金
+    # 水晶。
+    crystal: 水晶
+
+# 鱼竿专用Lore；PDC保存真实数值，仅更新插件标记行，不覆盖其他Lore。
+rod-lore:
+  # uses剩余耐久0～100，maximum初始上限100。
+  durability: '<!i><#cdd6f4>耐久 <#89dceb><uses></#89dceb><#555555>/<maximum></#555555></#cdd6f4>'
+
+# 随机途中变招，准星下方/文字HUD使用；资源字体显示相同提示。
+encounters:
+  # 鱼跃时抬头。
+  '0': '<font:cloudx_fishing:prompt_small><#89dceb>鱼跃！抬头提竿 ↑</#89dceb></font>'
+  # 回游时松开潜行。
+  '1': '<font:cloudx_fishing:prompt_small><#a6e3a1>回游！松手放线</#a6e3a1></font>'
+  # 侧冲时右键一次。
+  '2': '<font:cloudx_fishing:prompt_small><#f9e2af>侧冲！右键抽竿</#f9e2af></font>'
+  # 退后约0.22格，不能只发送按键而不移动。
+  '3': '<font:cloudx_fishing:prompt_small><#89dceb>后退拉鱼！向后走 ↓</#89dceb></font>'
+  # 左右摆头两次解除横向约束，窗口最多2秒。
+  '4': '<font:cloudx_fishing:prompt_small><#f38ba8>被反拉！左右摆头挣脱 ↔</#f38ba8></font>'
+# 操作提示用独立小字体，位于准星下方；caught奖励保留原版大字。
+prompts:
+  # 等待由插件控制，不依赖原版BITE。
+  waiting: '<font:cloudx_fishing:prompt_small><#89dceb>等待鱼讯…</#89dceb></font>'
+  # 五种鱼竿的常规操作。
+  lure: '<font:cloudx_fishing:prompt_small><#a6e3a1>绿灯右键 · 红灯停手</#a6e3a1></font>'
+  pole: '<font:cloudx_fishing:prompt_small><#a6e3a1>潜行收线 · 松手降温</#a6e3a1></font>'
+  iso: '<font:cloudx_fishing:prompt_small><#f9e2af>指针进金色区时右键</#f9e2af></font>'
+  surf: '<font:cloudx_fishing:prompt_small><#a6e3a1>平稳收线 · 冲刺放线</#a6e3a1></font>'
+  fly: '<font:cloudx_fishing:prompt_small><#f9e2af>看准节拍 · 金色区右键</#f9e2af></font>'
+  # 结束阶段与结果。
+  landing: '<font:cloudx_fishing:prompt_small><#f9e2af>抬头收鱼 ↑</#f9e2af></font>'
+  caught: '<#a6e3a1>钓获 <fish>！</#a6e3a1>'
+  # 奖励副行：星级、自动单位重量与长度，最多两位小数，不额外追加单位。
+  reward-details: '<#f9e2af><stars></#f9e2af> <#555555>·</#555555> <#a6e3a1><weight_display></#a6e3a1> <#555555>·</#555555> <#89dceb><length_display></#89dceb>'
+  cancelled: '<font:cloudx_fishing:prompt_small><#cdd6f4>已收竿</#cdd6f4></font>'
+  escaped: '<font:cloudx_fishing:prompt_small><#f9e2af>鱼脱钩了</#f9e2af></font>'
+  timeout: '<font:cloudx_fishing:prompt_small><#f9e2af>鱼逃走了</#f9e2af></font>'
+  line-broken: '<font:cloudx_fishing:prompt_small><#f38ba8>张力过高，断线了</#f38ba8></font>'
+  changed: '<font:cloudx_fishing:prompt_small><#f9e2af>物品变化，已收竿</#f9e2af></font>'

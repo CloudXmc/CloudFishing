@@ -1,0 +1,152 @@
+# 特殊鱼竿白名单；普通鱼竿不受影响，不创建工作台配方。
+rods:
+  # 铂金·路亚竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_lure_platinum:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: lure
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: platinum
+  # 黄金·路亚竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_lure_gold:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: lure
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: gold
+  # 钻石·路亚竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_lure_diamond:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: lure
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: diamond
+  # 合金·路亚竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_lure_alloy:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: lure
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: alloy
+  # 水晶·路亚竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_lure_crystal:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: lure
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: crystal
+  # 铂金·手竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_pole_platinum:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: pole
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: platinum
+  # 黄金·手竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_pole_gold:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: pole
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: gold
+  # 钻石·手竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_pole_diamond:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: pole
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: diamond
+  # 合金·手竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_pole_alloy:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: pole
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: alloy
+  # 水晶·手竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_pole_crystal:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: pole
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: crystal
+  # 铂金·矶钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_iso_platinum:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: iso
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: platinum
+  # 黄金·矶钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_iso_gold:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: iso
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: gold
+  # 钻石·矶钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_iso_diamond:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: iso
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: diamond
+  # 合金·矶钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_iso_alloy:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: iso
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: alloy
+  # 水晶·矶钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_iso_crystal:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: iso
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: crystal
+  # 铂金·海钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_surf_platinum:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: surf
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: platinum
+  # 黄金·海钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_surf_gold:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: surf
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: gold
+  # 钻石·海钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_surf_diamond:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: surf
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: diamond
+  # 合金·海钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_surf_alloy:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: surf
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: alloy
+  # 水晶·海钓竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_surf_crystal:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: surf
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: crystal
+  # 铂金·飞蝇竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_fly_platinum:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: fly
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: platinum
+  # 黄金·飞蝇竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_fly_gold:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: fly
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: gold
+  # 钻石·飞蝇竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_fly_diamond:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: fly
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: diamond
+  # 合金·飞蝇竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_fly_alloy:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: fly
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: alloy
+  # 水晶·飞蝇竿，每把初始100次，默认0次后损坏。
+  cloudx_fishing:rod_fly_crystal:
+    # 操作类型：lure/pole/iso/surf/fly。
+    type: fly
+    # 档位：platinum/gold/diamond/alloy/crystal。
+    tier: crystal

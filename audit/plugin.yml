@@ -1,0 +1,10 @@
+# 仅隔离测试，不发布到正式服。
+name: FishingAudit
+version: 1.0.0
+main: FishingAudit
+api-version: '26.3'
+folia-supported: true
+depend: [CloudFishing]
+commands:
+  fa:
+    description: 隔离钓鱼测试

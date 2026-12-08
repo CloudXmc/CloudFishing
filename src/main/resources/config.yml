@@ -1,0 +1,442 @@
+# CloudFishing：只用白名单特殊竿，普通原版竿保留原钓获，但同样每竿需要副手特殊鱼饵。
+system:
+  # 是否启用自定义钓鱼；true/false。关闭后特殊竿也不启动游戏。
+  enabled: true
+  # 会话总上限，1～1024；防止共享表无界增长。
+  maximum-sessions: 256
+  # 整局最长秒数，10～60；含等待与小游戏，超时结束。
+  cast-timeout-seconds: 60
+  # 单局小游戏最长秒数，10～60。
+  game-timeout-seconds: 40
+  # 玩家离鱼钩最远距离，4～64格；换世界或超距结束。
+  maximum-distance: 32
+  # 实体循环间隔tick，1～10；Folia最少1tick。
+  tick-period: 2
+# 特殊竿从抛竿到钓获约10～60秒，仍需完成操作；原版竿保留原版流程。
+timing:
+  # 不早于这个秒数成功发奖，10～60，不大于整局超时。
+  minimum-catch-seconds: 10
+  # 随机等待咬钩最短秒数，1～40；原版接近阶段另需约1～3秒。
+  wait-minimum-seconds: 4
+  # 随机等待最长秒数，最短值～50；建议保留搏鱼时间。
+  wait-maximum-seconds: 28
+# 成功率以百分数配置；最终夹到0～100，不读取mcMMO。
+success:
+  # 最终成功率上限，0～100。
+  maximum-percent: 100
+  # 档位增加的百分点，0～100；小游戏完成后才独立抽取一次。
+  tier-bonus-percent:
+    # 铂金基础档。
+    platinum: 0
+    # 黄金。
+    gold: 5
+    # 钻石。
+    diamond: 10
+    # 合金。
+    alloy: 15
+    # 水晶。
+    crystal: 20
+# 鱼饵必须放在副手，不搜索背包；仅成功领取鱼获消耗1个。
+baits:
+  # 红蚯蚓；可调整概率，不修改CE物品说明。
+  bait_earthworm:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_earthworm
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 45
+    # 动作栏显示名。
+    display-name: '红蚯蚓'
+  # 面包虫；可调整概率，不修改CE物品说明。
+  bait_mealworm:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_mealworm
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 55
+    # 动作栏显示名。
+    display-name: '面包虫'
+  # 白蛆饵；可调整概率，不修改CE物品说明。
+  bait_maggot:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_maggot
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 50
+    # 动作栏显示名。
+    display-name: '白蛆饵'
+  # 甜玉米；可调整概率，不修改CE物品说明。
+  bait_corn:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_corn
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 45
+    # 动作栏显示名。
+    display-name: '甜玉米'
+  # 鲜虾饵；可调整概率，不修改CE物品说明。
+  bait_shrimp:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_shrimp
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 65
+    # 动作栏显示名。
+    display-name: '鲜虾饵'
+  # 鲜鱼条；可调整概率，不修改CE物品说明。
+  bait_fish_strip:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_fish_strip
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 70
+    # 动作栏显示名。
+    display-name: '鲜鱼条'
+  # 麦香面饵；可调整概率，不修改CE物品说明。
+  bait_wheat_dough:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_wheat_dough
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 50
+    # 动作栏显示名。
+    display-name: '麦香面饵'
+  # 磷虾颗粒；可调整概率，不修改CE物品说明。
+  bait_krill_pellet:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_krill_pellet
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 60
+    # 动作栏显示名。
+    display-name: '磷虾颗粒'
+  # 香甜丸饵；可调整概率，不修改CE物品说明。
+  bait_aroma_boilie:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_aroma_boilie
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 75
+    # 动作栏显示名。
+    display-name: '香甜丸饵'
+  # 旋转亮片；可调整概率，不修改CE物品说明。
+  bait_spinner:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_spinner
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 60
+    # 动作栏显示名。
+    display-name: '旋转亮片'
+  # 米诺拟饵；可调整概率，不修改CE物品说明。
+  bait_minnow:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_minnow
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 80
+    # 动作栏显示名。
+    display-name: '米诺拟饵'
+  # 羽毛飞蝇；可调整概率，不修改CE物品说明。
+  bait_feather_fly:
+    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    item-id: cloudx_fishing:bait_feather_fly
+    # 基础成功率，0～100；另加鱼竿档位百分点。
+    success-percent: 85
+    # 动作栏显示名。
+    display-name: '羽毛飞蝇'
+# 按鱼的等级调整操作难度；不改变饵料成功率。
+difficulty:
+  # 系数0.5～3；越大收杆慢、目标区小、张力更敏感。
+  common: 1.0
+  # 高级鱼。
+  advanced: 1.1
+  # 稀有鱼。
+  rare: 1.2
+  # 神话鱼。
+  mythic: 1.35
+  # 最难得鱼。
+  legendary: 1.5
+# 无直接鱼池的主世界群系使用河流池；可设空字符串禁用这些群系。
+fallback-biome: minecraft:river
+# 动作栏条形样式。
+actionbar:
+  # true用自定义字体动画，false回退文字；需要CE的cloudx_fishing_hud包。
+  font-hud: true
+  # 格数8～32。
+  segments: 16
+  # 一个进度单元，只能1～4字符。
+  filled: '■'
+  # 一个空单元，只能1～4字符。
+  empty: '□'
+
+# 音效仅当前玩家播放，全部动作独立配置；可统一关闭。
+audio:
+  # true/false；不广播高频声音。
+  enabled: true
+  # key也可填minecraft原版声音ID；音高会在±0.035内轻微变化。
+  sounds:
+    # 抛竿挥线。
+    cast:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:cast
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.5
+      # 音高0.5～2。
+      pitch: 1
+    # 鱼钩首次入水。
+    water_entry:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:water_entry
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.35
+      # 音高0.5～2。
+      pitch: 1.1
+    # 等待时低音量水声，每4～7秒最多一次。
+    wait:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:wait
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.07
+      # 音高0.5～2。
+      pitch: 1
+    # 咬钩提示。
+    bite:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:bite
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.55
+      # 音高0.5～2。
+      pitch: 1.15
+    # 收线短节拍，最多每0.6秒一次。
+    reel:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:reel
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.22
+      # 音高0.5～2。
+      pitch: 1.3
+    # 路亚抽竿。
+    twitch:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:twitch
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.28
+      # 音高0.5～2。
+      pitch: 1.2
+    # 松手放线，至少间隔1秒。
+    release:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:release
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.2
+      # 音高0.5～2。
+      pitch: 1
+    # 鱼开始冲刺。
+    run:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:run
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.3
+      # 音高0.5～2。
+      pitch: 0.9
+    # 高张力警告，至少间隔1.5秒。
+    strain:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:strain
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.25
+      # 音高0.5～2。
+      pitch: 1.2
+    # 漂讯或节拍命中。
+    timing_hit:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:timing_hit
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.3
+      # 音高0.5～2。
+      pitch: 1.3
+    # 抽停或节拍失误。
+    timing_miss:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:timing_miss
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.24
+      # 音高0.5～2。
+      pitch: 0.9
+    # 收鱼进度经过25%、50%、75%。
+    progress:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:progress
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.18
+      # 音高0.5～2。
+      pitch: 1.35
+    # 进度完成，提示抬头提竿。
+    landing:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:landing
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.4
+      # 音高0.5～2。
+      pitch: 1.2
+    # 断线。
+    line_break:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:line_break
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.45
+      # 音高0.5～2。
+      pitch: 1.2
+    # 鱼脱钩或超时逃走。
+    escape:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:escape
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.35
+      # 音高0.5～2。
+      pitch: 0.85
+    # 主动取消或提前收杆。
+    retrieve:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:retrieve
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.25
+      # 音高0.5～2。
+      pitch: 1
+    # 收鱼成功。
+    catch_success:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:catch_success
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.4
+      # 音高0.5～2。
+      pitch: 1.1
+    # 仅神话和传说额外音效。
+    rare_catch:
+      # 声音资源ID，命名空间:路径。
+      key: cloudx_fishing:rare_catch
+      # 音量0～2；设0只关闭该动作。
+      volume: 0.45
+      # 音高0.5～2。
+      pitch: 1.25
+    # 鱼冲刺时渔轮快速出线，最多每0.5秒一次。
+    wheel_fast:
+      # CE中的声音事件ID。
+      key: cloudx_fishing:wheel_fast
+      # 音量0～2，0静音。
+      volume: 0.22
+      # 音高0.5～2。
+      pitch: 1.05
+    # 鱼线绷紧声，与高张力警告共用1.5秒冷却。
+    line_creak:
+      # CE中的声音事件ID。
+      key: cloudx_fishing:line_creak
+      # 音量0～2，0静音。
+      volume: 0.2
+      # 音高0.5～2。
+      pitch: 0.9
+# 星级是单条鱼的品相，与普通/高级/稀有/神话/传说分开；只有后两档公告。
+fish-quality:
+  # 最低品相星级，1～5。
+  minimum-stars: 1
+  # 最高品相星级，1～5且不小于minimum。
+  maximum-stars: 5
+# 同品质参考重量和长度；数字为随机生成范围，不代表现实物种统一体型。
+fish-size:
+  # common，供默认生成使用，可按服务器经济调整。
+  common:
+    # 最小重量kg，0.001～10000（0.001kg=1g）。
+    minimum-kg: 0.1
+    # 最大重量kg，不小于minimum。
+    maximum-kg: 2
+    # 最小长度cm，0.1～10000（0.1cm=1mm，10000cm=100m）。
+    minimum-cm: 5
+    # 最大长度cm，不小于minimum。
+    maximum-cm: 35
+  # advanced，供默认生成使用，可按服务器经济调整。
+  advanced:
+    # 最小重量kg，0.001～10000（0.001kg=1g）。
+    minimum-kg: 0.3
+    # 最大重量kg，不小于minimum。
+    maximum-kg: 5
+    # 最小长度cm，0.1～10000（0.1cm=1mm，10000cm=100m）。
+    minimum-cm: 10
+    # 最大长度cm，不小于minimum。
+    maximum-cm: 65
+  # rare，供默认生成使用，可按服务器经济调整。
+  rare:
+    # 最小重量kg，0.001～10000（0.001kg=1g）。
+    minimum-kg: 0.8
+    # 最大重量kg，不小于minimum。
+    maximum-kg: 12
+    # 最小长度cm，0.1～10000（0.1cm=1mm，10000cm=100m）。
+    minimum-cm: 15
+    # 最大长度cm，不小于minimum。
+    maximum-cm: 100
+  # mythic，供默认生成使用，可按服务器经济调整。
+  mythic:
+    # 最小重量kg，0.001～10000（0.001kg=1g）。
+    minimum-kg: 2
+    # 最大重量kg，不小于minimum。
+    maximum-kg: 30
+    # 最小长度cm，0.1～10000（0.1cm=1mm，10000cm=100m）。
+    minimum-cm: 25
+    # 最大长度cm，不小于minimum。
+    maximum-cm: 160
+  # 传说鱼长度上限100m；配置使用cm，Lore自动转换m/cm/mm。
+  legendary:
+    # 最小重量kg，0.001～10000（0.001kg=1g）。
+    minimum-kg: 4
+    # 最大重量kg，不小于minimum。
+    maximum-kg: 60
+    # 最小长度cm，0.1～10000（0.1cm=1mm，10000cm=100m）。
+    minimum-cm: 40
+    # 最大长度cm，不小于minimum。
+    maximum-cm: 10000
+# 单条鱼估价：星级50%、体重35%、长度15%；不按堆叠数量抬高单价。
+valuation:
+  # 每档最低与最高单价。全档最低10；普通～神话硬上限10000，传说硬上限100000。
+  price-ranges:
+    # 普通；越接近满星与最大体型，越接近上限。
+    common:
+      # 最低单价，10～该档最高上限。
+      minimum: 10
+      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      maximum: 100
+    # 高级；越接近满星与最大体型，越接近上限。
+    advanced:
+      # 最低单价，10～该档最高上限。
+      minimum: 60
+      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      maximum: 500
+    # 稀有；越接近满星与最大体型，越接近上限。
+    rare:
+      # 最低单价，10～该档最高上限。
+      minimum: 300
+      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      maximum: 2000
+    # 神话；越接近满星与最大体型，越接近上限。
+    mythic:
+      # 最低单价，10～该档最高上限。
+      minimum: 1500
+      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      maximum: 10000
+    # 最稀有传说；越接近满星与最大体型，越接近上限。
+    legendary:
+      # 最低单价，10～该档最高上限。
+      minimum: 10000
+      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      maximum: 100000
+
+# 次数公告按成功领取鱼获统计；首次、纪录与次数会持久化。
+announcements:
+  # 正整数档位，1～1000000000、最多64个，自动去重排序；[]关闭次数公告。
+  catch-count-milestones: [100, 500, 1000, 2000, 3000, 4000, 5000]
+
+# 每把鱼竿初始100耐久；每次有效抛竿独立抽取扣损，平均约1点。
+rod-durability:
+  # 键为扣损0～10点，值为非负权重0～1000000；至少一项正扣损有正权重。
+  loss-weights:
+    # 不扣耐久，默认25%。成功领取鱼获才消耗1个鱼饵。
+    '0': 25
+    # 扣1点，默认50%。
+    '1': 50
+    # 扣2点，默认25%；剩余不足时扣至0，当前局仍可完成。
+    '2': 25
+
+# 途中反拉只在安全地面生效；本插件不会传送玩家。
+interaction:
+  # true允许鱼反拉时水平轻推；障碍、悬崖、载具、飞行、非owner位置不拖动。
+  forward-drag: true
+  # true在反拉机会中短暂约束yaw，最多2秒；pitch可自由，左右摆头两次可提前解除。
+  camera-lock: true

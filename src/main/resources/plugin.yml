@@ -1,0 +1,35 @@
+# 插件名与CE资源包不同，运行时由Bukkit加载。
+name: CloudFishing
+# Gradle每次迭代更新。
+version: '${version}'
+# 标准Bukkit入口。
+main: org.cloudxmc.fishing.CloudFishingPlugin
+# 官方26.3下游API与Java25。
+api-version: '26.3'
+# 允许Folia加载；所有权审查与实测另见报告。
+folia-supported: true
+# CE提供特殊竿和鱼类构建，不打入插件。
+depend: [CraftEngine]
+# 估价可无经济运行，出售需要Vault和经济提供者。
+softdepend: [Vault]
+# 等世界准备好。
+load: POSTWORLD
+# 作者和组织。
+authors: [xWtree]
+website: https://github.com/CloudXmc
+description: 五类鱼竿动作栏小游戏、随机耐久与鱼获回收
+commands:
+  cloudfishing:
+    # 所有子命令均配套Tab补全。
+    description: 查看鱼竿次数、取消钓鱼或管理特殊鱼竿
+    aliases: [cf]
+    usage: /cf [info|cancel|sell|give <玩家> <类型> <档位>|bait <玩家> <鱼饵>|reload]
+permissions:
+  cloudfishing.use:
+    # 普通玩家可用特殊竿，原版竿不受影响。
+    default: true
+    description: 使用动作栏钓鱼
+  cloudfishing.admin:
+    # 发放竿和安全重载，仅OP。
+    default: op
+    description: 管理钓鱼插件
