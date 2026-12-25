@@ -70,14 +70,16 @@ def collect(jar):
 
 
 def contents(name, path):
-    # 安装包内 CE 资源位于 plugins 下，解压后图片和署名链接仍可离线打开。
+    if path.suffix not in {".md", ".txt"}:
+        return path.read_bytes()
+    # 仅统一随包文档的换行，避免 Git 检出设置改变压缩包校验值。
+    text = path.read_text(encoding="utf-8")
+    # CE 安装路径与仓库不同，解压后图片和署名链接也应能离线打开。
     if name == "README.md":
-        return path.read_text(encoding="utf-8").replace(
-            'src="resources/', 'src="plugins/CraftEngine/resources/').encode("utf-8")
-    if name == "docs/contributors.md":
-        return path.read_text(encoding="utf-8").replace(
-            "](../resources/", "](../plugins/CraftEngine/resources/").encode("utf-8")
-    return path.read_bytes()
+        text = text.replace('src="resources/', 'src="plugins/CraftEngine/resources/')
+    elif name == "docs/contributors.md":
+        text = text.replace("](../resources/", "](../plugins/CraftEngine/resources/")
+    return text.encode("utf-8")
 
 
 def main():
