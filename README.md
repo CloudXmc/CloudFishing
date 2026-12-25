@@ -68,8 +68,13 @@ python package_release.py
 
 首次安装将安装包内的 `plugins/` 合并到服务器，启动并等 CraftEngine 初始化完成后执行 `/ce reload all`。升级旧服请先读[备份与迁移步骤](docs/operations.md)，保留原来的签名密钥、图鉴和交易账本。
 
-## 作者与贡献
+## Contributors
 
-[xiaota888](https://github.com/xiaota888) 负责当前版本开发与本次重构。[xWtree](https://github.com/xWtree) 负责早期版本开发、源码迁移与初期文档整理。动作音效采用 rubberduck 发布的 CC0 素材。
+| 贡献者 | 主要贡献 |
+| --- | --- |
+| [xiaota888](https://github.com/xiaota888) | 当前版本开发与重构，负责钓鱼玩法、图鉴、生涯奖励、互动教程和批量卖鱼 |
+| [xWtree](https://github.com/xWtree) | 早期版本开发、源码迁移与初期文档整理 |
+
+动作音效采用 rubberduck 发布的 CC0 素材。
 
 [完整署名与许可](docs/contributors.md) · [参与贡献](docs/organization/CONTRIBUTING.zh-CN.md) · [仓库迁移记录](docs/organization/MIGRATION.md)

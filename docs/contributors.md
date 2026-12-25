@@ -2,11 +2,11 @@
 
 [CloudFishing](../README.md) 由 [CloudXmc](https://github.com/CloudXmc) 维护。本页根据项目署名、资源包清单和可核对的提交记录整理。历史快照导入前的贡献无法仅凭当前仓库的提交计数还原。
 
-## 插件作者
+## Contributors
 
-两位作者均列入 [插件署名](https://github.com/CloudXmc/CloudFishing/blob/main/src/main/resources/plugin.yml)。
+下列两位贡献者也在 [插件署名](https://github.com/CloudXmc/CloudFishing/blob/main/src/main/resources/plugin.yml) 中并列为作者。
 
-| 作者 | 工作 | 记录 |
+| 贡献者 | 主要贡献 | 记录 |
 | --- | --- | --- |
 | [xiaota888](https://github.com/xiaota888) | 当前版本开发与本次重构，负责玩法、菜单、图鉴、生涯奖励、教程与批量回收的设计和验证 | [图鉴](../resources/cloudx_fishing_atlas/pack.yml) · [隐藏鱼](../resources/cloudx_fishing_hidden/pack.yml) · [教程](../resources/cloudx_fishing_tutorial/pack.yml) |
 | [xWtree](https://github.com/xWtree) | 负责早期版本、源码快照导入及仓库文档整理。常规鱼、特殊竿、鱼饵和 HUD 资源沿用其与 CloudXmc 的署名 | [原始快照](https://github.com/CloudXmc/CloudFishing/commit/ce5da07e8bcf2fbc43120f14572cb8cc60170649) · [迁移整理](https://github.com/CloudXmc/CloudFishing/commit/e49868c8547cfd41e37476edb1d8ebca60b63c45) · [鱼类](../resources/cloudx_fishing/pack.yml) · [鱼竿](../resources/cloudx_fishing_rods/pack.yml) · [鱼饵](../resources/cloudx_fishing_baits/pack.yml) · [HUD](../resources/cloudx_fishing_hud/pack.yml) |
