@@ -2,11 +2,15 @@
 
 **把鱼竿抛进主世界的 40 片水域，收集 1,004 种鱼。** CloudFishing 是 [CloudXmc](https://github.com/CloudXmc) 的 Minecraft 钓鱼插件。服务端负责抛竿、搏鱼、发奖和交易。玩家接受 CraftEngine 下发的资源包即可游玩，无需安装客户端模组。
 
-**0.1.41** · Java 25 · Minecraft 26.3 · CraftEngine 26.9.2
+**插件作者**　[xiaota888](https://github.com/xiaota888) · [xWtree](https://github.com/xWtree)
+
+**0.1.42** · Java 25 · Minecraft 26.3 · CraftEngine 26.9.2
 
 [更新日志](CHANGELOG.md) · [安装与升级](docs/operations.md) · [验证记录](docs/validation.md) · [贡献者与资源署名](docs/contributors.md)
 
-> **从旧版升级**　特殊竿已恢复为主手持竿、副手放饵。请同步替换鱼饵资源并更新教程首页。普通鱼竿继续使用原版规则。已有地面饵罐可以右键收回余量。
+> **从 0.1.41 升级**　仅需更换插件 Jar，无需更换资源包。
+>
+> **从 0.1.40 升级**　特殊竿已恢复为主手持竿、副手放饵。请同步替换鱼饵资源并更新教程首页。普通鱼竿继续使用原版规则。已有地面饵罐可以右键收回余量。
 
 ## 第一次钓鱼
 
@@ -60,12 +64,12 @@ gradle --offline clean build
 python package_release.py
 ```
 
-构建输出 `build/libs/CloudFishing-0.1.41.jar`。第二步生成 `build/distributions/CloudFishing-0.1.41.zip`，包含插件和七套 CraftEngine 资源。只编译插件时无需 Python。
+构建输出 `build/libs/CloudFishing-0.1.42.jar`。第二步生成 `build/distributions/CloudFishing-0.1.42.zip`，包含插件和七套 CraftEngine 资源。只编译插件时无需 Python。
 
 首次安装将安装包内的 `plugins/` 合并到服务器，启动并等 CraftEngine 初始化完成后执行 `/ce reload all`。升级旧服请先读[备份与迁移步骤](docs/operations.md)，保留原来的签名密钥、图鉴和交易账本。
 
-## 贡献者
+## 作者与贡献
 
-[xiaota888](https://github.com/xiaota888) 负责当前版本开发与本次重构。[xWtree](https://github.com/xWtree) 是早期版本署名作者，完成了源码迁移与初期文档整理。动作音效采用 rubberduck 发布的 CC0 素材。
+[xiaota888](https://github.com/xiaota888) 负责当前版本开发与本次重构。[xWtree](https://github.com/xWtree) 负责早期版本开发、源码迁移与初期文档整理。动作音效采用 rubberduck 发布的 CC0 素材。
 
 [完整署名与许可](docs/contributors.md) · [参与贡献](docs/organization/CONTRIBUTING.zh-CN.md) · [仓库迁移记录](docs/organization/MIGRATION.md)

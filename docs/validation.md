@@ -1,8 +1,14 @@
-# 验证记录 · CloudFishing 0.1.41
+# 验证记录 · CloudFishing
 
 [首页](../README.md) · [更新日志](../CHANGELOG.md) · [服主手册](operations.md)
 
-## 构建和发布物
+## 0.1.42 · 作者署名
+
+使用 Bukkit 的 `PluginDescriptionFile` 读取成品 Jar，版本为 `0.1.42`，作者为 `[xiaota888, xWtree]`。22,335 条核心断言和 Jar 检查通过。逐项比对 0.1.41 与 0.1.42 的 Jar，只有 `plugin.yml` 中的版本和作者发生变化。本次未重新进行实服测试。
+
+`CloudFishing-0.1.42.jar` 的 SHA-256 为 `ba06f50f5d8ada26ec95849bca9b4357484c85b54ea434fd96e581d7fd499eab`。
+
+## 0.1.41 · 构建和发布物
 
 JDK 25、Gradle 9.9.3。项目使用 `lib/` 中的编译依赖。`gradle --offline clean build` 包括 `selfTest` 和 `verifyJar`，后者检查插件 Jar 是否误打包第三方实现。`python package_release.py` 只负责组装安装包，不会启动服务器。
 

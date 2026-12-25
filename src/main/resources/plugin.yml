@@ -15,7 +15,7 @@ softdepend: [Vault]
 # 等世界准备好。
 load: POSTWORLD
 # 作者和组织。
-authors: [xiaota888]
+authors: [xiaota888, xWtree]
 website: https://github.com/CloudXmc
 description: 五类鱼竿动作栏小游戏、随机耐久与鱼获回收
 commands:

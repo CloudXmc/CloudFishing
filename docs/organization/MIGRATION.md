@@ -1,6 +1,6 @@
 # CloudFishing · 来源与迁移记录
 
-> 本页仅记录 2026 年 12 月 9 日的仓库迁移。当前 0.1.41 的重构范围、贡献者与实测结果分别见[更新日志](../../CHANGELOG.md)、[贡献者](../contributors.md)和[验证记录](../validation.md)。
+> 本页仅记录 2026 年 12 月 9 日的仓库迁移。0.1.41 的重构范围、贡献者与实测结果分别见[更新日志](../../CHANGELOG.md)、[贡献者](../contributors.md)和[验证记录](../validation.md)。
 
 - 整理日期：2026-12-09
 - 维护组织：[CloudXmc](https://github.com/CloudXmc)

@@ -1,4 +1,4 @@
-# 服主手册 · 0.1.41
+# 服主手册 · 0.1.42
 
 [首页](../README.md) · [更新日志](../CHANGELOG.md) · [验证范围](validation.md)
 
@@ -38,12 +38,13 @@
 **先停服并备份。** 同时保存旧 Jar、整个 `plugins/CloudFishing/`、上述七个资源目录以及世界和玩家存档。签名密钥、交易账本、奖励记录和玩家物品应来自同一备份时间点。保留自定义配置，先在副本测试升级。
 
 - **从仓库旧版 0.1.10 或更早的开发包升级**　移出旧 Jar，备份并移出原有的 CloudFishing 资源目录，安装完整七套。不要替换其他插件的资源。按需将自行修改的材质和分类合并回新版。
-- **从 0.1.40 升级**　安装 0.1.41 Jar。完整替换 `cloudx_fishing_baits`，避免旧罐体模型残留。教程仅变更 `cloudx_fishing_tutorial/pack.yml` 和该目录下的 `resourcepack/assets/cloudx_fishing/textures/gui/sprites/tutorial/labels_0.png`，其余教程文件保留。
+- **从 0.1.41 升级**　仅更新作者署名。停服后将旧 Jar 换成 `CloudFishing-0.1.42.jar`，重启即可。无需重新生成资源包或迁移配置和数据。
+- **从 0.1.40 升级**　安装 0.1.42 Jar。完整替换 `cloudx_fishing_baits`，避免旧罐体模型残留。教程仅变更 `cloudx_fishing_tutorial/pack.yml` 和该目录下的 `resourcepack/assets/cloudx_fishing/textures/gui/sprites/tutorial/labels_0.png`，其余教程文件保留。
 - **配置迁移**　启动时补齐缺少的默认键。已知的旧版缺饵提示和教程文案会更新，自定义文本会保留。若曾自行写过罐头提示，请检查 `messages.yml` 的 `no-bait` 和 `tutorial.action-0`。旧版只有累计次数的档案不能补出过去每种鱼的首钓日期。
 - **难度和图鉴**　旧服已有的 `difficulty.*` 会原样保留。要采用新版节奏，请对照[新旧系数](../CHANGELOG.md#服主需要核对的默认值)修改。首次生成 `atlas/menu.yml` 时会复制旧 `messages.yml` 下的 `atlas` 文案，以后请直接修改独立文件。
 - **旧鱼饵**　已放在地上的旧饵罐随区块加载变成鱼饵图标。原放置者或管理员右键取回剩余数量，背包满时保留在原处。旧物品有明确余量时按余量折回，没有标记时按现有物品数量保留。已挂在特殊竿上的一份会退到空格，满包请腾出位置后重新选中鱼竿。
 
-升级后重新生成 CE 资源包，检查 `/cf`、`/cf 教程 practice`、`/cf 图鉴` 和 `/cf sell`。如需回滚，停服后恢复同一时间点的备份，并对照外部经济流水核账。单独恢复物品或账本可能使已完成的交易再次出现。
+更换了资源文件的服务器需要重新生成 CE 资源包。升级后检查 `/cf`、`/cf 教程 practice`、`/cf 图鉴` 和 `/cf sell`。如需回滚，停服后恢复同一时间点的备份，并对照外部经济流水核账。单独恢复物品或账本可能使已完成的交易再次出现。
 
 ## 指令与权限
 
