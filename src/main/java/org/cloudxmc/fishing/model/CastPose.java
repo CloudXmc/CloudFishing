@@ -5,6 +5,8 @@ import org.joml.Vector3f;
 
 /** 展示原点为导环，持竿的旋转支点在手心。长度、握点和导环偏移与 rod_geometry 同步。 */
 public record CastPose(float x, float y, float z, float qx, float qy, float qz, float qw, float scale) {
+    // 与 tools/rod_hand.py 生成的角度档位一致，包含过顶、极端俯仰、坐姿和潜行。
+    public static final int FIRST_MIN = -95, FIRST_MAX = 125, THIRD_MIN = -65, THIRD_MAX = 100;
     private static final float RAD = (float)(Math.PI / 180);
     private record Mount(float length, float seat, float guideX, float guideEnd,
                          float openPitch, float openSide, float heldPitch, float heldSide) {}
@@ -38,12 +40,45 @@ public record CastPose(float x, float y, float z, float qx, float qy, float qz, 
     public static CastPose held(Vector3f eye, float yaw, float pitch, float bodyYaw, boolean crouched,
                                 boolean left, String kind, RodMotion motion) {
         Mount m = MOUNTS.get(kind);
-        // 俯视近岸时限制竿尖下扎，仰视时仍留出前甩余量。下压角随长度及潜行眼高变化。
-        float floor = (crouched ? -8f : -16f) / m.length;
-        // 近岸仍给竿尖留出回正空间，避免下压和候鱼两个角度被夹成同一个值。
-        float target = Math.clamp(m.openPitch - pitch, floor + 5f, 55f);
         return pose(eye,yaw,bodyYaw,crouched,left,m,motion.drawBack(),motion.handRise(),
-                motion.rest(),motion.sweep(),motion.elevation(m.heldPitch,target,floor));
+                motion.rest(),motion.sweep(),elevation(m,pitch,crouched,motion));
+    }
+
+    private static float elevation(Mount m, float pitch, boolean crouched, RodMotion motion) {
+        float floor = (crouched ? -8f : -16f) / m.length;
+        float target = Math.clamp(m.openPitch - pitch, floor + 5f, 55f);
+        return motion.elevation(m.heldPitch,target,floor);
+    }
+
+    /** 与原生手持模型同步的一帧。保留有符号的过顶角，不能用 asin 从竿轴倒推。 */
+    public record HandFrame(Vector3f tip, int first, int third) {}
+
+    public static HandFrame handFrame(Vector3f feet, float bodyYaw, float pitch, boolean seated,
+                                      boolean crouched, boolean left, String kind, RodMotion motion) {
+        Mount m = MOUNTS.get(kind);
+        int sign = left ? -1 : 1;
+        crouched &= !seated;
+        float angle = elevation(m,pitch,crouched,motion);
+        // 26.3 乘坐使手臂先转 -36°，ITEM 姿势把它减半后再转 -18°。潜行最后加 0.4 弧度。
+        float correction = seated ? -18f : crouched ? .4f / RAD : 0;
+        int third = Math.clamp(Math.round(angle - m.heldPitch + correction), THIRD_MIN, THIRD_MAX);
+        // 手部投影随相机转动。在后摆初段和收竿末段平滑接回待机帧，起止均为零。
+        float aim = 1 - motion.rest();
+        int first = Math.clamp(Math.round(angle - m.heldPitch + pitch * aim), FIRST_MIN, FIRST_MAX);
+
+        // 只投影世界线头。物品始终由客户端的手掌承载，游戏不会同步每个观察者的摆臂相位。
+        // 26.3 两种手臂宽度的肩轴相差半像素，取中点。自然外摆范围 0～0.1 弧度。
+        float unit = .9375f / 16;
+        float shoulder = (1.501f - (crouched ? 5.2f : 2f)/16) * .9375f - (crouched ? .125f : 0f);
+        float roll = -sign * .05f;
+        float body = -bodyYaw * RAD;
+        // 先在手臂坐标内求腕部和末环，再一起绕肩关节旋转。先转躯干或重复镜像都会使左手错位。
+        var grip = new Vector3f(-sign*unit,-8.5f*unit,0).rotateX((correction-18)*RAD);
+        var tip = new Vector3f(-m.guideX,m.length-m.seat+m.guideEnd,0)
+                .rotateX((90-m.heldPitch-third)*RAD).rotateY(-sign*m.heldSide*RAD)
+                .rotateX(correction*RAD).add(grip).rotateZ(roll)
+                .add(-sign*4.75f*unit,shoulder,0).rotateY(body).add(feet);
+        return new HandFrame(tip,first,third);
     }
 
     private static CastPose pose(Vector3f eye, float yaw, float bodyYaw, boolean crouched, boolean left,

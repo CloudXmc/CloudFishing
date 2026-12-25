@@ -7,7 +7,7 @@
 <p align="center"><strong>Fishing for Minecraft Java Edition · Server plugin · No client mod required</strong></p>
 
 <p align="center">
-  <img src="docs/assets/version.svg" alt="Version 0.1.46">
+  <img src="docs/assets/version.svg" alt="Version 0.1.47">
   <img src="docs/assets/minecraft.svg" alt="Minecraft 26.3">
   <img src="docs/assets/craftengine.svg" alt="CraftEngine 26.9.2">
   <img src="docs/assets/java.svg" alt="Java 25">
@@ -16,6 +16,8 @@
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
+
+**0.1.47** attaches all five special rods to the player arm pose. First-person left and right hands and third-person casting are calibrated separately. Seated casts now align the grip and the point where the line leaves the rod.
 
 [Download source](https://github.com/CloudXmc/CloudFishing/archive/refs/heads/main.zip) · [Install](#installation-and-upgrades) · [First catch](#your-first-catch) · [Fish journal](#fish-journal) · [Commands](#commands) · [Changelog](CHANGELOG.md) · [Build](#build-from-source) · [Issues](https://github.com/CloudXmc/CloudFishing/issues)
 
@@ -82,7 +84,7 @@ Use **Java 25**, a **Minecraft 26.3** server and **CraftEngine**. Sales and coin
 /cf bait Alex feather_fly
 ```
 
-**Back up before upgrading.** From versions 0.1.41 through 0.1.45, replace the Jar and `cloudx_fishing_rods` (2.7.8), restart the server and run `ce reload all`. From 0.1.40, also replace the entire bait resource directory and update the first tutorial page. Owners and admins can right-click old bait tins to recover the bait inside. The [upgrade guide](docs/operations.md#旧服升级), [audio settings](docs/operations.md#配置与声音) and [sales ledger guide](docs/operations.md#回收与核账) are available in Chinese.
+**Back up before upgrading.** From 0.1.41 through 0.1.46, replace the Jar and `cloudx_fishing_rods` (2.7.9), restart the server, run `ce reload all` and have players accept the new pack. Existing rods keep their IDs. The plugin restores its item model on older rods. From 0.1.40, check the matching bait and tutorial resource instructions. Owners and admins can right-click old bait tins to recover the bait inside. The [upgrade guide](docs/operations.md#旧服升级), [audio settings](docs/operations.md#配置与声音) and [sales ledger guide](docs/operations.md#回收与核账) are available in Chinese.
 
 ## Build from source
 
@@ -95,20 +97,20 @@ python package_release.py
 
 | Output | Contents |
 | --- | --- |
-| `build/libs/CloudFishing-0.1.46.jar` | Plugin only, for servers that already have the matching assets |
-| `build/distributions/CloudFishing-0.1.46.zip` | Plugin, seven CraftEngine resource directories and documentation |
+| `build/libs/CloudFishing-0.1.47.jar` | Plugin only, for servers that already have the matching assets |
+| `build/distributions/CloudFishing-0.1.47.zip` | Plugin, seven CraftEngine resource directories and documentation |
 
 ## Casting and retrieval
 
 <p align="center">
-  <img src="docs/assets/rod-motion.webp" width="740" alt="A surf rod viewed from first person on the left and from the side on the right.">
+  <img src="docs/assets/rod-motion.webp" width="740" alt="A seated surf rod cast viewed from first person and the side.">
 </p>
 
-<p align="center"><sub>Model preview of a single cast from two angles. The wait for a bite is shortened for the preview.</sub></p>
+<p align="center"><sub>Four stages of a seated cast · first person on the top row · third-person side view on the bottom</sub></p>
 
 All five rod types keep their length from the first swing through retrieval. The wrist leads the backswing, the rod flexes under load, and the line pays out on the forward stroke. Reel in early and the float carries its momentum into the return. The hook settles below the last guide.
 
-Press <kbd>F5</kbd> to see the same rod from a different angle. As you turn your head, the grip stays with the hand and the rod follows your horizontal aim. The rod can briefly leave the first-person view during an overhead cast. [Rod lengths and release timing (Chinese)](docs/operations.md#竿长与抛收节奏)
+The rendered hold pose is driven by the player item model, with separate transforms for first-person left and right hands. Turning the camera moves the rod with the arm and keeps the line attached. Boat seating uses the seated hand position. With the midpoint for standard and slim arm models, the calculated line-end difference stays within 0.015 blocks. [Validation details and limits](docs/validation.md#0147--手持姿态与坐姿出线)
 
 Read the [changelog](CHANGELOG.md), [validation notes](docs/validation.md) and [server guide](docs/operations.md) in Chinese.
 

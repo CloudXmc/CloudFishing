@@ -49,7 +49,6 @@ public final class RodLoreListener implements Listener {
                     if (clean == item) continue;
                     item = clean;
                 }
-                if (slot==p.getInventory().getHeldItemSlot() && fishing.displayed(p,item)) continue;
                 var updated=rods.initialize(item);if(!updated.equals(item))p.getInventory().setItem(slot,updated);
             }
             fishing.refreshHeld(p);
@@ -66,7 +65,7 @@ public final class RodLoreListener implements Listener {
     public void swapped(PlayerSwapHandItemsEvent event) { refresh(event.getPlayer()); }
     @EventHandler public void joined(PlayerJoinEvent e){refresh(e.getPlayer());}
 
-    /** 在背包事务前还原参与移动的主手竿，避免将隐藏标志带进箱子或留在光标上。 */
+    /** 在背包事务前还原参与移动的主手竿，避免将姿态标记带进箱子或留在光标上。 */
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     public void moveRod(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player p) || !TaskScheduler.owns(p)) return;
@@ -91,9 +90,25 @@ public final class RodLoreListener implements Listener {
     public void glide(org.bukkit.event.entity.EntityToggleGlideEvent e) {
         if (!e.isGliding() && e.getEntity() instanceof Player p) refresh(p);
     }
+    /** 事件派发时骑乘关系可能尚未提交。下一刻只检查主手，抛收途中由会话自己更新。 */
+    private void pose(Player player) {
+        tasks.later(player, () -> {
+            if (player.isOnline() && !player.isDead() && !reading.test(player)) fishing.refreshHeld(player);
+        });
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void mount(org.bukkit.event.entity.EntityMountEvent e) {
+        if (e.getEntity() instanceof Player p) pose(p);
+    }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void dismount(org.bukkit.event.entity.EntityDismountEvent e) {
-        if (e.getEntity() instanceof Player p) refresh(p);
+        if (e.getEntity() instanceof Player p) pose(p);
+    }
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void changed(org.bukkit.event.entity.EntityPoseChangeEvent e) {
+        if (e.getEntity() instanceof Player p && TaskScheduler.owns(p)
+                && (e.getPose()==org.bukkit.entity.Pose.SNEAKING || p.getPose()==org.bukkit.entity.Pose.SNEAKING))
+            pose(p);
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void wake(PlayerBedLeaveEvent e) { refresh(e.getPlayer()); }

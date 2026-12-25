@@ -7,7 +7,7 @@
 <p align="center"><strong>Minecraft Java 版钓鱼插件 · 纯服务端 · 客户端免装模组</strong></p>
 
 <p align="center">
-  <img src="docs/assets/version.svg" alt="Version 0.1.46">
+  <img src="docs/assets/version.svg" alt="Version 0.1.47">
   <img src="docs/assets/minecraft.svg" alt="Minecraft 26.3">
   <img src="docs/assets/craftengine.svg" alt="CraftEngine 26.9.2">
   <img src="docs/assets/java.svg" alt="Java 25">
@@ -16,6 +16,8 @@
 </p>
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
+**0.1.47** 把五类特殊竿接到玩家手臂的原生持物姿态，分别校准第一人称左右手和第三人称动作，并修正坐姿抛竿的握点与鱼线出线端。
 
 [下载源码](https://github.com/CloudXmc/CloudFishing/archive/refs/heads/main.zip) · [安装与升级](#安装与升级) · [第一次钓鱼](#第一次钓鱼) · [鱼类图鉴](#鱼类图鉴) · [常用指令](#常用指令) · [更新日志](CHANGELOG.md) · [构建](#从源码构建) · [反馈](https://github.com/CloudXmc/CloudFishing/issues)
 
@@ -82,7 +84,7 @@
 /cf bait Alex feather_fly
 ```
 
-**旧服请先备份。** 从 0.1.41～0.1.45 升级时，同步更换 Jar 和 `cloudx_fishing_rods` 2.7.8，重启后执行 `ce reload all`。从 0.1.40 升级还要完整替换鱼饵资源目录和更新教程首页。已放置的旧饵罐可以右键取回余量。[备份与迁移步骤](docs/operations.md#旧服升级) · [配置与声音](docs/operations.md#配置与声音) · [交易核账](docs/operations.md#回收与核账)
+**旧服请先备份。** 从 0.1.41～0.1.46 升级时，同时更新插件 Jar 和 `cloudx_fishing_rods` 2.7.9，重启后执行 `ce reload all` 并让玩家接受资源包。旧鱼竿沿用原 ID，插件会给旧版鱼竿补回本插件的物品模型。从 0.1.40 升级还须核对该版本对应的鱼饵和教程文件。已放置的旧饵罐可以右键取回余量。[备份与迁移步骤](docs/operations.md#旧服升级) · [配置与声音](docs/operations.md#配置与声音) · [交易核账](docs/operations.md#回收与核账)
 
 ## 从源码构建
 
@@ -95,20 +97,20 @@ python package_release.py
 
 | 输出 | 内容 |
 | --- | --- |
-| `build/libs/CloudFishing-0.1.46.jar` | 第一步生成的插件，适合已安装配套资源的服务器 |
-| `build/distributions/CloudFishing-0.1.46.zip` | 第二步生成的安装包，含插件、七套 CraftEngine 资源和文档 |
+| `build/libs/CloudFishing-0.1.47.jar` | 第一步生成的插件，适合已安装配套资源的服务器 |
+| `build/distributions/CloudFishing-0.1.47.zip` | 第二步生成的安装包，含插件、七套 CraftEngine 资源和文档 |
 
 ## 抛竿与收竿
 
 <p align="center">
-  <img src="docs/assets/rod-motion.webp" width="740" alt="海竿抛收的双视角模型预览。左侧为第一人称，右侧为第三人称侧视。">
+  <img src="docs/assets/rod-motion.webp" width="740" alt="坐在船上的玩家抛海钓竿。上排为第一人称，下排为第三人称侧视。">
 </p>
 
-<p align="center"><sub>同一次抛投的模型轨迹预览 · 左侧第一人称，右侧侧视 · 演示缩短了候鱼时间</sub></p>
+<p align="center"><sub>坐姿玩家的四个抛竿阶段 · 上排第一人称 · 下排第三人称侧视</sub></p>
 
 五种特殊竿从拿起到收回都保持原长。手腕先带竿后摆，竿尖弯曲蓄力，前送时才放线。收竿时先提起竿尖，接着卷回余线，最后让鱼钩垂在末环下。中途收竿会从当前漂位接着走。
 
-按 <kbd>F5</kbd> 切换视角时，两个视角看到的是同一根竿。原地转头时，握把留在手掌处，竿身跟随视线水平转动。过肩时竿尖会暂时离开第一人称画面。[查看五种竿的长度和放线时机](docs/operations.md#竿长与抛收节奏)
+按 <kbd>F5</kbd> 切换视角时，鱼竿跟随客户端手臂渲染。动作中的手持模型、玩家握点和世界里的鱼线逐刻同步。坐在船上抛竿也会按坐姿手臂位置校准握把与线头。按玩家手臂模型中值计算时，标准与纤细手臂的线头余差不超过 0.015 格。[查看验证记录与边界](docs/validation.md#0147--手持姿态与坐姿出线)
 
 [本次重构与修复](CHANGELOG.md) · [验证记录](docs/validation.md) · [服主手册](docs/operations.md)
 

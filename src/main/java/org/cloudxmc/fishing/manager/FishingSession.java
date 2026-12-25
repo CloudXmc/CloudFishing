@@ -48,7 +48,7 @@ final class FishingSession {
         return true;
     }
     FishingSession(Player player,FishHook hook,FishingSettings config,FishingSettings.Rod rod,EquipmentSlot hand,
-                   ItemStack expectedRod,ItemStack expectedBait,FishingSettings.Bait bait,CastDisplay display){
+                   ItemStack expectedRod,ItemStack expectedBait,FishingSettings.Bait bait,CastDisplay display,RodService rods){
         this.player=player;this.playerId=player.getUniqueId();this.hook=hook;this.hookId=hook.getUniqueId();this.config=config;this.rod=rod;this.hand=hand;
         this.expectedRod=expectedRod.clone();this.expectedBait=expectedBait.clone();this.bait=bait;
         this.display = display;
@@ -57,7 +57,7 @@ final class FishingSession {
         anchorX = display.x;
         anchorY = display.y;
         anchorZ = display.z;
-        presentation = new RodPresentation(rod.type());
+        presentation = new RodPresentation(rod.type(),rods);
         waitTicks=java.util.concurrent.ThreadLocalRandom.current().nextInt(config.waitMinSeconds()*20,config.waitMaxSeconds()*20+1);
     }
     void cancelTasks(){if(commitTask!=null)commitTask.cancel();if(playerTask!=null)playerTask.cancel();if(hookTask!=null)hookTask.cancel();}

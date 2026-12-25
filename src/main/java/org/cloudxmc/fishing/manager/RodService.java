@@ -15,10 +15,12 @@ import java.util.*;
 /** 100次写入每把竿的PDC，不按物品名或Lore识别，不写全局Player缓存。 */
 public final class RodService {
     private final NamespacedKey uses,identity;private final ItemLore descriptions;
+    private final CraftEngineAccess items = new CraftEngineAccess();
     public RodService(Plugin plugin){this(plugin,null);}
-    public RodService(Plugin plugin,Messages messages){uses=new NamespacedKey(plugin,"remaining_uses");identity=new NamespacedKey(plugin,"rod_uuid");this.descriptions=messages==null?null:new ItemLore(messages,new CraftEngineAccess());}
+    public RodService(Plugin plugin,Messages messages){uses=new NamespacedKey(plugin,"remaining_uses");identity=new NamespacedKey(plugin,"rod_uuid");this.descriptions=messages==null?null:new ItemLore(messages,items);}
     public int remaining(ItemStack item){var n=item.getItemMeta().getPersistentDataContainer().get(uses,PersistentDataType.INTEGER);return n==null?100:Math.max(0,Math.min(100,n));}
-    public String identity(ItemStack item){return item.getItemMeta().getPersistentDataContainer().getOrDefault(identity,PersistentDataType.STRING,"");}
+    public String identity(ItemStack item){return identityOf(item.getItemMeta());}
+    String identityOf(ItemMeta meta){return meta.getPersistentDataContainer().getOrDefault(identity,PersistentDataType.STRING,"");}
     public ItemStack initialize(ItemStack item) { return prepare(item, 0); }
     public ItemStack consume(ItemStack item) { return consume(item, 1); }
     public ItemStack consume(ItemStack item, int loss) { return prepare(item, loss); }
@@ -28,6 +30,11 @@ public final class RodService {
         var updated = item.clone();
         var meta = updated.getItemMeta();
         RodPresentation.clearMarker(meta);
+        // 旧版由 CE 自动写入模型。只给本插件的旧竿补齐缺失或原版的物品模型。
+        if (descriptions != null && (!meta.hasItemModel() || NamespacedKey.minecraft("fishing_rod").equals(meta.getItemModel()))) {
+            String id = items.id(item);
+            if (id.startsWith("cloudx_fishing:rod_")) meta.setItemModel(NamespacedKey.fromString(id));
+        }
         meta.setUnbreakable(true);
         meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_UNBREAKABLE);
         var data = meta.getPersistentDataContainer();

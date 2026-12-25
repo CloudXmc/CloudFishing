@@ -55,6 +55,7 @@ final class ProjectionChecks {
 
     static void run() {
         GripChecks.run();
+        HandFrameChecks.run();
         CameraChecks.run();
         StrokeChecks.run();
         WireChecks.run();

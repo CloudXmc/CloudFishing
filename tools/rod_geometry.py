@@ -19,14 +19,47 @@ SEAT={"lure":4.1,"fly":4.0,"surf":4.85,"pole":3.45,"iso":4.37}
 DROP={"lure":.38,"fly":.29,"surf":.44,"pole":.47,"iso":.46}
 
 
-# 与 CastPose 的站立握姿一致。先给竿轴仰角和外展角，再求客户端 XYZ 欧拉角。
+# 与 CastPose 的站姿一致。物品层只绕握点转动，两个视角共用竿身、轮座及实际长度。
 HELD={"lure":(35,10),"fly":(31,12),"surf":(27,9),"pole":(25,8),"iso":(24,9)}
 OPEN={"lure":(30,6),"fly":(24,8),"surf":(19,10),"pole":(17,11),"iso":(15,12)}
 
 
-@lru_cache(maxsize=20)
-def hand_mount(kind, hand, cast, third=False):
-    pitch,side=(OPEN if cast else HELD)[kind]
+# 第一人称单独使用手部投影。握把留在右下方，朝后过肩也能看到握把与轮座。
+CAMERA_GRIP=(.442,-.434,-.766)
+
+
+def camera_angles(kind, elevation):
+    # 在默认手部投影下，将竿梢对准站姿导环所在的视线。沿这条视线解等长竿的球面交点。
+    angle,side=map(math.radians,(elevation,HELD[kind][1]))
+    span=LENGTH[kind]-SEAT[kind]*UNIT[kind]
+    x,y,z=CAMERA_GRIP
+    forward=span*math.cos(angle)
+    # 与 CastPose.handFrame 的肩轴、手掌深度和自然外摆中位一致。
+    unit = .9375 / 16
+    arm = math.radians(18)
+    across = unit + math.sin(side)*forward
+    rise = -8.5*unit*math.cos(arm) + span*math.sin(angle)
+    ray = (4.75*unit + across*math.cos(.05) - rise*math.sin(.05),
+           (1.501-2/16)*.9375 - 1.62 + across*math.sin(.05) + rise*math.cos(.05),
+           -8.5*unit*math.sin(arm) - math.cos(side)*forward)
+    d=sum(a*b for a,b in zip(ray,CAMERA_GRIP))
+    r2=sum(v*v for v in ray)
+    k=(d+math.sqrt(d*d+r2*(span*span-x*x-y*y-z*z)))/r2
+    dx,dy,dz=[k*a-b for a,b in zip(ray,CAMERA_GRIP)]
+    # 使用连续的有向俯仰角，防止竿梢越过头顶时模型瞬间绕 Y 轴翻面。
+    # 在目标射线的水平投影偏短时逐渐锁定外展角，避免顶部转动轮组。
+    lateral = math.sin(side)*dx - math.cos(side)*dz
+    if lateral < .24 * span:
+        t = max(0, lateral / (.24 * span))
+        side += (math.atan2(dx, -dz) - side) * t*t*(3-2*t)
+    else:
+        side = math.atan2(dx, -dz)
+    return math.degrees(math.atan2(dy, math.sin(side)*dx - math.cos(side)*dz)), math.degrees(side)
+
+
+@lru_cache(maxsize=10)
+def hand_mount(kind, third=False):
+    pitch,side=HELD[kind] if third else camera_angles(kind,HELD[kind][0])
     # 基准姿态 Ry(-外展) Rx(仰角-90°)，左右手由客户端镜像 Y/Z 和平移 X。
     a,b=map(math.radians,(pitch-90,-side))
     rx=math.atan2(math.sin(a),math.cos(a)*math.cos(b))
@@ -43,30 +76,26 @@ def hand_mount(kind, hand, cast, third=False):
         arm=math.radians(72)
         rx+=arm
         y,z=y*math.cos(arm)-z*math.sin(arm),y*math.sin(arm)+z*math.cos(arm)
-        translation=[x/.9375,y/.9375,z/.9375]
+        # ItemInHandLayer 的默认支点在手腕末端外侧 (±1, 2, -10)。
+        # 移回掌心 (±1, 0, -8.5)，细手臂的半像素差由 PlayerModel 自行处理。
+        translation=[x/.9375,y/.9375-2/16,z/.9375+1.5/16]
         scale/=.9375
     else:
-        translation=[.366+x-.56,-.805+y+.52,-.175+z+.72]
+        cx,cy,cz=CAMERA_GRIP
+        translation=[cx+x-.56,cy+y+.52,cz+z+.72]
     return transform([round(math.degrees(v),6) for v in (rx,ry,rz)],
                      [round(v*16,6) for v in translation],scale)
 
 
 def mounts(kind,cast=False):
-    scale=LENGTH[kind]*16/26
-    # 握持点和旧版的手部锚点一致。物品栏仍用独立像素图。
+    # 物品栏仍用独立像素图。
     view={"gui":transform([6,-14,-44],[0,0,0],.73),
           "ground":transform([0,0,-78],[0,2.3,0],.42),
           "fixed":transform([0,180,-44],[0,0,0],.74),
           "head":transform([0,0,0],[0,7,0],.50)}
-    if cast:
-        # 以最后导环为展示模型原点，保证客户端插值旋转期间线头仍与竿尖重合。
-        rod=Rod(kind,"platinum",True)
-        x,y=rod.shaft()
-        f=26*UNIT[kind]/LENGTH[kind]
-        view["fixed"]=transform([0,0,0],[-x*f,13-y*f,0],1)
-    for hand,sign in (("righthand",1),("lefthand",-1)):
-        view["firstperson_"+hand]=hand_mount(kind,sign,cast)
-        view["thirdperson_"+hand]=hand_mount(kind,sign,cast,True)
+    for hand in ("righthand","lefthand"):
+        view["firstperson_"+hand]=hand_mount(kind)
+        view["thirdperson_"+hand]=hand_mount(kind,True)
     return view
 
 
