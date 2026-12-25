@@ -20,10 +20,19 @@ PACKS = (
 ASSET_TYPES = {".yml", ".json", ".png", ".mcmeta", ".ogg", ".vsh", ".fsh"}
 DOCS = (
     "README.md",
+    "README.en.md",
     "CHANGELOG.md",
     "docs/operations.md",
     "docs/contributors.md",
     "docs/validation.md",
+    "docs/assets/cloudfishing.png",
+    "docs/assets/hidden-fish.png",
+    "docs/assets/version.svg",
+    "docs/assets/minecraft.svg",
+    "docs/assets/craftengine.svg",
+    "docs/assets/java.svg",
+    "docs/assets/waters.svg",
+    "docs/assets/species.svg",
     "docs/assets/tutorial.png",
     "docs/assets/baits.png",
     "lib/DEPENDENCIES.md",
@@ -75,7 +84,7 @@ def contents(name, path):
     # 仅统一随包文档的换行，避免 Git 检出设置改变压缩包校验值。
     text = path.read_text(encoding="utf-8")
     # CE 安装路径与仓库不同，解压后图片和署名链接也应能离线打开。
-    if name == "README.md":
+    if name in {"README.md", "README.en.md"}:
         text = text.replace('src="resources/', 'src="plugins/CraftEngine/resources/')
     elif name == "docs/contributors.md":
         text = text.replace("](../resources/", "](../plugins/CraftEngine/resources/")

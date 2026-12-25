@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="134" height="22" viewBox="0 0 134 22" role="img" aria-label="CraftEngine 26.9.2">
+  <title>CraftEngine 26.9.2</title>
+  <clipPath id="badge"><rect width="134" height="22" rx="4"/></clipPath>
+  <g clip-path="url(#badge)">
+    <rect width="134" height="22" fill="#414c5e"/>
+    <rect x="82" width="52" height="22" fill="#6652ae"/>
+  </g>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" fill="#fff" text-anchor="middle">
+    <text x="41" y="15">CraftEngine</text>
+    <text x="108" y="15">26.9.2</text>
+  </g>
+</svg>
