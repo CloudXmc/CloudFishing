@@ -1,0 +1,49 @@
+# 虫饵：16px鱼饵，仅注册物品；副手检查由钓鱼插件实现。
+items:
+  # 红蚯蚓；固定CE物品ID供后续钓鱼插件识别。
+  cloudx_fishing:bait_earthworm:
+    # 非食物纸载体；不附带食用行为、不覆盖原版物品。
+    material: minecraft:paper
+    # 显示数据，仅鱼饵写副手使用提示；鱼类Lore仍留给插件。
+    data:
+      # 名称使用MiniMessage，不是旧式颜色代码。
+      item_name: '<!i><white>红蚯蚓'
+      # 一格最大数量；1～99，默认64。
+      max_stack_size: 64
+      # 使用说明；灰色，不设置其他属性行。
+      lore:
+        - '<!i><gray>放入副手后才能使用</gray>'
+    # 原版2D生成模型位置，无.json后缀。
+    model: cloudx_fishing:item/baits/insects/earthworm
+
+  # 面包虫；固定CE物品ID供后续钓鱼插件识别。
+  cloudx_fishing:bait_mealworm:
+    # 非食物纸载体；不附带食用行为、不覆盖原版物品。
+    material: minecraft:paper
+    # 显示数据，仅鱼饵写副手使用提示；鱼类Lore仍留给插件。
+    data:
+      # 名称使用MiniMessage，不是旧式颜色代码。
+      item_name: '<!i><green>面包虫'
+      # 一格最大数量；1～99，默认64。
+      max_stack_size: 64
+      # 使用说明；灰色，不设置其他属性行。
+      lore:
+        - '<!i><gray>放入副手后才能使用</gray>'
+    # 原版2D生成模型位置，无.json后缀。
+    model: cloudx_fishing:item/baits/insects/mealworm
+
+  # 白蛆饵；固定CE物品ID供后续钓鱼插件识别。
+  cloudx_fishing:bait_maggot:
+    # 非食物纸载体；不附带食用行为、不覆盖原版物品。
+    material: minecraft:paper
+    # 显示数据，仅鱼饵写副手使用提示；鱼类Lore仍留给插件。
+    data:
+      # 名称使用MiniMessage，不是旧式颜色代码。
+      item_name: '<!i><white>白蛆饵'
+      # 一格最大数量；1～99，默认64。
+      max_stack_size: 64
+      # 使用说明；灰色，不设置其他属性行。
+      lore:
+        - '<!i><gray>放入副手后才能使用</gray>'
+    # 原版2D生成模型位置，无.json后缀。
+    model: cloudx_fishing:item/baits/insects/maggot

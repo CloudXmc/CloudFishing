@@ -16,9 +16,9 @@ import java.nio.charset.StandardCharsets;
 
 /** 重量/长度/星级只签发一次；Lore仅展示，回收验证签名而不信任文案。 */
 public final class FishDataService {
-    private final NamespacedKey record,signature;private final byte[] secret;private final Messages messages;
+    private final NamespacedKey record,signature;private final byte[] secret;private final org.cloudxmc.fishing.text.ItemLore lore;
     public FishDataService(Plugin plugin,Messages messages)throws Exception{
-        this.messages=messages;record=new NamespacedKey(plugin,"fish_record");signature=new NamespacedKey(plugin,"fish_signature");
+        this.lore=new org.cloudxmc.fishing.text.ItemLore(messages, new CraftEngineAccess());record=new NamespacedKey(plugin,"fish_record");signature=new NamespacedKey(plugin,"fish_signature");
         var path=plugin.getDataFolder().toPath().resolve("fish-signing.key");Files.createDirectories(path.getParent());
         if(!Files.exists(path)){var bytes=new byte[32];new SecureRandom().nextBytes(bytes);Files.write(path,bytes,StandardOpenOption.CREATE_NEW);}
         secret=Files.readAllBytes(path);if(secret.length!=32)throw new IllegalArgumentException("fish-signing.key");
@@ -34,13 +34,12 @@ public final class FishDataService {
     public void apply(ItemStack item,Data data){
         String saved=String.join("|",data.id(),data.rarity(),String.valueOf(data.stars()),String.valueOf(data.kg()),String.valueOf(data.cm()),data.serial());
         var meta=item.getItemMeta();var pdc=meta.getPersistentDataContainer();pdc.set(record,PersistentDataType.STRING,saved);pdc.set(signature,PersistentDataType.STRING,sign(saved));
-        meta.lore(List.of(messages.component("fish-lore.stars",Map.of("stars","⭑".repeat(data.stars()))),
-                messages.component("fish-lore.size",Map.of("weight",number(data.kg()),"length",number(data.cm()),
-                    "weight_display",org.cloudxmc.fishing.text.FishMeasurements.weight(data.kg()),"length_display",org.cloudxmc.fishing.text.FishMeasurements.length(data.cm())))));
+        meta.lore(lore.fish(data));
         item.setItemMeta(meta);
     }
     public Optional<Data> read(ItemStack item,CraftEngineAccess ce){
         if(item==null||item.getType().isAir()||!item.hasItemMeta())return Optional.empty();var pdc=item.getItemMeta().getPersistentDataContainer();
+        if (!pdc.has(record,PersistentDataType.STRING) || !pdc.has(signature,PersistentDataType.STRING)) return Optional.empty();
         String saved=pdc.get(record,PersistentDataType.STRING),sig=pdc.get(signature,PersistentDataType.STRING);
         if(saved==null||sig==null||!MessageDigest.isEqual(sign(saved).getBytes(StandardCharsets.UTF_8),sig.getBytes(StandardCharsets.UTF_8)))return Optional.empty();
         try{var a=saved.split("\\|",-1);if(a.length!=6||!a[0].equals(ce.id(item))||!FishingSettings.RARITIES.contains(a[1]))return Optional.empty();

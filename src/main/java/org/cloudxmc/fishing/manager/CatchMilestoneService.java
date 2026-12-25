@@ -1,9 +1,13 @@
 package org.cloudxmc.fishing.manager;
 
 import org.bukkit.plugin.Plugin;
+import net.kyori.adventure.text.Component;
 import org.cloudxmc.fishing.text.Messages;
 import org.cloudxmc.fishing.util.TaskScheduler;
 import java.nio.file.*;
+import java.time.LocalDate;
+import java.util.function.Consumer;
+import org.cloudxmc.fishing.model.FishRecord;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.*;
@@ -27,25 +31,49 @@ public final class CatchMilestoneService implements AutoCloseable {
             records.put(a[0],new Record(kg,cm,new String(Base64.getDecoder().decode(a[3]),StandardCharsets.UTF_8)));
         }
     }
-    public void caught(Catch snapshot){if(closed)return;try{io.execute(()->persist(snapshot));}catch(RejectedExecutionException e){plugin.getLogger().warning("钓获里程碑队列已满，本次公告未处理："+snapshot.player());}}
-    private void persist(Catch fish){
+    // 图鉴读取与成功钓获先进先出，保留写入容量，不让反复开菜单挤满队列。
+    public boolean loadAlbum(UUID id, Consumer<Optional<Map<String, FishRecord>>> callback) {
+        if (closed || io.getQueue().remainingCapacity() < 256) return false;
+        try {
+            io.execute(() -> {
+                if (closed) return;
+                Optional<Map<String, FishRecord>> snapshot;
+                try {
+                    snapshot = Optional.of(players.album(id));
+                } catch (Exception error) {
+                    plugin.getLogger().warning("无法读取个人鱼类图鉴 " + id + " " + error.getMessage());
+                    snapshot = Optional.empty();
+                }
+                if (!closed) callback.accept(snapshot);
+            });
+            return true;
+        } catch (RejectedExecutionException ignored) {
+            return false;
+        }
+    }
+
+    public void caught(Catch snapshot){caught(snapshot,null);}
+    // 只把不可变的名字组件带到记录线程，避免跨区读取物品或玩家。
+    void caught(Catch snapshot,Component hiddenName){if(closed)return;var date=LocalDate.now();try{io.execute(()->persist(snapshot,date,hiddenName));}catch(RejectedExecutionException e){plugin.getLogger().warning("钓获里程碑队列已满，本次公告未处理："+snapshot.player());}}
+    private void persist(Catch fish, LocalDate date,Component hiddenName){
         try{
-            var advance=players.read(fish.player()).next(configuration.current().catchMilestones());
-            players.save(fish.player(),advance.progress());boolean first=advance.first();
+            var advance = players.record(fish.player(), fish.fishId(), date, fish.kg(), fish.cm(),
+                    configuration.current().catchMilestones(),fish.playerName(),fish.rarity());
+            boolean first = advance.first();
             var previous=records.get(fish.fishId());boolean record=previous!=null&&fish.kg()>previous.kg();
             if(previous==null&&records.size()<4096||record){
                 records.put(fish.fishId(),new Record(fish.kg(),fish.cm(),fish.playerName()));saveRecords();
             }
             if(closed||!tasks.active())return;
-            Map<String,Object> values=new HashMap<>();values.put("player",fish.playerName());values.put("fish",fish.fishName());values.put("stars","⭑".repeat(fish.stars()));
+            Map<String,Object> values=new HashMap<>();values.put("player",fish.playerName());values.put("fish",hiddenName==null?fish.fishName():hiddenName);values.put("stars","⭑".repeat(fish.stars()));
             values.put("weight",FishDataService.number(fish.kg()));values.put("length",FishDataService.number(fish.cm()));
             values.put("weight_display",org.cloudxmc.fishing.text.FishMeasurements.weight(fish.kg()));values.put("length_display",org.cloudxmc.fishing.text.FishMeasurements.length(fish.cm()));
             values.put("rod",fish.rodName());
             if(advance.milestone()>0){values.put("count",advance.milestone());announce("milestones.catch-count",values);}
-            // 一条鱼至多一条公屏消息；首次 > 全服纪录 > 神话/传说，避免叠加刷屏。
+            // 次数公告独立；主公告优先级为首次 > 全服纪录 > 神话/传说/隐藏，避免叠加刷屏。
             if(first)announce("milestones.first-catch",values);
             else if(record){values.put("previous",FishDataService.number(previous.kg()));values.put("previous_weight_display",org.cloudxmc.fishing.text.FishMeasurements.weight(previous.kg()));values.put("previous-player",previous.playerName());announce("milestones.record",values);}
-            else if(fish.rarity().equals("mythic")||fish.rarity().equals("legendary"))announce("catch-broadcast",values);
+            else if(fish.rarity().equals("mythic")||fish.rarity().equals("legendary")||fish.rarity().equals("hidden"))announce("catch-broadcast",values);
         }catch(Exception error){plugin.getLogger().severe("钓获纪录保存失败，未发送里程碑公告："+error.getMessage());}
     }
     private void announce(String key,Map<String,?> values){

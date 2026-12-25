@@ -1,0 +1,732 @@
+# 纯展示图标，带独立物品 ID，无法作为钓具或鱼获结算。
+items:
+  # 全部鱼种图标，固定 CE 标识。
+  cloudx_fishing:icon_all:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>全部鱼种图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/all
+  # 返回图标，固定 CE 标识。
+  cloudx_fishing:icon_back:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>返回图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/back
+  # 关闭图标，固定 CE 标识。
+  cloudx_fishing:icon_close:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>关闭图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/close
+  # 收集进度图标，固定 CE 标识。
+  cloudx_fishing:icon_collection:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>收集进度图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/collection
+  # 水域目录图标，固定 CE 标识。
+  cloudx_fishing:icon_directory:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>水域目录图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/directory
+  # 全部筛选图标，固定 CE 标识。
+  cloudx_fishing:icon_filter_all:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>全部筛选图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/filter_all
+  # 已收集图标，固定 CE 标识。
+  cloudx_fishing:icon_filter_caught:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>已收集图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/filter_caught
+  # 未收集图标，固定 CE 标识。
+  cloudx_fishing:icon_filter_missing:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>未收集图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/filter_missing
+  # 森林丛林图标，固定 CE 标识。
+  cloudx_fishing:icon_group_forest:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>森林丛林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/group_forest
+  # 海洋海岸图标，固定 CE 标识。
+  cloudx_fishing:icon_group_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>海洋海岸图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/group_ocean
+  # 平原旱地图标，固定 CE 标识。
+  cloudx_fishing:icon_group_plains:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>平原旱地图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/group_plains
+  # 河流湿地图标，固定 CE 标识。
+  cloudx_fishing:icon_group_river:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>河流湿地图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/group_river
+  # 雪原针林图标，固定 CE 标识。
+  cloudx_fishing:icon_group_snow:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>雪原针林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/group_snow
+  # 教程图标，固定 CE 标识。
+  cloudx_fishing:icon_guide:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>教程图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/guide
+  # 管理图标，固定 CE 标识。
+  cloudx_fishing:icon_hub_admin:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>管理图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/hub_admin
+  # 图鉴图标，固定 CE 标识。
+  cloudx_fishing:icon_hub_atlas:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>图鉴图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/hub_atlas
+  # 取消图标，固定 CE 标识。
+  cloudx_fishing:icon_hub_cancel:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>取消图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/hub_cancel
+  # 生涯图标，固定 CE 标识。
+  cloudx_fishing:icon_hub_career:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>生涯图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/hub_career
+  # 查看钓具图标，固定 CE 标识。
+  cloudx_fishing:icon_hub_info:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>查看钓具图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/hub_info
+  # 排行榜图标，固定 CE 标识。
+  cloudx_fishing:icon_hub_rank:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>排行榜图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/hub_rank
+  # 回收图标，固定 CE 标识。
+  cloudx_fishing:icon_hub_sell:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>回收图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/hub_sell
+  # 加载中图标，固定 CE 标识。
+  cloudx_fishing:icon_loading:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>加载中图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/loading
+  # 下一页图标，固定 CE 标识。
+  cloudx_fishing:icon_next:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>下一页图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/next
+  # 暂无水域图标，固定 CE 标识。
+  cloudx_fishing:icon_no_waters:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>暂无水域图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/no_waters
+  # 暂无鱼种图标，固定 CE 标识。
+  cloudx_fishing:icon_none:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>暂无鱼种图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/none
+  # 页码图标，固定 CE 标识。
+  cloudx_fishing:icon_page:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>页码图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/page
+  # 上一页图标，固定 CE 标识。
+  cloudx_fishing:icon_previous:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>上一页图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/previous
+  # 高级图标，固定 CE 标识。
+  cloudx_fishing:icon_tier_advanced:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>高级图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/tier_advanced
+  # 普通图标，固定 CE 标识。
+  cloudx_fishing:icon_tier_common:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>普通图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/tier_common
+  # 隐藏图标，固定 CE 标识。
+  cloudx_fishing:icon_tier_hidden:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>隐藏图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/tier_hidden
+  # 传说图标，固定 CE 标识。
+  cloudx_fishing:icon_tier_legendary:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>传说图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/tier_legendary
+  # 神话图标，固定 CE 标识。
+  cloudx_fishing:icon_tier_mythic:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>神话图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/tier_mythic
+  # 稀有图标，固定 CE 标识。
+  cloudx_fishing:icon_tier_rare:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>稀有图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/tier_rare
+  # 河流图标，固定 CE 标识。
+  cloudx_fishing:icon_water_river:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>河流图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_river
+  # 冻河图标，固定 CE 标识。
+  cloudx_fishing:icon_water_frozen_river:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>冻河图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_frozen_river
+  # 森林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_forest:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>森林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_forest
+  # 樱花树林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_cherry_grove:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>樱花树林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_cherry_grove
+  # 针叶林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_taiga:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>针叶林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_taiga
+  # 沼泽图标，固定 CE 标识。
+  cloudx_fishing:icon_water_swamp:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>沼泽图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_swamp
+  # 红树林沼泽图标，固定 CE 标识。
+  cloudx_fishing:icon_water_mangrove_swamp:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>红树林沼泽图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_mangrove_swamp
+  # 丛林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_jungle:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>丛林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_jungle
+  # 沙漠图标，固定 CE 标识。
+  cloudx_fishing:icon_water_desert:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>沙漠图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_desert
+  # 暖水海洋图标，固定 CE 标识。
+  cloudx_fishing:icon_water_warm_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>暖水海洋图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_warm_ocean
+  # 温水海洋图标，固定 CE 标识。
+  cloudx_fishing:icon_water_lukewarm_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>温水海洋图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_lukewarm_ocean
+  # 海洋图标，固定 CE 标识。
+  cloudx_fishing:icon_water_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>海洋图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_ocean
+  # 冷水海洋图标，固定 CE 标识。
+  cloudx_fishing:icon_water_cold_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>冷水海洋图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_cold_ocean
+  # 深海图标，固定 CE 标识。
+  cloudx_fishing:icon_water_deep_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>深海图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_deep_ocean
+  # 平原图标，固定 CE 标识。
+  cloudx_fishing:icon_water_plains:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>平原图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_plains
+  # 向日葵平原图标，固定 CE 标识。
+  cloudx_fishing:icon_water_sunflower_plains:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>向日葵平原图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_sunflower_plains
+  # 繁花森林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_flower_forest:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>繁花森林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_flower_forest
+  # 白桦森林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_birch_forest:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>白桦森林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_birch_forest
+  # 黑森林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_dark_forest:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>黑森林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_dark_forest
+  # 原始桦木森林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_old_growth_birch_forest:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>原始桦木森林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_old_growth_birch_forest
+  # 原始松木针叶林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_old_growth_pine_taiga:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>原始松木针叶林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_old_growth_pine_taiga
+  # 原始云杉针叶林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_old_growth_spruce_taiga:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>原始云杉针叶林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_old_growth_spruce_taiga
+  # 积雪针叶林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_snowy_taiga:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>积雪针叶林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_snowy_taiga
+  # 雪原图标，固定 CE 标识。
+  cloudx_fishing:icon_water_snowy_plains:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>雪原图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_snowy_plains
+  # 冰刺之地图标，固定 CE 标识。
+  cloudx_fishing:icon_water_ice_spikes:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>冰刺之地图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_ice_spikes
+  # 草甸图标，固定 CE 标识。
+  cloudx_fishing:icon_water_meadow:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>草甸图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_meadow
+  # 雪林山麓图标，固定 CE 标识。
+  cloudx_fishing:icon_water_grove:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>雪林山麓图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_grove
+  # 热带草原图标，固定 CE 标识。
+  cloudx_fishing:icon_water_savanna:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>热带草原图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_savanna
+  # 热带高原图标，固定 CE 标识。
+  cloudx_fishing:icon_water_savanna_plateau:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>热带高原图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_savanna_plateau
+  # 竹林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_bamboo_jungle:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>竹林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_bamboo_jungle
+  # 稀疏丛林图标，固定 CE 标识。
+  cloudx_fishing:icon_water_sparse_jungle:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>稀疏丛林图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_sparse_jungle
+  # 沙滩图标，固定 CE 标识。
+  cloudx_fishing:icon_water_beach:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>沙滩图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_beach
+  # 积雪沙滩图标，固定 CE 标识。
+  cloudx_fishing:icon_water_snowy_beach:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>积雪沙滩图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_snowy_beach
+  # 石岸图标，固定 CE 标识。
+  cloudx_fishing:icon_water_stony_shore:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>石岸图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_stony_shore
+  # 蘑菇岛图标，固定 CE 标识。
+  cloudx_fishing:icon_water_mushroom_fields:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>蘑菇岛图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_mushroom_fields
+  # 繁茂洞穴图标，固定 CE 标识。
+  cloudx_fishing:icon_water_lush_caves:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>繁茂洞穴图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_lush_caves
+  # 溶洞图标，固定 CE 标识。
+  cloudx_fishing:icon_water_dripstone_caves:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>溶洞图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_dripstone_caves
+  # 冻洋图标，固定 CE 标识。
+  cloudx_fishing:icon_water_frozen_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>冻洋图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_frozen_ocean
+  # 冷水深海图标，固定 CE 标识。
+  cloudx_fishing:icon_water_deep_cold_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>冷水深海图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_deep_cold_ocean
+  # 温水深海图标，固定 CE 标识。
+  cloudx_fishing:icon_water_deep_lukewarm_ocean:
+    # 无使用动作的原版载体。
+    material: minecraft:paper
+    # 显示属性。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><#a5f3fc>温水深海图标'
+    # 资源模型路径，不含扩展名。
+    model: cloudx_fishing:item/atlas/water_deep_lukewarm_ocean

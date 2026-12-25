@@ -1,0 +1,13 @@
+# 资源目录与验证通过的 CE 安装包逐字节对应，避免跨平台检出改写换行符。
+# CE 自动生成的资源保留原始 CRLF 和末尾空行。
+/resources/** -text whitespace=cr-at-eol,-blank-at-eof
+# 保持不同系统检出的插件默认配置与已验证 Jar 一致。
+/src/main/resources/** -text whitespace=cr-at-eol
+/README.md text eol=lf
+/CHANGELOG.md text eol=lf
+/docs/**.md text eol=lf
+*.png binary
+*.ogg binary
+*.jar binary
+*.py text eol=lf
+*.java text eol=lf

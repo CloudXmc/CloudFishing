@@ -1,0 +1,146 @@
+# 钓鱼系统物品浏览器。子目录均隐藏于顶层，使用井号引用。
+categories:
+  # 钓鱼系统分类，唯一标识。
+  cloudx_fishing:system:
+    # 名称支持单行 MiniMessage。
+    name: '<!i><gradient:#8df5ec:#ffdf99>钓鱼系统</gradient>'
+    # 显示图标，填已注册物品 ID。
+    icon: cloudx_fishing:icon_hub_atlas
+    # true 仅在父级显示，false 为顶层。
+    hidden: false
+    # 排列权重，整数越大越靠前。
+    priority: 10
+    # 有序物品 ID 或井号开头的子目录。
+    list:
+      - '#cloudx_fishing:fish'
+      - '#cloudx_fishing:special_fish'
+      - '#cloudx_fishing:rods'
+      - '#cloudx_fishing:baits'
+      - '#cloudx_fishing:art'
+  # 隐藏鱼类分类，唯一标识。
+  cloudx_fishing:special_fish:
+    # 名称支持单行 MiniMessage。
+    name: '<!i><gradient:#8df5ec:#ffdf99>隐藏鱼类</gradient>'
+    # 显示图标，填已注册物品 ID。
+    icon: cloudx_fishing:oh_jing_jing
+    # true 仅在父级显示，false 为顶层。
+    hidden: true
+    # 排列权重，整数越大越靠前。
+    priority: 10
+    # 有序物品 ID 或井号开头的子目录。
+    list:
+      - 'cloudx_fishing:rainbow_fish'
+      - 'cloudx_fishing:golden_fish_32k'
+      - 'cloudx_fishing:cloud_fish'
+      - 'cloudx_fishing:oh_jing_jing'
+  # 图鉴与界面图标分类，唯一标识。
+  cloudx_fishing:art:
+    # 名称支持单行 MiniMessage。
+    name: '<!i><gradient:#8df5ec:#ffdf99>图鉴与界面图标</gradient>'
+    # 显示图标，填已注册物品 ID。
+    icon: cloudx_fishing:icon_group_ocean
+    # true 仅在父级显示，false 为顶层。
+    hidden: true
+    # 排列权重，整数越大越靠前。
+    priority: 10
+    # 有序物品 ID 或井号开头的子目录。
+    list:
+      - '#cloudx_fishing:art_waters'
+      - '#cloudx_fishing:art_tools'
+  # 水域图标分类，唯一标识。
+  cloudx_fishing:art_waters:
+    # 名称支持单行 MiniMessage。
+    name: '<!i><gradient:#8df5ec:#ffdf99>水域图标</gradient>'
+    # 显示图标，填已注册物品 ID。
+    icon: cloudx_fishing:icon_water_river
+    # true 仅在父级显示，false 为顶层。
+    hidden: true
+    # 排列权重，整数越大越靠前。
+    priority: 10
+    # 有序物品 ID 或井号开头的子目录。
+    list:
+      - 'cloudx_fishing:icon_water_river'
+      - 'cloudx_fishing:icon_water_frozen_river'
+      - 'cloudx_fishing:icon_water_forest'
+      - 'cloudx_fishing:icon_water_cherry_grove'
+      - 'cloudx_fishing:icon_water_taiga'
+      - 'cloudx_fishing:icon_water_swamp'
+      - 'cloudx_fishing:icon_water_mangrove_swamp'
+      - 'cloudx_fishing:icon_water_jungle'
+      - 'cloudx_fishing:icon_water_desert'
+      - 'cloudx_fishing:icon_water_warm_ocean'
+      - 'cloudx_fishing:icon_water_lukewarm_ocean'
+      - 'cloudx_fishing:icon_water_ocean'
+      - 'cloudx_fishing:icon_water_cold_ocean'
+      - 'cloudx_fishing:icon_water_deep_ocean'
+      - 'cloudx_fishing:icon_water_plains'
+      - 'cloudx_fishing:icon_water_sunflower_plains'
+      - 'cloudx_fishing:icon_water_flower_forest'
+      - 'cloudx_fishing:icon_water_birch_forest'
+      - 'cloudx_fishing:icon_water_dark_forest'
+      - 'cloudx_fishing:icon_water_old_growth_birch_forest'
+      - 'cloudx_fishing:icon_water_old_growth_pine_taiga'
+      - 'cloudx_fishing:icon_water_old_growth_spruce_taiga'
+      - 'cloudx_fishing:icon_water_snowy_taiga'
+      - 'cloudx_fishing:icon_water_snowy_plains'
+      - 'cloudx_fishing:icon_water_ice_spikes'
+      - 'cloudx_fishing:icon_water_meadow'
+      - 'cloudx_fishing:icon_water_grove'
+      - 'cloudx_fishing:icon_water_savanna'
+      - 'cloudx_fishing:icon_water_savanna_plateau'
+      - 'cloudx_fishing:icon_water_bamboo_jungle'
+      - 'cloudx_fishing:icon_water_sparse_jungle'
+      - 'cloudx_fishing:icon_water_beach'
+      - 'cloudx_fishing:icon_water_snowy_beach'
+      - 'cloudx_fishing:icon_water_stony_shore'
+      - 'cloudx_fishing:icon_water_mushroom_fields'
+      - 'cloudx_fishing:icon_water_lush_caves'
+      - 'cloudx_fishing:icon_water_dripstone_caves'
+      - 'cloudx_fishing:icon_water_frozen_ocean'
+      - 'cloudx_fishing:icon_water_deep_cold_ocean'
+      - 'cloudx_fishing:icon_water_deep_lukewarm_ocean'
+  # 分类与操作图标分类，唯一标识。
+  cloudx_fishing:art_tools:
+    # 名称支持单行 MiniMessage。
+    name: '<!i><gradient:#8df5ec:#ffdf99>分类与操作图标</gradient>'
+    # 显示图标，填已注册物品 ID。
+    icon: cloudx_fishing:icon_guide
+    # true 仅在父级显示，false 为顶层。
+    hidden: true
+    # 排列权重，整数越大越靠前。
+    priority: 10
+    # 有序物品 ID 或井号开头的子目录。
+    list:
+      - 'cloudx_fishing:icon_all'
+      - 'cloudx_fishing:icon_back'
+      - 'cloudx_fishing:icon_close'
+      - 'cloudx_fishing:icon_collection'
+      - 'cloudx_fishing:icon_directory'
+      - 'cloudx_fishing:icon_filter_all'
+      - 'cloudx_fishing:icon_filter_caught'
+      - 'cloudx_fishing:icon_filter_missing'
+      - 'cloudx_fishing:icon_group_forest'
+      - 'cloudx_fishing:icon_group_ocean'
+      - 'cloudx_fishing:icon_group_plains'
+      - 'cloudx_fishing:icon_group_river'
+      - 'cloudx_fishing:icon_group_snow'
+      - 'cloudx_fishing:icon_guide'
+      - 'cloudx_fishing:icon_hub_admin'
+      - 'cloudx_fishing:icon_hub_atlas'
+      - 'cloudx_fishing:icon_hub_cancel'
+      - 'cloudx_fishing:icon_hub_career'
+      - 'cloudx_fishing:icon_hub_info'
+      - 'cloudx_fishing:icon_hub_rank'
+      - 'cloudx_fishing:icon_hub_sell'
+      - 'cloudx_fishing:icon_loading'
+      - 'cloudx_fishing:icon_next'
+      - 'cloudx_fishing:icon_no_waters'
+      - 'cloudx_fishing:icon_none'
+      - 'cloudx_fishing:icon_page'
+      - 'cloudx_fishing:icon_previous'
+      - 'cloudx_fishing:icon_tier_advanced'
+      - 'cloudx_fishing:icon_tier_common'
+      - 'cloudx_fishing:icon_tier_hidden'
+      - 'cloudx_fishing:icon_tier_legendary'
+      - 'cloudx_fishing:icon_tier_mythic'
+      - 'cloudx_fishing:icon_tier_rare'

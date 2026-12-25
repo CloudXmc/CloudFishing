@@ -1,0 +1,10 @@
+# CE资源名称。
+name: CloudFishing 1000 Overworld Fish
+# 项目作者。
+author: xWtree / CloudXmc
+# 本次鱼类资源版本，保持旧鱼ID。
+version: 3.0.0
+# 本包只注册资源，掉落由CloudFishing负责。
+description: 主世界40群系各25种，共1000种16px二维鱼
+# 与鱼竿和饵料共用命名空间，ID前缀互不重叠。
+namespace: cloudx_fishing

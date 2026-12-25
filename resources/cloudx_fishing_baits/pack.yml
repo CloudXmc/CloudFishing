@@ -1,0 +1,10 @@
+# CE资源包名称。
+name: CloudFishing Baits
+# 制作者和组织。
+author: xWtree / CloudXmc
+# 独立资源版本。
+version: 1.0.0
+# 内容说明。
+description: 12种16像素2D鱼饵及四类目录
+# 与鱼和鱼竿共用，但ID带bait_前缀不冲突。
+namespace: cloudx_fishing

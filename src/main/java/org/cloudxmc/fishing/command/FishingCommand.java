@@ -13,18 +13,37 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 public final class FishingCommand implements CommandExecutor {
+    private final AtlasCommand atlas;
+    private TutorialCommand tutorial;
+    public void attachTutorial(TutorialCommand command) { tutorial = command; }
+    private CareerCommand career;
+    public void attachCareer(CareerCommand command) { career=command; }
+    private org.cloudxmc.fishing.gui.FishingHub hub;
+    public void attachHub(org.cloudxmc.fishing.gui.FishingHub hub) { this.hub = hub; }
     private final CommandAccess access;private final ConfigurationManager config;private final CraftEngineAccess ce;
     private final FishingManager game;private final RodService rods;private final ValuationMenu menu;private final Messages messages;
     private final TaskScheduler scheduler;private final Consumer<CommandSender> reload;
     public FishingCommand(ConfigurationManager config,CraftEngineAccess ce,FishingManager game,RodService rods,ValuationMenu menu,Messages messages,TaskScheduler scheduler,Consumer<CommandSender> reload){
+        this(config,ce,game,rods,menu,messages,scheduler,reload,null);
+    }
+    public FishingCommand(ConfigurationManager config,CraftEngineAccess ce,FishingManager game,RodService rods,ValuationMenu menu,Messages messages,TaskScheduler scheduler,Consumer<CommandSender> reload, AtlasCommand atlas){
+        this.atlas=atlas;
         this.config=config;this.ce=ce;this.game=game;this.rods=rods;this.menu=menu;this.messages=messages;this.scheduler=scheduler;this.reload=reload;access=new CommandAccess(messages);
     }
     public boolean onCommand(CommandSender sender,Command command,String label,String[] args){
         String action=args.length==0?"help":args[0].toLowerCase(java.util.Locale.ROOT);
+        if (tutorial != null && (action.equals("tutorial") || action.equals("教程"))) return tutorial.execute(sender,args);
+        if (hub != null && (args.length == 0 && sender instanceof Player || action.equals("menu") || action.equals("菜单"))) {
+            Player player = access.player(sender);
+            if (player != null) scheduler.player(player, () -> hub.open(player));
+            return true;
+        }
+        if (career!=null && java.util.Set.of("rank","排行榜","career","生涯").contains(action)) return career.execute(sender,action);
+        if(atlas!=null && AtlasCommand.matches(action)) return atlas.execute(sender,args);
         if(java.util.Set.of("info","cancel","sell").contains(action)){
             Player p=access.player(sender);if(p==null)return true;
             scheduler.player(p,()->{
-                if(!p.hasPermission("cloudfishing.use")){messages.send(p,"no-permission");return;}
+                if(!access.use(p))return;
                 if(action.equals("cancel")){game.cancel(p);return;}
                 if(action.equals("sell")){if(game.active(p)){messages.send(p,"busy");return;}scheduler.later(p,()->menu.open(p));return;}
                 var item=p.getInventory().getItemInMainHand();var rod=config.current().rods().get(ce.id(item));
@@ -47,7 +66,7 @@ public final class FishingCommand implements CommandExecutor {
                 if(target==null){reply(sender,"offline",Map.of());return;}
                 scheduler.player(target,()->{
                     var item=ce.build(id,target);if(item==null){reply(sender,"missing-item",Map.of("id",id));return;}
-                    item.setAmount(1);if(action.equals("give"))item=rods.initialize(item);
+                    item.setAmount(1);if(action.equals("give"))item=rods.initialize(item);else rods.styleBait(item);
                     if(target.getInventory().firstEmpty()<0){reply(sender,"full",Map.of());return;}
                     target.getInventory().addItem(item);
                     String itemName=action.equals("give")?org.cloudxmc.fishing.text.RodNames.display(config.current().rods().get(id),messages):config.current().baits().stream().filter(b->b.id().equals(id)).map(FishingSettings.Bait::name).findFirst().orElse(id);
@@ -55,7 +74,11 @@ public final class FishingCommand implements CommandExecutor {
                 });
             });return true;
         }
-        messages.send(sender,"help");return true;
+        messages.send(sender,"help");
+        if(tutorial!=null)messages.send(sender,"tutorial.help");
+        if(atlas!=null)messages.send(sender,"atlas.help");
+        if(career!=null)messages.send(sender,"career.help");
+        return true;
     }
     private void reply(CommandSender sender,String key,Map<String,?> values){if(sender instanceof Player p)scheduler.player(p,()->messages.send(p,key,values));else messages.send(sender,key,values);}
 }

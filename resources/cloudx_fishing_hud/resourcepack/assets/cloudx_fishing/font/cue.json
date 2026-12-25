@@ -1,0 +1,71 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "": -53,
+        "": 3,
+        " ": 2
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "cloudx_fishing:font/cue_icon.png",
+      "height": 10,
+      "ascent": 8,
+      "chars": [
+        "",
+        "\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "cloudx_fishing:font/cue_bubbles.png",
+      "height": 10,
+      "ascent": 8,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "cloudx_fishing:font/cue_clock.png",
+      "height": 10,
+      "ascent": 8,
+      "chars": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "cloudx_fishing:font/cue_letters.png",
+      "height": 10,
+      "ascent": 8,
+      "chars": [
+        "一侧冲反右后咬回",
+        "头左开待抬抽拉拖",
+        "拽提摆松步游潜竿",
+        "等行跃退钩键鱼\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "cloudx_fishing:font/cue_dot.png",
+      "height": 10,
+      "ascent": 8,
+      "chars": [
+        "·"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

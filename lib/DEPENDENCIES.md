@@ -1,6 +1,6 @@
 # 编译依赖（统一lib目录、compileOnly，不随插件Jar打包）
 
-Java25、Gradle9.4；游戏核心/CE/API使用服务器对应版本。运行时由Paper下游提供Adventure/MiniMessage，CE/Vault作为插件前置提供；不额外下载重复副本。
+Java 25、Gradle 9.9.3；游戏核心/CE/API使用服务器对应版本。运行时由Paper下游提供Adventure/MiniMessage，CE/Vault作为插件前置提供；不额外下载重复副本。
 
 - [c][自定义材质包]craft-engine-paper-plugin-26.9.2.jar SHA256 `1f9e0935a11e7d6c7a979f2d521ec24efb715375c876a57ef3cc11e9fb9895aa`
 - adventure-api-5.2.0.jar SHA256 `7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827`
@@ -23,3 +23,4 @@ Java25、Gradle9.4；游戏核心/CE/API使用服务器对应版本。运行时�
 - shiroha-api-26.3.local-SNAPSHOT.jar SHA256 `ce82ff70ed2474a17c8294953231394c77625cf38fac82889608bb78a465ea93`
 - snakeyaml-2.2.jar SHA256 `1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b`
 - Vault.jar SHA256 `47f6a400a8ab22012e6a320f7bfc63621ce4a246e1c60502ff7fc91d532d2601`
+- joml-1.10.9.jar SHA256 `feca4db853371704338621c120acc5cc32300d8af635fa42414b6213301e216b`，用于展示实体变换。[JOML MIT 许可](JOML-LICENSE.txt)

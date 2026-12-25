@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cloudx_fishing:item/cherry_grove_v3_small_minnow"
+  }
+}

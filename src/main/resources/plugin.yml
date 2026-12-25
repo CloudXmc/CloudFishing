@@ -15,20 +15,20 @@ softdepend: [Vault]
 # 等世界准备好。
 load: POSTWORLD
 # 作者和组织。
-authors: [xWtree]
+authors: [xiaota888]
 website: https://github.com/CloudXmc
 description: 五类鱼竿动作栏小游戏、随机耐久与鱼获回收
 commands:
   cloudfishing:
     # 所有子命令均配套Tab补全。
-    description: 查看鱼竿次数、取消钓鱼或管理特殊鱼竿
+    description: 打开钓鱼系统、查看鱼类图鉴、鱼竿次数、取消钓鱼或管理特殊鱼竿
     aliases: [cf]
-    usage: /cf [info|cancel|sell|give <玩家> <类型> <档位>|bait <玩家> <鱼饵>|reload]
+    usage: /cf [menu|菜单|tutorial [auto|manual|practice] [页码]|教程|rank|排行榜|career|生涯|help|info|cancel|sell|atlas|图鉴|give <玩家> <类型> <档位>|bait <玩家> <鱼饵>|reload]
 permissions:
   cloudfishing.use:
     # 普通玩家可用特殊竿，原版竿不受影响。
     default: true
-    description: 使用动作栏钓鱼
+    description: 使用动作栏钓鱼与个人鱼类图鉴
   cloudfishing.admin:
     # 发放竿和安全重载，仅OP。
     default: op

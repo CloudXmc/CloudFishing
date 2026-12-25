@@ -1,0 +1,49 @@
+# 拟饵：16px鱼饵，仅注册物品；副手检查由钓鱼插件实现。
+items:
+  # 旋转亮片；固定CE物品ID供后续钓鱼插件识别。
+  cloudx_fishing:bait_spinner:
+    # 非食物纸载体；不附带食用行为、不覆盖原版物品。
+    material: minecraft:paper
+    # 显示数据，仅鱼饵写副手使用提示；鱼类Lore仍留给插件。
+    data:
+      # 名称使用MiniMessage，不是旧式颜色代码。
+      item_name: '<!i><green>旋转亮片'
+      # 一格最大数量；1～99，默认64。
+      max_stack_size: 64
+      # 使用说明；灰色，不设置其他属性行。
+      lore:
+        - '<!i><gray>放入副手后才能使用</gray>'
+    # 原版2D生成模型位置，无.json后缀。
+    model: cloudx_fishing:item/baits/lures/spinner
+
+  # 米诺拟饵；固定CE物品ID供后续钓鱼插件识别。
+  cloudx_fishing:bait_minnow:
+    # 非食物纸载体；不附带食用行为、不覆盖原版物品。
+    material: minecraft:paper
+    # 显示数据，仅鱼饵写副手使用提示；鱼类Lore仍留给插件。
+    data:
+      # 名称使用MiniMessage，不是旧式颜色代码。
+      item_name: '<!i><aqua>米诺拟饵'
+      # 一格最大数量；1～99，默认64。
+      max_stack_size: 64
+      # 使用说明；灰色，不设置其他属性行。
+      lore:
+        - '<!i><gray>放入副手后才能使用</gray>'
+    # 原版2D生成模型位置，无.json后缀。
+    model: cloudx_fishing:item/baits/lures/minnow
+
+  # 羽毛飞蝇；固定CE物品ID供后续钓鱼插件识别。
+  cloudx_fishing:bait_feather_fly:
+    # 非食物纸载体；不附带食用行为、不覆盖原版物品。
+    material: minecraft:paper
+    # 显示数据，仅鱼饵写副手使用提示；鱼类Lore仍留给插件。
+    data:
+      # 名称使用MiniMessage，不是旧式颜色代码。
+      item_name: '<!i><gold>羽毛飞蝇'
+      # 一格最大数量；1～99，默认64。
+      max_stack_size: 64
+      # 使用说明；灰色，不设置其他属性行。
+      lore:
+        - '<!i><gray>放入副手后才能使用</gray>'
+    # 原版2D生成模型位置，无.json后缀。
+    model: cloudx_fishing:item/baits/lures/feather_fly

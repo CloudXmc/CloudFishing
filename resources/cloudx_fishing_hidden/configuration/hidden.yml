@@ -1,0 +1,50 @@
+# 隐藏鱼独立于各水域原有的鱼种，实际发放由 CloudFishing 处理。
+items:
+  # 炫彩彩虹鱼的固定物品 ID。
+  cloudx_fishing:rainbow_fish:
+    # 使用鳕鱼作为图标载体，保留原版材质。
+    material: minecraft:cod
+    # 物品基础数据，说明由插件生成。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><gradient:#ff6589:#ffdb54:#50edd4:#ab86ff>炫彩彩虹鱼</gradient>'
+      # 堆叠上限 1～64，真实鱼获独立签发。
+      max_stack_size: 64
+    # 对应原生 16 像素物品模型。
+    model: cloudx_fishing:item/rainbow_fish
+  # 32K黄金鱼的固定物品 ID。
+  cloudx_fishing:golden_fish_32k:
+    # 使用鳕鱼作为图标载体，保留原版材质。
+    material: minecraft:cod
+    # 物品基础数据，说明由插件生成。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><gradient:#fff5a4:#ff9f2b>32K黄金鱼</gradient>'
+      # 堆叠上限 1～64，真实鱼获独立签发。
+      max_stack_size: 64
+    # 对应原生 16 像素物品模型。
+    model: cloudx_fishing:item/golden_fish_32k
+  # 云朵鱼的固定物品 ID。
+  cloudx_fishing:cloud_fish:
+    # 使用鳕鱼作为图标载体，保留原版材质。
+    material: minecraft:cod
+    # 物品基础数据，说明由插件生成。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><gradient:#ffffff:#8ae7ff>云朵鱼</gradient>'
+      # 堆叠上限 1～64，真实鱼获独立签发。
+      max_stack_size: 64
+    # 对应原生 16 像素物品模型。
+    model: cloudx_fishing:item/cloud_fish
+  # 哦鲸鲸的固定物品 ID。
+  cloudx_fishing:oh_jing_jing:
+    # 使用鳕鱼作为图标载体，保留原版材质。
+    material: minecraft:cod
+    # 物品基础数据，说明由插件生成。
+    data:
+      # 单行 MiniMessage 名称。
+      item_name: '<!i><gradient:#2856cf:#8dbfff:#ffffff>哦鲸鲸</gradient>'
+      # 堆叠上限 1～64，真实鱼获独立签发。
+      max_stack_size: 64
+    # 对应原生 16 像素物品模型。
+    model: cloudx_fishing:item/oh_jing_jing

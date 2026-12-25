@@ -1,0 +1,10 @@
+# 资源包显示名，字符串。
+name: CloudFishing Atlas
+# 作者名称，字符串。
+author: xiaota888
+# 资源版本，语义化版本号。
+version: 2.1.1
+# 图鉴模型命名空间，须与插件一致。
+namespace: cloudx_fishing
+# 资源简介，单行文本。
+description: 钓鱼系统总菜单与五类水域图鉴

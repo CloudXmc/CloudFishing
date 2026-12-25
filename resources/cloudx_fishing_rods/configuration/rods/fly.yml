@@ -1,0 +1,806 @@
+# 飞蝇竿：铂金/黄金/钻石/合金/水晶五档，无工作台配方。
+items:
+  # 铂金·飞蝇竿：圆形飞蝇轮、软木握把、毛钩。
+  cloudx_fishing:rod_fly_platinum:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><white>铂金·飞蝇竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/platinum_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/platinum
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/fly/platinum
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/platinum
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/platinum
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/platinum_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/platinum_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_tip5
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 2
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/platinum_wheel0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel10
+                    - threshold: 221
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/platinum_wheel11
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/platinum
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/fly/platinum
+
+  # 黄金·飞蝇竿：圆形飞蝇轮、软木握把、毛钩。
+  cloudx_fishing:rod_fly_gold:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><gold>黄金·飞蝇竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/gold_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/gold
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/fly/gold
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/gold
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/gold
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/gold_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/gold_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_tip5
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 2
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/gold_wheel0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel10
+                    - threshold: 221
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/gold_wheel11
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/gold
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/fly/gold
+
+  # 钻石·飞蝇竿：圆形飞蝇轮、软木握把、毛钩。
+  cloudx_fishing:rod_fly_diamond:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><aqua>钻石·飞蝇竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/diamond_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/diamond
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/fly/diamond
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/diamond
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/diamond
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/diamond_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/diamond_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_tip5
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 2
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/diamond_wheel0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel10
+                    - threshold: 221
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/diamond_wheel11
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/diamond
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/fly/diamond
+
+  # 合金·飞蝇竿：圆形飞蝇轮、软木握把、毛钩。
+  cloudx_fishing:rod_fly_alloy:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><gray>合金·飞蝇竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/alloy_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/alloy
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/fly/alloy
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/alloy
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/alloy
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/alloy_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/alloy_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_tip5
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 2
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/alloy_wheel0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel10
+                    - threshold: 221
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/alloy_wheel11
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/alloy
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/fly/alloy
+
+  # 水晶·飞蝇竿：圆形飞蝇轮、软木握把、毛钩。
+  cloudx_fishing:rod_fly_crystal:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><light_purple>水晶·飞蝇竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/crystal_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/fly/crystal
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/fly/crystal
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/crystal
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/crystal
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/fly/crystal_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/crystal_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_tip5
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 2
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/fly/crystal_wheel0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel10
+                    - threshold: 221
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/fly/crystal_wheel11
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/fly/crystal
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/fly/crystal

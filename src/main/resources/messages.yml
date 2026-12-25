@@ -6,6 +6,8 @@ no-permission: '<red>你没有权限。</red>'
 help: '<#cdd6f4>/cf info | cancel | sell | give | bait | reload</#cdd6f4>'
 no-rod: '<yellow>请手持特殊鱼竿。</yellow>'
 info: '<#89dceb><rod></#89dceb> <#cdd6f4>耐久 <uses>/100 · 加成 +<bonus>%</#cdd6f4>'
+# 特殊竿放在副手时的提示，单行 MiniMessage。
+rod-main-hand: '<#f9e2af>请把特殊鱼竿放在主手使用。'
 # 抛竿检查。
 no-bait: '<#f9e2af>请将鱼饵放在副手。</#f9e2af>'
 disabled: '<#f9e2af>钓鱼暂未开放。</#f9e2af>'
@@ -41,21 +43,21 @@ signals:
   tension: '<gray>张力</gray> <tension_bar> <tension>% <hint>'
   # 路亚阶段。
   lure-pull: '<yellow>右键抽动</yellow>'
-  lure-pause: '<green>停顿诱鱼</green>'
+  lure-pause: '<green>等待下一轮</green>'
   # 海钓的不同阶段。
-  surf-pull: '<#a6e3a1>潜行收线</#a6e3a1>'
-  surf-release: '<#f38ba8>松手放线</#f38ba8>'
+  surf-pull: '<#a6e3a1>潜行向右</#a6e3a1>'
+  surf-release: '<#f38ba8>松开向左</#f38ba8>'
   # 手竿。
   pole: '<#cdd6f4>潜行拉，松手放</#cdd6f4>'
   # 矶钓和飞蝇。
-  iso: '<yellow>漂讯</yellow> <cursor_bar> <gray>金色区右键</gray>'
-  fly: '<light_purple>节拍</light_purple> <cursor_bar> <gray>金色区右键</gray>'
+  iso: '<yellow>漂讯</yellow> <cursor_bar> <gray>绿区右键</gray>'
+  fly: '<light_purple>节拍</light_purple> <cursor_bar> <gray>绿区右键</gray>'
   # 进度完成后真实抬头收鱼，不强制修改视角。
   landing: '<#f9e2af>抬头收鱼！</#f9e2af>'
   # 时机玩法的右键提示。
-  timing: '<#f9e2af>金色区右键</#f9e2af>'
+  timing: '<#f9e2af>绿区右键</#f9e2af>'
   # 文字回退显示动态目标区，不显示固定中心。
-  random-target: '<yellow>指针 <cursor>% · 目标 <target>% ±<width>%</yellow>'
+  random-target: '<yellow>鱼 <cursor>% · 目标 <target>% ±<width>%</yellow>'
 modes:
   # 五类操作名称。
   lure: '路亚·抽停'
@@ -70,7 +72,7 @@ fish-lore:
   stars: '<!i><yellow><stars></yellow>'
   # 自动量纲，例如500g 25cm、1.2kg 1.5m、1g 5mm；不手动追加单位。
   size: '<!i><gray><weight_display> <length_display></gray>'
-# 仅神话和传说调用，其他档位即使5星也不公告。
+# 仅神话、传说和隐藏调用，其他档位即使5星也不公告。
 catch-broadcast: '<#89dceb><player></#89dceb><#cdd6f4> 使用<#f9e2af><rod></#f9e2af>，钓获了<#89dceb><fish></#89dceb> <#a6e3a1><weight_display></#a6e3a1>！</#cdd6f4>'
 # 饵料发放。
 bait-given: '<#a6e3a1>已发放 <bait>。</#a6e3a1>'
@@ -78,11 +80,30 @@ bait-given: '<#a6e3a1>已发放 <bait>。</#a6e3a1>'
 sale:
   # CE样品鱼没有签名，不能回收。
   invalid: '<#f9e2af>仅回收真实钓获的鱼。</#f9e2af>'
-  # 每次只估价并出售1条，切换背包槽位会重新估价；不托管原物品。
-  limit: '<#f9e2af>每次回收1条。</#f9e2af>'
+  # 可选择的背包范围，单行 MiniMessage。
+  limit: '<#f9e2af>可选择主背包和快捷栏的 36 格鱼获。</#f9e2af>'
+  # 发现异常堆叠时的提示，单行 MiniMessage。
+  stacked: '<#ffca8a>这格鱼获没有独立编号，不能按堆叠数量回收。'
+  # 编号重复、已回收或正在核账，单行 MiniMessage。
+  duplicate: '<#ffca8a>这条鱼已选中、已回收或正在结算，请检查选择。'
+  # 全选时跳过的异常、重复或已结算槽数，amount 为 1～36。
+  skipped: '<#ffca8a>已跳过 <amount> 格堆叠、重复或已登记的鱼获。'
+  # 未安装经济插件或无法读取余额时替代数字的纯文本，建议 1～6 字。
+  balance-unknown: '暂不可用'
+  # 账本不可写或队列繁忙时不扣鱼，单行 MiniMessage。
+  ledger: '<#ffca8a>回收账本暂不可用，本次没有扣鱼，请稍后再试。'
+  # 全选时没有找到可回收的鱼，单行 MiniMessage。
+  none: '<#f9e2af>背包和快捷栏中没有可回收的鱼获。'
+  # 选择中预览，amount 为本格选中条数，单行 MiniMessage。
+  preview: '<#99f6e4>已选 <amount> 条'
+  # 估价后的预览，price 为本格小计，单行 MiniMessage。
+  preview-priced: '<#99f6e4>已选 <amount> 条  <#64748b>·  <#ffd686>小计 <price> 金币'
+  # 移除预览的操作提示，单行 MiniMessage。
+  remove: '<#94a3b8>左键移除这一格'
   # 空选择。
   empty: '<#f9e2af>点击背包鱼获加入。</#f9e2af>'
   # 快照或报价30秒过期。
+  # 手中物品发生变化时的文字提示，可自定义 MiniMessage。
   changed: '<#f9e2af>报价已失效，请重选。</#f9e2af>'
   # 缺少Vault经济前置时仍可估价。
   no-economy: '<#f9e2af>经济未就绪，仅可估价。</#f9e2af>'
@@ -95,18 +116,18 @@ sale:
   # 成功反馈。
   sold: '<#a6e3a1>回收 <amount> 条，获得 <price> 金币。</#a6e3a1>'
 
-# 咬钩时只提示一次；HUD绿色上箭头=收线，红色暂停=放线，金色区=右键，白色上箭头=抬头。
+# 咬钩时只提示一次；绿区为判定区，灰色表示已经出手，白色上箭头=抬头。
 instructions:
-  # 路亚每次停顿时长独立变化，按绿色箭头抽动。
-  lure: '<#89dceb>路亚</#89dceb><#cdd6f4>：绿灯右键，红灯停；满格抬头。</#cdd6f4>'
+  # 路亚每轮在绿区内抽动一次。
+  lure: '<#89dceb>路亚</#89dceb><#cdd6f4>：进绿区右键，每轮一次；满格抬头。</#cdd6f4>'
   # 手竿也会出现随机挣扎。
-  pole: '<#89dceb>手竿</#89dceb><#cdd6f4>：绿灯潜行，红灯松手；满格抬头。</#cdd6f4>'
-  # 金色区每轮变化。
-  iso: '<#89dceb>矶钓</#89dceb><#cdd6f4>：金色区右键；满格抬头。</#cdd6f4>'
+  pole: '<#89dceb>手竿</#89dceb><#cdd6f4>：潜行向右，松开向左；满格抬头。</#cdd6f4>'
+  # 绿区每轮变化。
+  iso: '<#89dceb>矶钓</#89dceb><#cdd6f4>：绿区右键；满格抬头。</#cdd6f4>'
   # 海钓冲刺和停顿长度均随机。
-  surf: '<#89dceb>海钓</#89dceb><#cdd6f4>：绿灯潜行，红灯松手；满格抬头。</#cdd6f4>'
+  surf: '<#89dceb>海钓</#89dceb><#cdd6f4>：潜行向右，松开向左；满格抬头。</#cdd6f4>'
   # 飞蝇速度和目标均变化。
-  fly: '<#89dceb>飞蝇</#89dceb><#cdd6f4>：金色区右键；满格抬头。</#cdd6f4>'
+  fly: '<#89dceb>飞蝇</#89dceb><#cdd6f4>：绿区右键；满格抬头。</#cdd6f4>'
 
 # 公屏里程碑保存到history，重启不会重复首次；同一次钓获只发送优先级最高的一条。
 milestones:
@@ -121,7 +142,7 @@ milestones:
   # 纪录悬浮额外显示原纪录与原纪录持有者。
   record-details: '<#89dceb><fish></#89dceb> <#f9e2af><stars></#f9e2af><newline><#a6e3a1>本次 <weight_display> · <length_display></#a6e3a1><newline><#cdd6f4>原纪录 <previous_weight_display> · <previous-player></#cdd6f4>'
 # 公屏统一灰色前缀，参考服主提供的Noir色板；不修改其他插件语言。
-public-prefix: '<#555555>[<#89dceb>钓鱼系统</#89dceb>]</#555555> '
+public-prefix: '<#64748b>[<gradient:#67e8f9:#5eead4>钓鱼系统</gradient>]</#64748b>'
 # 公告鱼竿名=档位名称+类型名称，取当前会话快照；例钻石路亚竿。
 rods:
   # 五种类型，名称可自由修改。
@@ -154,35 +175,364 @@ rod-lore:
   # uses剩余耐久0～100，maximum初始上限100。
   durability: '<!i><#cdd6f4>耐久 <#89dceb><uses></#89dceb><#555555>/<maximum></#555555></#cdd6f4>'
 
-# 随机途中变招，准星下方/文字HUD使用；资源字体显示相同提示。
+# 途中事件在准星下方显示动作与倒计时。支持 MiniMessage，建议每条使用两个字的事件名和四个字的动作。
 encounters:
-  # 鱼跃时抬头。
-  '0': '<font:cloudx_fishing:prompt_small><#89dceb>鱼跃！抬头提竿 ↑</#89dceb></font>'
-  # 回游时松开潜行。
-  '1': '<font:cloudx_fishing:prompt_small><#a6e3a1>回游！松手放线</#a6e3a1></font>'
+  # 鱼跃时抬头至俯仰角不大于 -25 度。
+  '0': '<#8de6ff>鱼跃</#8de6ff>·<#fff2d1>抬头提竿</#fff2d1>'
+  # 回游时松开潜行键。
+  '1': '<#92f3b4>回游</#92f3b4>·<#fff2d1>松开潜行</#fff2d1>'
   # 侧冲时右键一次。
-  '2': '<font:cloudx_fishing:prompt_small><#f9e2af>侧冲！右键抽竿</#f9e2af></font>'
-  # 退后约0.22格，不能只发送按键而不移动。
-  '3': '<font:cloudx_fishing:prompt_small><#89dceb>后退拉鱼！向后走 ↓</#89dceb></font>'
-  # 左右摆头两次解除横向约束，窗口最多2秒。
-  '4': '<font:cloudx_fishing:prompt_small><#f38ba8>被反拉！左右摆头挣脱 ↔</#f38ba8></font>'
-# 操作提示用独立小字体，位于准星下方；caught奖励保留原版大字。
+  '2': '<#ffcf73>侧冲</#ffcf73>·<#fff2d1>右键抽竿</#fff2d1>'
+  # 远离鱼钩移动至少 0.22 格。
+  '3': '<#88d7ff>拖拽</#88d7ff>·<#fff2d1>后退一步</#fff2d1>'
+  # 开启视角约束时左右转头换向两次，窗口最多 2 秒。
+  '4': '<#ff9b83>反拉</#ff9b83>·<#fff2d1>左右摆头</#fff2d1>'
+# 提示使用 MiniMessage，可修改文字与颜色。等待、操作和事件在准星下方，主副标题自动使用描边字体。
 prompts:
-  # 等待由插件控制，不依赖原版BITE。
-  waiting: '<font:cloudx_fishing:prompt_small><#89dceb>等待鱼讯…</#89dceb></font>'
+  # 资源字体开启时与小鱼同排显示，建议 4～6 个字，末尾自动附加动态圆点。
+  waiting: '<#fff2d1>等待咬钩</#fff2d1>'
   # 五种鱼竿的常规操作。
-  lure: '<font:cloudx_fishing:prompt_small><#a6e3a1>绿灯右键 · 红灯停手</#a6e3a1></font>'
-  pole: '<font:cloudx_fishing:prompt_small><#a6e3a1>潜行收线 · 松手降温</#a6e3a1></font>'
-  iso: '<font:cloudx_fishing:prompt_small><#f9e2af>指针进金色区时右键</#f9e2af></font>'
-  surf: '<font:cloudx_fishing:prompt_small><#a6e3a1>平稳收线 · 冲刺放线</#a6e3a1></font>'
-  fly: '<font:cloudx_fishing:prompt_small><#f9e2af>看准节拍 · 金色区右键</#f9e2af></font>'
-  # 结束阶段与结果。
-  landing: '<font:cloudx_fishing:prompt_small><#f9e2af>抬头收鱼 ↑</#f9e2af></font>'
+  lure: '<#a6e3a1>鱼进绿区右键 · 每轮一次</#a6e3a1>'
+  pole: '<#a6e3a1>潜行向右 · 松开向左</#a6e3a1>'
+  iso: '<#f9e2af>鱼进绿区右键 · 每轮一次</#f9e2af>'
+  surf: '<#a6e3a1>潜行向右 · 松开向左</#a6e3a1>'
+  fly: '<#f9e2af>看准节拍 · 进绿区右键</#f9e2af>'
+  # 进度满时的抬头提示。
+  landing: '<#f9e2af>抬头收鱼 ↑</#f9e2af>'
+  # 钓获主标题，<fish> 为鱼名。
   caught: '<#a6e3a1>钓获 <fish>！</#a6e3a1>'
   # 奖励副行：星级、自动单位重量与长度，最多两位小数，不额外追加单位。
-  reward-details: '<#f9e2af><stars></#f9e2af> <#555555>·</#555555> <#a6e3a1><weight_display></#a6e3a1> <#555555>·</#555555> <#89dceb><length_display></#89dceb>'
-  cancelled: '<font:cloudx_fishing:prompt_small><#cdd6f4>已收竿</#cdd6f4></font>'
-  escaped: '<font:cloudx_fishing:prompt_small><#f9e2af>鱼脱钩了</#f9e2af></font>'
-  timeout: '<font:cloudx_fishing:prompt_small><#f9e2af>鱼逃走了</#f9e2af></font>'
-  line-broken: '<font:cloudx_fishing:prompt_small><#f38ba8>张力过高，断线了</#f38ba8></font>'
-  changed: '<font:cloudx_fishing:prompt_small><#f9e2af>物品变化，已收竿</#f9e2af></font>'
+  reward-details: '<#f9e2af><stars></#f9e2af> <#cdd6f4>·</#cdd6f4> <#a6e3a1><weight_display></#a6e3a1> <#cdd6f4>·</#cdd6f4> <#89dceb><length_display></#89dceb>'
+  # 主动收竿时的文字提示，可自定义 MiniMessage。
+  cancelled: '<#cdd6f4>已收竿</#cdd6f4>'
+  # 鱼脱钩时的文字提示，可自定义 MiniMessage。
+  escaped: '<#f9e2af>鱼脱钩了</#f9e2af>'
+  # 操作超时时的文字提示，可自定义 MiniMessage。
+  timeout: '<#f9e2af>鱼逃走了</#f9e2af>'
+  # 张力满后断线时的文字提示，可自定义 MiniMessage。
+  line-broken: '<#f38ba8>张力过高，断线了</#f38ba8>'
+  # 手中物品发生变化时的文字提示，可自定义 MiniMessage。
+  changed: '<#f9e2af>物品变化，已收竿</#f9e2af>'
+
+# 物品说明，颜色为 MiniMessage 十六进制 RGB，保留各行的占位符。
+item-style:
+  # 五种鱼获的品级标题，area 取鱼池中文名。
+  fish:
+    # 普通档标题。
+    common: '<gradient:#f1f5f9:#93c5fd>◆ 普通鱼获</gradient>  <#64748b>·  <#bae6fd><area>'
+    # 高级档标题。
+    advanced: '<gradient:#a7f3d0:#34d399>◆ 高级鱼获</gradient>  <#64748b>·  <#bae6fd><area>'
+    # 稀有档标题。
+    rare: '<gradient:#67e8f9:#60a5fa>◆ 稀有鱼获</gradient>  <#64748b>·  <#bae6fd><area>'
+    # 神话档标题。
+    mythic: '<gradient:#e9d5ff:#c084fc>◆ 神话鱼获</gradient>  <#64748b>·  <#bae6fd><area>'
+    # 传说档标题。
+    legendary: '<gradient:#fff2a6:#ff963d>◆ 传说鱼获</gradient>  <#64748b>·  <#bae6fd><area>'
+    # 隐藏鱼物品标题，area 为全部水域。
+    hidden: '<gradient:#ff88c4:#ffe78a:#75f7ee>✦ 隐藏鱼获</gradient>  <#64748b>·  <#bae6fd><area>'
+  # 五档鱼竿的材质标题。
+  rod:
+    # 铂金档标题。
+    platinum: '<gradient:#f8fafc:#a5b4fc>◆ 铂金钓具</gradient>'
+    # 黄金档标题。
+    gold: '<gradient:#fef3c7:#f59e0b>◆ 黄金钓具</gradient>'
+    # 钻石档标题。
+    diamond: '<gradient:#a5f3fc:#22d3ee>◆ 钻石钓具</gradient>'
+    # 合金档标题。
+    alloy: '<gradient:#d8b4fe:#fb7185>◆ 合金钓具</gradient>'
+    # 水晶档标题。
+    crystal: '<gradient:#67e8f9:#e879f9>◆ 水晶钓具</gradient>'
+  # 鱼获与钓具数据，支持 MiniMessage 渐变。
+  # 亮星、暗星之和为五颗。
+  stars: '<#94a3b8>品质   <gradient:#fff2a6:#fbbf24><stars></gradient><#475569><dim>'
+  # 体长和重量已含单位。
+  size: '<#94a3b8>体长   <#67e8f9><length>  <#475569>|  <#94a3b8>体重   <#fde68a><weight>'
+  # 鱼获查看和回收指令。
+  fish-tip: '<#5eead4>/cf 图鉴  <#64748b>·  <#fcd34d>/cf sell <#94a3b8>估价'
+  # 剩余耐久大于15，进度条共10格。
+  wear: '<#94a3b8>耐久   <#5eead4><full><#475569><empty>  <white><uses><#64748b>/<maximum>'
+  # 剩余耐久0至15，红色提示。
+  low: '<#fda4af>耐久   <#fb7185><full><#475569><empty>  <#fda4af><uses><#64748b>/<maximum>'
+  # 鱼竿增加的成功率百分点。
+  bonus: '<#94a3b8>钓获加成   <#86efac>+<bonus>%'
+  # 满进度时的操作提示。
+  landing: '<#64748b>收竿   <#bae6fd>进度满后抬头提竿'
+  # 鱼饵配置中的基础概率，0至100。
+  chance: '<#94a3b8>基础成功率   <#fef08a><chance>%'
+  # 副手装备提示，单行。
+  offhand: '<#94a3b8>使用   <#a5f3fc>放在副手，主手持竿'
+  # 鱼获成功领取的消耗。
+  consume: '<#94a3b8>消耗   <#86efac>钓获成功后扣除 1 份'
+  # 按竿型显示的实际操作提示。
+  action:
+    # 路亚操作。
+    lure: '<#94a3b8>路亚   <#e2e8f0>鱼进绿区右键抽竿，每轮一次'
+    # 矶钓操作。
+    iso: '<#94a3b8>矶钓   <#e2e8f0>鱼进绿区右键，集齐四颗宝石'
+    # 飞蝇操作。
+    fly: '<#94a3b8>飞蝇   <#e2e8f0>看准节拍，鱼进绿区右键'
+    # 手竿操作。
+    pole: '<#94a3b8>手竿   <#e2e8f0>潜行向右，松开向左，跟紧鱼'
+    # 海钓操作。
+    surf: '<#94a3b8>海钓   <#e2e8f0>按放潜行键，让绿区跟随鱼'
+  # 鱼饵短句按 CE 物品 ID 对应，描述外观和气味。
+  bait:
+    # earthworm 的分类与描述。
+    bait_earthworm: '<gradient:#fecaca:#fb7185>◆ 虫饵</gradient>  <#cbd5e1>红蚯蚓轻轻卷起尾尖'
+    # mealworm 的分类与描述。
+    bait_mealworm: '<gradient:#fecaca:#fb7185>◆ 虫饵</gradient>  <#cbd5e1>金黄虫身，细小的足还在动'
+    # maggot 的分类与描述。
+    bait_maggot: '<gradient:#fecaca:#fb7185>◆ 虫饵</gradient>  <#cbd5e1>乳白的小虫，挂在钩尖'
+    # corn 的分类与描述。
+    bait_corn: '<gradient:#fef3c7:#f59e0b>◆ 天然饵</gradient>  <#cbd5e1>饱满的玉米粒，带着甜香'
+    # shrimp 的分类与描述。
+    bait_shrimp: '<gradient:#fef3c7:#f59e0b>◆ 天然饵</gradient>  <#cbd5e1>虾壳透亮，虾须随水飘动'
+    # fish_strip 的分类与描述。
+    bait_fish_strip: '<gradient:#fef3c7:#f59e0b>◆ 天然饵</gradient>  <#cbd5e1>银亮的鱼皮在水下闪光'
+    # wheat_dough 的分类与描述。
+    bait_wheat_dough: '<gradient:#bbf7d0:#2dd4bf>◆ 混合饵</gradient>  <#cbd5e1>揉成小团，还留着麦香'
+    # krill_pellet 的分类与描述。
+    bait_krill_pellet: '<gradient:#bbf7d0:#2dd4bf>◆ 混合饵</gradient>  <#cbd5e1>细碎的磷虾压成一粒'
+    # aroma_boilie 的分类与描述。
+    bait_aroma_boilie: '<gradient:#bbf7d0:#2dd4bf>◆ 混合饵</gradient>  <#cbd5e1>圆润饱满，果香浓郁'
+    # spinner 的分类与描述。
+    bait_spinner: '<gradient:#93c5fd:#d8b4fe>◆ 拟饵</gradient>  <#cbd5e1>叶片旋转，映出细碎的光'
+    # minnow 的分类与描述。
+    bait_minnow: '<gradient:#93c5fd:#d8b4fe>◆ 拟饵</gradient>  <#cbd5e1>仿生小鱼，入水轻摆'
+    # feather_fly 的分类与描述。
+    bait_feather_fly: '<gradient:#93c5fd:#d8b4fe>◆ 拟饵</gradient>  <#cbd5e1>羽丝轻盈，像落水的飞虫'
+    # 自定义鱼饵显示名。
+    default: '<#67e8f9>◆ 鱼饵  <bait>'
+
+# 钓鱼系统主菜单，每项为单行 MiniMessage 文本，短标题和提示可自定义。
+hub:
+  # 顶部中央的新手教程入口，单行 MiniMessage。
+  tutorial: '<gradient:#ffdb85:#72f3db>新手教程</gradient>'
+  # 入口说明，单行 MiniMessage。
+  tutorial-tip: '<#cbd5e1>观看钓鱼演示 <#64748b>· <#81e6ca>不消耗鱼饵和耐久'
+  # 三行箱子标题，建议不超过 16 个汉字。
+  title: '<gradient:#075985:#0d9488><bold>钓鱼系统</bold></gradient>'
+  # 图鉴入口名称。
+  atlas: '<#67e8f9>鱼类图鉴'
+  # 图鉴入口提示。
+  atlas-tip: '<#cbd5e1>按水域查看鱼种和个人纪录'
+  # 估价与售卖入口名称。
+  sell: '<#5eead4>卖鱼'
+  # 估价与售卖流程提示。
+  sell-tip: '<#cbd5e1>单条、同种或全选，估价后确认出售'
+  # 手持鱼竿入口名称。
+  info: '<#67e8f9>鱼竿信息'
+  # 手持鱼竿入口提示。
+  info-tip: '<#cbd5e1>查看主手鱼竿的耐久和加成'
+  # 取消当前钓鱼的按钮名称。
+  cancel: '<#5eead4>收竿'
+  # 收竿提示。
+  cancel-tip: '<#cbd5e1>结束本次钓鱼'
+  # 仅管理员可见的入口。
+  admin: '<#94a3b8>钓鱼管理'
+  # 仅预填管理命令。
+  admin-tip: '<#cbd5e1>查看发放与重载指令'
+  # 发放竿提示，点击后预填命令。
+  prompt-give: '<#67e8f9>发放鱼竿  <gray>/cf give 玩家 类型 档位'
+  # 发放鱼饵提示，点击后预填命令。
+  prompt-bait: '<#67e8f9>发放鱼饵  <gray>/cf bait 玩家 鱼饵'
+  # 重载提示，点击后预填命令。
+  prompt-reload: '<#67e8f9>重载配置  <gray>/cf reload'
+
+  # 钓鱼生涯入口，单行 MiniMessage。
+  career: '<#ffcf68>生涯奖励'
+  # 生涯入口说明。
+  career-tip: '<#cbd5e1>收集不同鱼种，领取金币'
+  # 全服排行入口。
+  rank: '<#67e8f9>全服排行榜'
+  # 排行入口说明。
+  rank-tip: '<#cbd5e1>查看收集、钓获和重量排名'
+# 生涯菜单文本，每项为单行 MiniMessage，保留尖括号内的变量。
+career:
+  # 指令帮助。
+  help: '<#89dceb>/cf 生涯 <gray>领取奖励  <#89dceb>/cf 排行榜 <gray>查看全服前十'
+  # 生涯窗口标题。
+  title: '<gradient:#975414:#b0781d>钓鱼生涯</gradient>'
+  # 数据读取提示。
+  loading: '<gray>正在处理…'
+  # 返回系统菜单。
+  back: '<#67e8f9>返回钓鱼系统'
+  # count 为累计不同鱼种数。
+  total: '<#67e8f9>已收集 <white><count> <#67e8f9>种鱼'
+  # 说明金色图标含义。
+  tip: '<gray>点击闪光的金锭领取奖励'
+  # target 为目标种数，count 为已有种数。
+  species: '<#ffda85>收集 <target> 种鱼  <gray><count> / <target>'
+  # 首次高级鱼的按钮。
+  first-advanced: '<#86efac>首次钓获高级鱼'
+  # 首次稀有鱼的按钮。
+  first-rare: '<#38bdf8>首次钓获稀有鱼'
+  # 首次神话鱼的按钮。
+  first-mythic: '<#d8b4fe>首次钓获神话鱼'
+  # 首次传说鱼的按钮。
+  first-legendary: '<#fbbf24>首次钓获传说鱼'
+  # 隐藏首钓奖励开启时显示。
+  first-hidden: '<gradient:#ff88c4:#ffe78a:#75f7ee>首次钓获隐藏鱼</gradient>'
+  # coins 为该档奖励金币。
+  money: '<gray>奖励  <#ffd363><coins> 金币'
+  # 目标未达成。
+  locked: '<#94a3b8>尚未达成'
+  # 已达成且未领取。
+  ready: '<#ffce54>✦ 点击领取'
+  # 已经入账。
+  paid: '<#5eead4>已领取'
+  # 处理中或结果未知，禁止再次发放。
+  pending: '<#fbbf24>处理中，若长时间未到账请联系管理员'
+  # 领取成功反馈。
+  success: '<#5eead4>已领取 <#ffd363><coins> 金币'
+  # 状态变化反馈。
+  changed: '<gray>奖励状态已更新'
+  # 发放被拒绝。
+  failed: '<#fda4af>本次未发放，请稍后重试'
+  # 文件不可用或队列拥塞。
+  error: '<#fda4af>暂时无法读取钓鱼档案，请稍后重试'
+  # 经济结果未知。
+  uncertain: '<#fda4af>奖励入账待核对，请联系管理员'
+# 全服榜单文本，每项为单行 MiniMessage。
+rank:
+  # 排名菜单标题。
+  title: '<#075985>全服钓鱼榜 · 前十'
+  # 鱼种数排序。
+  species: '<#67e8f9>收集种数'
+  # 成功钓获次数排序。
+  catches: '<#67e8f9>累计钓获'
+  # 单鱼最大重量排序。
+  weight: '<#67e8f9>最重单鱼'
+  # 榜单切换说明。
+  tip: '<gray>点击切换榜单，数据缓存 30 秒'
+  # 无成绩时显示。
+  none: '<gray>暂时无人上榜'
+  # rank 为名次，name 为玩家名。
+  row: '<#ffda85>第 <rank> 名  <white><name>'
+  # species 为去重种数。
+  value-species: '<#5eead4><species> 种鱼'
+  # catches 为总数。
+  value-catches: '<#5eead4><catches> 次钓获'
+  # weight 为单鱼最重值和单位。
+  value-weight: '<#5eead4><weight>'
+
+# 教程窗口与动画使用 MiniMessage 配色。
+tutorial:
+  # 指令帮助，单行。
+  help: '<#8de6ff>/cf 教程 <gray>观看钓鱼演示'
+  # 服务端未安装字体时的提示，单行。
+  missing: '<yellow>缺少钓鱼教程资源，请联系服主安装教程包并重启。'
+  # 翻页按钮文字，最多四个汉字。修改本节图文后须运行 build_tutorial.py 重建教程包。
+  previous-button: '<#d7f4ff>上一步'
+  # 右侧翻页按钮，最多四个汉字。
+  next-button: '<#afffe3>下一步'
+  # 第十页返回总菜单的按钮，最多四个汉字。
+  done-button: '<#afffe3>完成'
+  # 自动播放时的中间按钮，最多三个汉字，暂停后可手动翻页。
+  pause-button: '<#ffe8a7>暂停'
+  # 手动模式的中间按钮，最多三个汉字，从当前课继续播放。
+  auto-button: '<#ffe8a7>播放'
+  # 第四课实操按钮，最多三字。以下练习图文使用十六进制颜色，重建教程资源后生效。
+  practice-button: '<#fff0b7>练习'
+  # 练习标题，最多十个字。
+  practice-title: '<#ffdfa0>右键命中练习'
+  # 练习提示，最多二十个字。
+  practice-guide: '<#d7f4ff>小鱼游进绿区时，点鼠标右键'
+  # 等待时提示，最多十八字。
+  practice-ready: '<#9bdde3>等小鱼进入绿区'
+  # 命中时机提示，最多十八字。
+  practice-now: '<#7bffcc>现在点右键'
+  # 提前点击后提示，最多十八字。
+  practice-early: '<#ffbc92>早了一点，等它游进来'
+  # 迟点后提示，最多十八字。
+  practice-late: '<#ffbc92>晚了一点，下一轮再试'
+  # 第一次命中提示，最多十八字。
+  practice-hit: '<#ffdf93>命中！再来一次'
+  # 第二次命中提示，最多十八字。
+  practice-finished: '<#8dffcd>两次命中，练习完成'
+  # 误点左键提示，最多十八字。
+  practice-right_only: '<#ffbc92>请点鼠标右键'
+  # 练习操作区，最多四字。
+  practice-tap: '<#fff4d2>右键'
+  # 背包说明，最多十字。
+  practice-tray: '<#9dd7da>练习不消耗物品'
+  # 参数错误提示，auto 与 manual 可指定第 1～10 页，practice 进入第四课实操。
+  usage: '<#ffe8a7>/cf 教程 [auto|manual] [页码 1–10]  ·  /cf 教程 practice'
+  # 关闭教程的说明，单行，最多八个字符。
+  exit-tip: '<#d2e6f5>Esc 退出'
+  # 每页三行使用 MiniMessage 十六进制颜色与文本。
+  # 第1步标题，最多九个汉字。
+  title-0: '<#ffdfa0>等待咬钩'
+  # 第1步操作，最多十九个汉字。
+  action-0: '<#eafaff>主手拿特殊鱼竿，副手放鱼饵'
+  # 第1步说明，最多十九个汉字。
+  detail-0: '<#97d6d6>对水面右键抛竿，等小鱼上钩'
+  # 第2步标题，最多九个汉字。
+  title-1: '<#ffdfa0>游鱼与刻度'
+  # 第2步操作，最多十九个汉字。
+  action-1: '<#eafaff>金色小鱼代表鱼的位置'
+  # 第2步说明，最多十九个汉字。
+  detail-1: '<#97d6d6>沿刻度看方向，留意加速和急转'
+  # 第3步标题，最多九个汉字。
+  title-2: '<#ffdfa0>手竿与海竿'
+  # 第3步操作，最多十九个汉字。
+  action-2: '<#eafaff>按住潜行，绿区向右移动'
+  # 第3步说明，最多十九个汉字。
+  detail-2: '<#97d6d6>松开向左，让小鱼留在绿区里'
+  # 第4步标题，最多九个汉字。
+  title-3: '<#ffdfa0>路亚、矶钓与飞蝇'
+  # 第4步操作，最多十九个汉字。
+  action-3: '<#eafaff>鱼游进绿区时，点一次右键'
+  # 第4步说明，最多十九个汉字。
+  detail-3: '<#97d6d6>点上方「练习」试两次，或点下一步'
+  # 第5步标题，最多九个汉字。
+  title-4: '<#ffdfa0>收线进度'
+  # 第5步操作，最多十九个汉字。
+  action-4: '<#eafaff>跟准小鱼或成功命中，金条会增长'
+  # 第5步说明，最多十九个汉字。
+  detail-4: '<#97d6d6>金条填满后，准备抬头收鱼'
+  # 第6步标题，最多九个汉字。
+  title-5: '<#ffdfa0>矶钓宝石'
+  # 第6步操作，最多十九个汉字。
+  action-5: '<#eafaff>矶钓用四颗宝石代替金条'
+  # 第6步说明，最多十九个汉字。
+  detail-5: '<#97d6d6>每次命中点亮一颗，四颗亮齐收鱼'
+  # 第7步标题，最多九个汉字。
+  title-6: '<#ffdfa0>鱼线张力'
+  # 第7步操作，最多十九个汉字。
+  action-6: '<#eafaff>下方橙条变红时，小心断线'
+  # 第7步说明，最多十九个汉字。
+  detail-6: '<#97d6d6>跟准或命中能卸力，涨满就会断线'
+  # 第8步标题，最多九个汉字。
+  title-7: '<#ffdfa0>途中事件'
+  # 第8步操作，最多十九个汉字。
+  action-7: '<#eafaff>出现提示时，先暂停追鱼'
+  # 第8步说明，最多十九个汉字。
+  detail-7: '<#97d6d6>看图标旁的文字，按提示做动作'
+  # 第9步标题，最多九个汉字。
+  title-8: '<#ffdfa0>事件倒计时'
+  # 第9步操作，最多十九个汉字。
+  action-8: '<#eafaff>细线缩短，代表剩余时间减少'
+  # 第9步说明，最多十九个汉字。
+  detail-8: '<#97d6d6>在它消失前完成动作，就能卸力'
+  # 第10步标题，最多九个汉字。
+  title-9: '<#ffdfa0>抬头收鱼'
+  # 第10步操作，最多十九个汉字。
+  action-9: '<#eafaff>看到向上箭头，抬头提竿'
+  # 第10步说明，最多十九个汉字。
+  detail-9: '<#97d6d6>能否钓获还取决于鱼竿和鱼饵'
+
+# 只用于收回旧版本留在地上或竿上的鱼饵。以下各项均为单行 MiniMessage。
+tin:
+  # 旧放置物的悬浮名，bait 为鱼饵名，left 为剩余数量，范围 1～16。
+  label: '<#ffdf93><bait> <#92ffe0>×<left>  <#a5f3fc>右键收回'
+  # 非放置者且没有管理员权限时的提示。
+  owner: '<#f9e2af>只有放置者或管理员能收回这些鱼饵。'
+  # 成功收回时的提示，bait 为鱼饵名，left 为数量，范围 1～16。
+  picked: '<#99f6e4>已收回 <bait> ×<left>，放在副手即可使用。'
+  # 数据无效、对应 CE 物品缺失或已禁用时的提示。
+  invalid: '<#f9e2af>这些鱼饵暂不可用，请联系服主。'
+  # 背包没有空格时的提示，不会丢弃或销毁鱼饵。
+  full: '<#f9e2af>背包已满，请空出一格再收回鱼饵。'
+  # 旧竿的一份鱼饵尚未退回时的提示。
+  return-space: '<#f9e2af>请空出一格背包，重新选中鱼竿以收回旧鱼饵。'

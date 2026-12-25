@@ -1,0 +1,94 @@
+# CE原生分类目录；不注册合成配方，不改变物品Lore。
+categories:
+  # 主分类，在CE物品浏览器中显示。
+  cloudx_fishing:rods:
+    # 仅从钓鱼系统目录进入。布尔值。
+    hidden: true
+    # 越大排序越靠前，整数。
+    priority: 10
+    # 分类显示名，MiniMessage。
+    name: '<!i><aqua>特殊鱼竿</aqua>'
+    # 分类图标使用本包物品ID。
+    icon: cloudx_fishing:rod_lure_diamond
+    # #开头代表子分类ID。
+    list:
+      - '#cloudx_fishing:rods_lure'
+      - '#cloudx_fishing:rods_pole'
+      - '#cloudx_fishing:rods_iso'
+      - '#cloudx_fishing:rods_surf'
+      - '#cloudx_fishing:rods_fly'
+  # 路亚竿，只在主分类中进入。
+  cloudx_fishing:rods_lure:
+    # 子分类名称。
+    name: '<!i><white>路亚竿</white>'
+    # 不单独挤占主分类列表。
+    hidden: true
+    # 子分类图标。
+    icon: cloudx_fishing:rod_lure_diamond
+    # 按铂金、黄金、钻石、合金、水晶排列。
+    list:
+      - cloudx_fishing:rod_lure_platinum
+      - cloudx_fishing:rod_lure_gold
+      - cloudx_fishing:rod_lure_diamond
+      - cloudx_fishing:rod_lure_alloy
+      - cloudx_fishing:rod_lure_crystal
+  # 手竿，只在主分类中进入。
+  cloudx_fishing:rods_pole:
+    # 子分类名称。
+    name: '<!i><white>手竿</white>'
+    # 不单独挤占主分类列表。
+    hidden: true
+    # 子分类图标。
+    icon: cloudx_fishing:rod_pole_diamond
+    # 按铂金、黄金、钻石、合金、水晶排列。
+    list:
+      - cloudx_fishing:rod_pole_platinum
+      - cloudx_fishing:rod_pole_gold
+      - cloudx_fishing:rod_pole_diamond
+      - cloudx_fishing:rod_pole_alloy
+      - cloudx_fishing:rod_pole_crystal
+  # 矶钓竿，只在主分类中进入。
+  cloudx_fishing:rods_iso:
+    # 子分类名称。
+    name: '<!i><white>矶钓竿</white>'
+    # 不单独挤占主分类列表。
+    hidden: true
+    # 子分类图标。
+    icon: cloudx_fishing:rod_iso_diamond
+    # 按铂金、黄金、钻石、合金、水晶排列。
+    list:
+      - cloudx_fishing:rod_iso_platinum
+      - cloudx_fishing:rod_iso_gold
+      - cloudx_fishing:rod_iso_diamond
+      - cloudx_fishing:rod_iso_alloy
+      - cloudx_fishing:rod_iso_crystal
+  # 海钓竿，只在主分类中进入。
+  cloudx_fishing:rods_surf:
+    # 子分类名称。
+    name: '<!i><white>海钓竿</white>'
+    # 不单独挤占主分类列表。
+    hidden: true
+    # 子分类图标。
+    icon: cloudx_fishing:rod_surf_diamond
+    # 按铂金、黄金、钻石、合金、水晶排列。
+    list:
+      - cloudx_fishing:rod_surf_platinum
+      - cloudx_fishing:rod_surf_gold
+      - cloudx_fishing:rod_surf_diamond
+      - cloudx_fishing:rod_surf_alloy
+      - cloudx_fishing:rod_surf_crystal
+  # 飞蝇竿，只在主分类中进入。
+  cloudx_fishing:rods_fly:
+    # 子分类名称。
+    name: '<!i><white>飞蝇竿</white>'
+    # 不单独挤占主分类列表。
+    hidden: true
+    # 子分类图标。
+    icon: cloudx_fishing:rod_fly_diamond
+    # 按铂金、黄金、钻石、合金、水晶排列。
+    list:
+      - cloudx_fishing:rod_fly_platinum
+      - cloudx_fishing:rod_fly_gold
+      - cloudx_fishing:rod_fly_diamond
+      - cloudx_fishing:rod_fly_alloy
+      - cloudx_fishing:rod_fly_crystal

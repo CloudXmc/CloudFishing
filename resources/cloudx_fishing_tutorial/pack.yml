@@ -1,0 +1,10 @@
+# 资源包名称，单行文本。
+name: CloudFishing Tutorial
+# 作者名称，单行文本。
+author: xiaota888
+# 资源版本，语义化版本号。
+version: 1.5.1
+# 命名空间，与教程精灵一致。
+namespace: cloudx_fishing
+# 内容说明，单行文本。
+description: 钓鱼教程、动态聚光灯、操作练习与配乐

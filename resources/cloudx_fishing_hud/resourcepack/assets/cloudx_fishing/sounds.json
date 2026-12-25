@@ -1,0 +1,162 @@
+{
+  "cast": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.fishing_bobber.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "bite": {
+    "sounds": [
+      {
+        "name": "cloudx_fishing:fishing/bite",
+        "stream": false
+      }
+    ]
+  },
+  "reel": {
+    "sounds": [
+      {
+        "name": "cloudx_fishing:fishing/reel",
+        "stream": false
+      }
+    ]
+  },
+  "line_break": {
+    "sounds": [
+      {
+        "name": "cloudx_fishing:fishing/line_break",
+        "stream": false
+      }
+    ]
+  },
+  "catch_success": {
+    "sounds": [
+      {
+        "name": "cloudx_fishing:fishing/catch_success",
+        "stream": false
+      }
+    ]
+  },
+  "water_entry": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.fishing_bobber.splash",
+        "type": "event"
+      }
+    ]
+  },
+  "wait": {
+    "sounds": [
+      {
+        "name": "minecraft:block.bubble_column.bubble_pop",
+        "type": "event"
+      }
+    ]
+  },
+  "twitch": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.fishing_bobber.retrieve",
+        "type": "event"
+      }
+    ]
+  },
+  "run": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "strain": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bass",
+        "type": "event"
+      }
+    ]
+  },
+  "timing_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.hat",
+        "type": "event"
+      }
+    ]
+  },
+  "timing_miss": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.snare",
+        "type": "event"
+      }
+    ]
+  },
+  "progress": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "landing": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.pling",
+        "type": "event"
+      }
+    ]
+  },
+  "escape": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "retrieve": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.fishing_bobber.retrieve",
+        "type": "event"
+      }
+    ]
+  },
+  "rare_catch": {
+    "sounds": [
+      {
+        "name": "minecraft:ui.toast.challenge_complete",
+        "type": "event"
+      }
+    ]
+  },
+  "wheel_fast": {
+    "sounds": [
+      {
+        "name": "cloudx_fishing:fishing/wheel_fast",
+        "stream": false
+      }
+    ]
+  },
+  "release": {
+    "sounds": [
+      {
+        "name": "cloudx_fishing:fishing/release",
+        "stream": false
+      }
+    ]
+  },
+  "line_creak": {
+    "sounds": [
+      {
+        "name": "cloudx_fishing:fishing/line_creak",
+        "stream": false
+      }
+    ]
+  }
+}

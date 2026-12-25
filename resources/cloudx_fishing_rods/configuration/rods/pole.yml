@@ -1,0 +1,631 @@
+# 手竿：铂金/黄金/钻石/合金/水晶五档，无工作台配方。
+items:
+  # 铂金·手竿：无绕线轮、分节竿身、长握柄。
+  cloudx_fishing:rod_pole_platinum:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><white>铂金·手竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/platinum_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/platinum
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/pole/platinum
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/platinum
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/platinum
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/platinum_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/pole/platinum_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/platinum_tip10
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/platinum
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/pole/platinum
+
+  # 黄金·手竿：无绕线轮、分节竿身、长握柄。
+  cloudx_fishing:rod_pole_gold:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><gold>黄金·手竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/gold_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/gold
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/pole/gold
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/gold
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/gold
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/gold_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/pole/gold_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/gold_tip10
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/gold
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/pole/gold
+
+  # 钻石·手竿：无绕线轮、分节竿身、长握柄。
+  cloudx_fishing:rod_pole_diamond:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><aqua>钻石·手竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/diamond_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/diamond
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/pole/diamond
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/diamond
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/diamond
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/diamond_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/pole/diamond_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/diamond_tip10
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/diamond
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/pole/diamond
+
+  # 合金·手竿：无绕线轮、分节竿身、长握柄。
+  cloudx_fishing:rod_pole_alloy:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><gray>合金·手竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/alloy_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/alloy
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/pole/alloy
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/alloy
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/alloy
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/alloy_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/pole/alloy_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/alloy_tip10
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/alloy
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/pole/alloy
+
+  # 水晶·手竿：无绕线轮、分节竿身、长握柄。
+  cloudx_fishing:rod_pole_crystal:
+    # 必须保留原版鱼竿载体，才能使用抛线和收杆。
+    material: minecraft:fishing_rod
+    # 原版扣损禁用；实际剩余耐久由插件PDC记录，本资源未实现次数扣除。
+    data:
+      # MiniMessage显示名称；铂金white、黄金gold、钻石aqua。
+      item_name: '<!i><light_purple>水晶·手竿'
+      # 每格只能1把鱼竿，固定为1。
+      max_stack_size: 1
+      # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
+      unbreakable: true
+    # 禁止模型帧变化时客户端重复压低手臂。布尔值。
+    hand-animation-on-swap: false
+    # 背包与快捷栏固定使用单独的 48 像素图标。
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: [gui]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/crystal_cast
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/gui/pole/crystal
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/gui/pole/crystal
+        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
+          model:
+            type: minecraft:range_dispatch
+            property: minecraft:custom_model_data
+            index: 1
+            entries:
+              - threshold: 210
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
+              - threshold: 221
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/crystal
+            fallback:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/crystal
+      # 展示竿索引 1 为 210 至 220 的动作帧，索引 2 为独立轮组。
+      fallback:
+        type: minecraft:range_dispatch
+        property: minecraft:custom_model_data
+        index: 1
+        entries:
+          - threshold: 210
+            model:
+              type: minecraft:composite
+              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              models:
+                - type: minecraft:model
+                  path: cloudx_fishing:item/rods/pole/crystal_cast
+                - type: minecraft:range_dispatch
+                  property: minecraft:custom_model_data
+                  index: 1
+                  fallback:
+                    type: minecraft:model
+                    path: cloudx_fishing:item/rods/pole/crystal_tip0
+                  entries:
+                    - threshold: 210
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip0
+                    - threshold: 211
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip1
+                    - threshold: 212
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip2
+                    - threshold: 213
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip3
+                    - threshold: 214
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip4
+                    - threshold: 215
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/pole/crystal_tip10
+          - threshold: 221
+            model:
+              type: minecraft:model
+              path: cloudx_fishing:item/rods/pole/crystal
+        fallback:
+          type: minecraft:model
+          path: cloudx_fishing:item/rods/pole/crystal

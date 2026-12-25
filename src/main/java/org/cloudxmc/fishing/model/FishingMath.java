@@ -5,6 +5,12 @@ import java.util.List;
 
 public final class FishingMath {
     private FishingMath(){}
+
+    /** 每次有效咬钩只判定一次。第二个随机数独立决定所选池内的鱼种。 */
+    public static Fish bite(List<Fish> local, double hiddenPercent, double tierDraw, double fishDraw) {
+        return choose(tierDraw < hiddenPercent / 100.0
+                ? org.cloudxmc.fishing.config.FishingSettings.HIDDEN : local, fishDraw);
+    }
     public static double chance(double bait,double bonus,double maximum){return Math.max(0,Math.min(maximum,bait+bonus));}
     public static Fish choose(List<Fish> fish,double random){long sum=fish.stream().mapToLong(Fish::weight).sum();double draw=Math.min(Math.nextDown(1.0),Math.max(0,random))*sum;
         for(Fish f:fish){draw-=f.weight();if(draw<0)return f;}return fish.getLast();}

@@ -1,4 +1,4 @@
-# CloudFishing：只用白名单特殊竿，普通原版竿保留原钓获，但同样每竿需要副手特殊鱼饵。
+# CloudFishing：主手使用特殊竿，副手放鱼饵。普通竿保留原版钓获，无需鱼饵。
 system:
   # 是否启用自定义钓鱼；true/false。关闭后特殊竿也不启动游戏。
   enabled: true
@@ -10,8 +10,10 @@ system:
   game-timeout-seconds: 40
   # 玩家离鱼钩最远距离，4～64格；换世界或超距结束。
   maximum-distance: 32
-  # 实体循环间隔tick，1～10；Folia最少1tick。
-  tick-period: 2
+  # 玩家实体刷新间隔 1～10 tick。建议为 1，鱼和绿区每 tick 同步更新；数值越大画面越跳。
+  tick-period: 1
+  # 旧版视场角占位，30～110 度。2.7.0 起整竿与线在世界中渲染，无需按客户端调整。
+  line-fov: 80
 # 特殊竿从抛竿到钓获约10～60秒，仍需完成操作；原版竿保留原版流程。
 timing:
   # 不早于这个秒数成功发奖，10～60，不大于整局超时。
@@ -36,11 +38,11 @@ success:
     alloy: 15
     # 水晶。
     crystal: 20
-# 鱼饵必须放在副手，不搜索背包；仅成功领取鱼获消耗1个。
+# 鱼饵必须放在副手，不搜索背包。仅特殊竿成功领取鱼获时消耗 1 个。
 baits:
   # 红蚯蚓；可调整概率，不修改CE物品说明。
   bait_earthworm:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_earthworm
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 45
@@ -48,7 +50,7 @@ baits:
     display-name: '红蚯蚓'
   # 面包虫；可调整概率，不修改CE物品说明。
   bait_mealworm:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_mealworm
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 55
@@ -56,7 +58,7 @@ baits:
     display-name: '面包虫'
   # 白蛆饵；可调整概率，不修改CE物品说明。
   bait_maggot:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_maggot
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 50
@@ -64,7 +66,7 @@ baits:
     display-name: '白蛆饵'
   # 甜玉米；可调整概率，不修改CE物品说明。
   bait_corn:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_corn
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 45
@@ -72,7 +74,7 @@ baits:
     display-name: '甜玉米'
   # 鲜虾饵；可调整概率，不修改CE物品说明。
   bait_shrimp:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_shrimp
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 65
@@ -80,7 +82,7 @@ baits:
     display-name: '鲜虾饵'
   # 鲜鱼条；可调整概率，不修改CE物品说明。
   bait_fish_strip:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_fish_strip
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 70
@@ -88,7 +90,7 @@ baits:
     display-name: '鲜鱼条'
   # 麦香面饵；可调整概率，不修改CE物品说明。
   bait_wheat_dough:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_wheat_dough
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 50
@@ -96,7 +98,7 @@ baits:
     display-name: '麦香面饵'
   # 磷虾颗粒；可调整概率，不修改CE物品说明。
   bait_krill_pellet:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_krill_pellet
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 60
@@ -104,7 +106,7 @@ baits:
     display-name: '磷虾颗粒'
   # 香甜丸饵；可调整概率，不修改CE物品说明。
   bait_aroma_boilie:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_aroma_boilie
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 75
@@ -112,7 +114,7 @@ baits:
     display-name: '香甜丸饵'
   # 旋转亮片；可调整概率，不修改CE物品说明。
   bait_spinner:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_spinner
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 60
@@ -120,7 +122,7 @@ baits:
     display-name: '旋转亮片'
   # 米诺拟饵；可调整概率，不修改CE物品说明。
   bait_minnow:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_minnow
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 80
@@ -128,7 +130,7 @@ baits:
     display-name: '米诺拟饵'
   # 羽毛飞蝇；可调整概率，不修改CE物品说明。
   bait_feather_fly:
-    # 副手按CE原始ID精确匹配，不信任名称或Lore。
+    # 鱼饵按CE原始ID精确匹配，不信任名称或Lore。
     item-id: cloudx_fishing:bait_feather_fly
     # 基础成功率，0～100；另加鱼竿档位百分点。
     success-percent: 85
@@ -136,16 +138,22 @@ baits:
     display-name: '羽毛飞蝇'
 # 按鱼的等级调整操作难度；不改变饵料成功率。
 difficulty:
-  # 系数0.5～3；越大收杆慢、目标区小、张力更敏感。
-  common: 1.0
-  # 高级鱼。
-  advanced: 1.1
-  # 稀有鱼。
-  rare: 1.2
-  # 神话鱼。
-  mythic: 1.35
-  # 最难得鱼。
-  legendary: 1.5
+  # 各档系数0.5～3，越大鱼游得越快、窗口越窄。品级单独决定变速幅度与急转频率。普通鱼只变速。为保留反应时间，移动在0.75～1.625之间限幅，张力和追鱼收益在0.8～1.6之间限幅。
+  common: 1.17
+  # 高级鱼，每单程有15%概率急转。
+  advanced: 1.27
+  # 稀有鱼，每单程有34%概率急转。
+  rare: 1.36
+  # 神话鱼，每单程有55%概率急转。
+  mythic: 1.45
+  # 传说鱼，每单程必定急转再加速，追鱼模式绿区两侧各额外缩小1像素。
+  legendary: 1.56
+  # 隐藏鱼 0.5～3，每单程急转 15～19 像素，张力系数上限 1.6。
+  hidden: 1.60
+# 全部有效水域共享四种隐藏鱼，每条等概率。
+hidden:
+  # 每次有效咬钩独立判定一次，单位百分比 0～100，0 关闭，0.1 表示千分之一。仍需通过小游戏与成功率判定。
+  chance-percent: 0.1
 # 无直接鱼池的主世界群系使用河流池；可设空字符串禁用这些群系。
 fallback-biome: minecraft:river
 # 动作栏条形样式。
@@ -163,8 +171,46 @@ actionbar:
 audio:
   # true/false；不广播高频声音。
   enabled: true
-  # key也可填minecraft原版声音ID；音高会在±0.035内轻微变化。
+  # 支持原版与自定义声音。钓鱼动作音高随机变化 ±0.035，菜单音高固定，配乐原速播放。
   sounds:
+    # 钓鱼菜单的按钮反馈。仅点击者可听，跟随客户端的界面音量。
+    menu_click:
+      # 声音事件，填写有效的命名空间和路径。默认使用原版按钮声。
+      key: minecraft:ui.button.click
+      # 音量 0～2，设为 0 可单独关闭菜单点击声。
+      volume: 0.32
+      # 音高 0.5～2，1 为原始音高。
+      pitch: 1.15
+    # 新手教程《星落浅湾》每次打开时从头播放，曲长 80 秒。只受客户端主音量控制。
+    tutorial_music:
+      # 资源包声音事件，填写命名空间和路径。更换时建议使用专属的 80 秒音频。
+      key: cloudx_fishing_tutorial:starlit_cove
+      # 音量 0～2，0 仅关闭教程配乐。
+      volume: 0.48
+    # 伸缩竿收回时的滑动声。仅当前玩家可听。
+    rod_fold:
+      # 声音事件，填写有效的命名空间和路径。
+      key: minecraft:item.spyglass.stop_using
+      # 音量 0～2，0 静音。
+      volume: 0.19
+      # 音高 0.5～2。
+      pitch: 1.34
+    # 竿节完全伸展后的锁止声。仅当前玩家可听。
+    rod_lock:
+      # 声音事件，填写有效的命名空间和路径。
+      key: minecraft:block.tripwire.click_on
+      # 音量 0～2，0 静音。
+      volume: 0.17
+      # 音高 0.5～2。
+      pitch: 1.27
+    # 伸缩竿抛出时的滑动声。仅当前玩家可听。
+    rod_extend:
+      # 声音事件，填写有效的命名空间和路径。
+      key: minecraft:item.spyglass.use
+      # 音量 0～2，0 静音。
+      volume: 0.21
+      # 音高 0.5～2。
+      pitch: 1.48
     # 抛竿挥线。
     cast:
       # 声音资源ID，命名空间:路径。
@@ -301,7 +347,7 @@ audio:
       volume: 0.4
       # 音高0.5～2。
       pitch: 1.1
-    # 仅神话和传说额外音效。
+    # 神话、传说和隐藏的额外音效。
     rare_catch:
       # 声音资源ID，命名空间:路径。
       key: cloudx_fishing:rare_catch
@@ -325,7 +371,7 @@ audio:
       volume: 0.2
       # 音高0.5～2。
       pitch: 0.9
-# 星级是单条鱼的品相，与普通/高级/稀有/神话/传说分开；只有后两档公告。
+# 星级是单条鱼的品相，与普通/高级/稀有/神话/传说/隐藏分开；后三档有品质公告。
 fish-quality:
   # 最低品相星级，1～5。
   minimum-stars: 1
@@ -383,40 +429,66 @@ fish-size:
     minimum-cm: 40
     # 最大长度cm，不小于minimum。
     maximum-cm: 10000
+  # 隐藏鱼体型配置，与原有鱼种采用相同计量单位。
+  hidden:
+    # 最小重量，0.001～10000 千克。
+    minimum-kg: 10
+    # 最大重量，最小重量～10000 千克。
+    maximum-kg: 100
+    # 最小体长，0.1～10000 厘米。
+    minimum-cm: 80
+    # 最大体长，最小体长～10000 厘米。
+    maximum-cm: 10000
 # 单条鱼估价：星级50%、体重35%、长度15%；不按堆叠数量抬高单价。
 valuation:
-  # 每档最低与最高单价。全档最低10；普通～神话硬上限10000，传说硬上限100000。
+  # 回收账本维护。仅处理已经付款的明细，已兑付编号永久防重，待核账记录不会清除。
+  cleanup:
+    # 是否定时清理已付款明细，true 开启，false 暂停清理，判重始终开启。
+    enabled: true
+    # 清理周期，整数 1～1440 分钟。每次只提交一个异步批次。
+    interval-minutes: 30
+    # 成功交易明细的保留时间，整数 1～365 天，超期后清除玩家、金额、时间和单号。
+    keep-days: 7
+    # 每次最多处理的鱼获条数，整数 10～10000，堆积部分留待下一轮。
+    batch-size: 2000
+  # 每档最低与最高单价。全档最低10；普通～神话硬上限10000，传说上限100000，隐藏上限500000。
   price-ranges:
     # 普通；越接近满星与最大体型，越接近上限。
     common:
       # 最低单价，10～该档最高上限。
       minimum: 10
-      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      # 最高单价，不小于minimum；普通至神话最多10000，传说最多100000，隐藏最多500000。
       maximum: 100
     # 高级；越接近满星与最大体型，越接近上限。
     advanced:
       # 最低单价，10～该档最高上限。
       minimum: 60
-      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      # 最高单价，不小于minimum；普通至神话最多10000，传说最多100000，隐藏最多500000。
       maximum: 500
     # 稀有；越接近满星与最大体型，越接近上限。
     rare:
       # 最低单价，10～该档最高上限。
       minimum: 300
-      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      # 最高单价，不小于minimum；普通至神话最多10000，传说最多100000，隐藏最多500000。
       maximum: 2000
     # 神话；越接近满星与最大体型，越接近上限。
     mythic:
       # 最低单价，10～该档最高上限。
       minimum: 1500
-      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      # 最高单价，不小于minimum；普通至神话最多10000，传说最多100000，隐藏最多500000。
       maximum: 10000
-    # 最稀有传说；越接近满星与最大体型，越接近上限。
+    # 传说；越接近满星与最大体型，越接近上限。
     legendary:
       # 最低单价，10～该档最高上限。
       minimum: 10000
-      # 最高单价，不小于minimum；传说最多100000，其余最多10000。
+      # 最高单价，不小于minimum；普通至神话最多10000，传说最多100000，隐藏最多500000。
       maximum: 100000
+    # 隐藏品质单条卖价，默认十万至五十万金币。
+    hidden:
+      # 最低单价 10～500000，不能超过最高单价。
+      minimum: 100000
+      # 最高单价，最低单价～500000。
+      maximum: 500000
 
 # 次数公告按成功领取鱼获统计；首次、纪录与次数会持久化。
 announcements:
@@ -427,7 +499,7 @@ announcements:
 rod-durability:
   # 键为扣损0～10点，值为非负权重0～1000000；至少一项正扣损有正权重。
   loss-weights:
-    # 不扣耐久，默认25%。成功领取鱼获才消耗1个鱼饵。
+    # 不扣耐久，默认25%。副手鱼饵与耐久独立结算。
     '0': 25
     # 扣1点，默认50%。
     '1': 50
@@ -440,3 +512,29 @@ interaction:
   forward-drag: true
   # true在反拉机会中短暂约束yaw，最多2秒；pitch可自由，左右摆头两次可提前解除。
   camera-lock: true
+
+# 钓鱼生涯。修改后用 /cf reload 加载，修改金币不重置已领取记录。
+career:
+  # 不同鱼种累计奖励，1～21 档。count 为不重复鱼种门槛（1～1000000，不可重复），coins 为整金币（1～1000000000）。
+  # 每位玩家每个门槛只能领取一次。修改 count 会视为新的奖励。
+  species:
+    - {count: 5, coins: 100}
+    - {count: 10, coins: 1000}
+    - {count: 20, coins: 3000}
+    - {count: 50, coins: 10000}
+    - {count: 100, coins: 30000}
+    - {count: 200, coins: 80000}
+    - {count: 500, coins: 200000}
+    - {count: 1000, coins: 1000000}
+  # 首次成功钓获指定品质，每档只领一次。整金币 0～1000000000，0 表示隐藏并关闭。
+  first:
+    # 高级鱼首次钓获奖励。
+    advanced: 1000
+    # 稀有鱼首次钓获奖励。
+    rare: 5000
+    # 神话鱼首次钓获奖励。
+    mythic: 10000
+    # 传说鱼首次钓获奖励。
+    legendary: 50000
+    # 隐藏首钓奖励，0～1000000000，0 表示不额外发放首钓金币。
+    hidden: 0

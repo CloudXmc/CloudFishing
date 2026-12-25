@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "min_format": [
+      97,
+      1
+    ],
+    "max_format": [
+      97,
+      1
+    ],
+    "description": "CloudFishing HUD and CC0 Audio"
+  }
+}

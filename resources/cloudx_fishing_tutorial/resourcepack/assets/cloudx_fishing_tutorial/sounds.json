@@ -1,0 +1,10 @@
+{
+  "starlit_cove": {
+    "sounds": [
+      {
+        "name": "cloudx_fishing_tutorial:tutorial/starlit_cove",
+        "stream": true
+      }
+    ]
+  }
+}

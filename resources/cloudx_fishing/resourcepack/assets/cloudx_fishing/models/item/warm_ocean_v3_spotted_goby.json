@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cloudx_fishing:item/warm_ocean_v3_spotted_goby"
+  }
+}

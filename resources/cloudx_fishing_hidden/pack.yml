@@ -1,0 +1,10 @@
+# 资源名，字符串。
+name: CloudFishing Hidden Fish
+# 制作者。
+author: xiaota888 / CloudXmc
+# 资源版本号。
+version: 1.0.1
+# 命名空间，须与插件物品标识一致。
+namespace: cloudx_fishing
+# 本资源仅注册物品。
+description: 全水域四种隐藏鱼

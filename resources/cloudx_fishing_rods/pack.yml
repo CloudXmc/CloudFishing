@@ -1,0 +1,10 @@
+# CE中显示的资源名称。
+name: CloudFishing Special Rods
+# 资源作者。
+author: xWtree / CloudXmc
+# 独立资源版本。
+version: 2.7.6
+# 内容用途。
+description: 五类鱼竿、导环与动态线共用世界空间坐标，兼容不同视场角
+# 与鱼类共享命名空间，但物品ID全部带rod_前缀以避免冲突。
+namespace: cloudx_fishing

@@ -1,0 +1,142 @@
+# 个人鱼类图鉴，全部显示文本支持 MiniMessage。日期取服务器本地日期。
+atlas:
+  # 指令说明，保留 /cf 入口。
+  help: '<#89dceb>/cf atlas <#94a3b8>或 <#89dceb>/cf 图鉴 <#94a3b8>· 打开个人鱼类图鉴'
+  # 六行箱子的标题，建议不超过 16 个汉字。
+  title: '<gradient:#075985:#0d9488><bold>鱼 类 图 鉴</bold></gradient>  <#475569>·  水域手册'
+  # 加载中的临时图标名称。
+  loading: '<#89dceb>正在翻阅钓获记录…'
+  # 队列繁忙或档案读取失败时显示。
+  error: '<#fda4af>暂时无法读取图鉴，请稍后再试。'
+  # 玻璃装饰名称，保留空格即可隐藏。
+  blank: ' '
+  # 首页的五个大分类名称，每项为一行 MiniMessage 文本，水域图标在 icons.yml 中单独配置。
+  group:
+    # 河流、湿地、地下水域及额外配置的水域。
+    river: '<#67e8f9>河流湿地'
+    # 森林、丛林与竹林。
+    forest: '<#86efac>森林丛林'
+    # 平原、草甸、旱地与蘑菇岛。
+    plains: '<#fde68a>平原旱地'
+    # 雪原、山麓与针叶林。
+    snow: '<#dbeafe>雪原针林'
+    # 海洋、深海与沿岸水域。
+    ocean: '<#7dd3fc>海洋海岸'
+  # 大分类悬停提示，单行文本。
+  group-tip: '<#94a3b8>点击选择具体水域'
+  # 从水域页返回大分类，单行文本。
+  back: '<#5eead4>返回分类首页'
+  # 服主移除某一类全部水域后的提示，单行文本。
+  no-waters: '<#cbd5e1>该分类暂无水域'
+  # 左上角目录按钮。
+  directory: '<#5eead4>◆ 水域目录'
+  # 目录按钮功能提示。
+  directory-tip: '<#94a3b8>返回上次翻阅的水域页'
+  # 跨水域浏览入口。
+  all: '<#e0f2fe>全部鱼种'
+  # 查看全部会重置品级与收集筛选。
+  all-tip: '<#94a3b8>清除筛选，按图鉴编号浏览'
+  # 跨水域时显示的位置名称。
+  world: '全部水域'
+  # 品级筛选按钮和鱼种说明，均为单行文本。
+  tier:
+    # 普通档，珍珠白。
+    common: '<#dbeafe>◆ 普通'
+    # 高级档，薄荷绿。
+    advanced: '<#86efac>◆ 高级'
+    # 稀有档，湖蓝。
+    rare: '<#38bdf8>◆ 稀有'
+    # 神话档，紫色。
+    mythic: '<#d8b4fe>◆ 神话'
+    # 传说档，金色。
+    legendary: '<#fbbf24>◆ 传说'
+    # 全水域隐藏鱼筛选名称。
+    hidden: '<gradient:#ff88c4:#ffe78a:#75f7ee>✦ 隐藏</gradient>'
+  # 切换全水域隐藏筛选的提示。
+  hidden-tip: '<gray>查看全水域隐藏鱼，再次点击返回全部鱼种'
+  # 品级切换操作提示。
+  tier-tip: '<#94a3b8>点击筛选该品级，再次点击取消'
+  # 收集状态按钮，依次循环切换。
+  filter:
+    # 不限制状态。
+    all: '<#93c5fd>显示 · 全部'
+    # 已有个人纪录。
+    caught: '<#5eead4>显示 · 已收集'
+    # 还没有个人纪录。
+    missing: '<#cbd5e1>显示 · 未收集'
+  # 收集状态的切换顺序。
+  filter-tip: '<#94a3b8>全部 → 已收集 → 未收集'
+  # 关闭按钮。
+  close: '<#fda4af>关闭图鉴'
+  # 空列表说明。
+  none: '<#cbd5e1>没有符合条件的鱼种'
+  # 空列表恢复操作。
+  empty-tip: '<#94a3b8>点击顶部书架，查看全部鱼种'
+  # 上一页按钮，page 为目标页码。
+  previous: '<#7dd3fc>← 上一页  <white><page>'
+  # 下一页按钮，page 为目标页码。
+  next: '<#7dd3fc>下一页  <white><page> <#7dd3fc>→'
+  # 个人总收集进度标题。
+  collection: '<gradient:#5eead4:#93c5fd>个人收藏</gradient>'
+  # 进度条，filled 和 empty 共 12 格，percent 为百分数。
+  meter: '<#2dd4bf><filled><#334155><empty>  <#e0f2fe><percent>%'
+  # 进度数据，found 为已收集，total 为全部。
+  count: '<#94a3b8>已收集  <#5eead4><found> <#64748b>/ <white><total> <#94a3b8>种'
+  # 老存档的起算提示。
+  since: '<#94a3b8>自图鉴开放后开始记录'
+  # 水域目录的页签名称。
+  waters: '<#a5f3fc>水域目录'
+  # 鱼种页面名称，area 为水域。
+  page: '<#a5f3fc><area>'
+  # 水域数量，size 为目录总数。
+  water-count: '<#cbd5e1>共 <white><size> <#cbd5e1>处水域'
+  # 鱼种数量，size 为筛选后的数量。
+  fish-count: '<#cbd5e1>共 <white><size> <#cbd5e1>种鱼'
+  # 当前页和总页数。
+  page-count: '<#94a3b8>第 <#7dd3fc><page> <#64748b>/ <white><pages> <#94a3b8>页'
+  # 说明按钮。
+  guide: '<#fde68a>图鉴说明'
+  # 首钓日期规则。
+  guide-first: '<#cbd5e1>成功领取后点亮，按服务器日期记录'
+  # 最大体型统计口径。
+  guide-size: '<#cbd5e1>最长和最重分别记录，可来自不同次钓获'
+  # 光效含义。
+  guide-glow: '<#cbd5e1>已收集的鱼和集齐的水域会发光'
+  # 水域名称来自 pools.yml 的 display-name。
+  water: '<gradient:#67e8f9:#99f6e4><area></gradient>'
+  # 已集齐水域的提示。
+  complete: '<#fcd34d>✦ 已集齐  <#94a3b8>点击查看'
+  # 未集齐水域的提示。
+  explore: '<#67e8f9>点击查看本水域鱼种 →'
+  # 鱼名显示样式，fish 来自 CraftEngine 的鱼种名称。
+  name:
+    # 普通鱼名。
+    common: '<#dbeafe><fish>'
+    # 高级鱼名。
+    advanced: '<#86efac><fish>'
+    # 稀有鱼名。
+    rare: '<#38bdf8><fish>'
+    # 神话鱼名。
+    mythic: '<#d8b4fe><fish>'
+    # 传说鱼名。
+    legendary: '<#fbbf24><bold><fish></bold>'
+    # 隐藏鱼图鉴名称，fish 沿用各鱼种在 CraftEngine 设置的渐变色。
+    hidden: '<bold><fish></bold>'
+  # 编号按配置的水域顺序与鱼池顺序排列。
+  number: '    <#64748b>№ <no>'
+  # 鱼种分布，area 为水域名称。
+  habitat: '<#94a3b8>出没水域   <#bae6fd><area>'
+  # 未收集标题。
+  unknown: '<#94a3b8>◇ 尚未收集'
+  # 未收集引导。
+  hint: '<#64748b>在该水域钓获后解锁个人纪录'
+  # 已收集标题。
+  discovered: '<#5eead4>◆ 个人纪录'
+  # 首次钓获日期，格式为年-月-日。
+  first: '<#94a3b8>首次钓获   <#f8fafc><date>'
+  # 最大体长，length 已含单位。
+  length: '<#94a3b8>最大体长   <#67e8f9><length>'
+  # 最大体重，weight 已含单位。
+  weight: '<#94a3b8>最大体重   <#fde68a><weight>'
+  # 钓获次数，times 为正整数。
+  times: '<#94a3b8>累计钓获   <#f8fafc><times> <#94a3b8>次'

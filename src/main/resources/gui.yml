@@ -1,6 +1,6 @@
 # 钓鱼箱子GUI；白玻璃边框内容与服主menu目录原文一致。
 # 本配置由CloudFishing读取，不需要PlayerMenu；不执行任意控制台命令。
-# 页面固定54格，点击背包鱼后等待3秒估价；每次仅出售1条，顶部仅展示副本。
+# 页面固定54格，点击背包鱼后等待3秒估价；顶部仅展示副本，选择变化后整批重新估价。
 title: '鱼获估价回收'
 # 确认状态名称预留，页面内按钮切换确认。
 confirm-title: '确认鱼获回收'
@@ -27,7 +27,7 @@ estimate:
     - '<gray>▪ <aqua>预计收益</aqua> <dark_gray>»</dark_gray> <white><price></white> 金币</gray>'
     - '<gray>▪ <aqua>金币余额</aqua> <dark_gray>»</dark_gray> <white><balance></white></gray>'
     - ''
-    - '<dark_gray>每次回收1条，切换鱼获重新估价</dark_gray>'
+    - '<dark_gray>改选后重新估价，点击预览移除该格</dark_gray>'
 # 估价期间按钮；seconds为剩余整数秒（1～3），此时不能出售。
 estimating:
   # 原版材质ID。
@@ -37,8 +37,8 @@ estimating:
   # 倒计时期间隐藏报价，不扣除鱼获。
   lore:
     - ''
-    - '<gray>正在评估这条鱼的价值</gray>'
-    - '<dark_gray>估价完成后即可回收，每次1条</dark_gray>'
+    - '<gray>正在估价  <white><amount></white> 条鱼</gray>'
+    - '<dark_gray>改选后重新计时，鱼获保留在背包中</dark_gray>'
 # sell按钮；遵循灰色说明、青色重点、空行分段的菜单风格。
 sell:
   # 按钮材质。
@@ -48,7 +48,8 @@ sell:
   # 支持amount/price/balance占位符。
   lore:
     - ''
-    - '<gray>仅回收选中鱼获中的1条</gray>'
+    - '<gray>已选 <white><amount></white> 条鱼</gray>'
+    - '<#ffbd76>其中隐藏品质 <hidden> 条'
     - '<gray>预计获得 <gold><price></gold> 金币</gray>'
     - ''
     - '<green>➥ 点击确认</green>'
@@ -62,6 +63,7 @@ confirm:
   lore:
     - ''
     - '<gray>回收 <white><amount></white> 条鱼</gray>'
+    - '<#ffbd76>其中隐藏品质 <hidden> 条'
     - '<gray>获得 <gold><price></gold> 金币</gray>'
     - '<dark_gray>报价30秒内有效，回收无法撤销</dark_gray>'
     - ''
@@ -95,11 +97,49 @@ empty:
   # 按钮材质。
   material: COD
   # MiniMessage显示名。
-  name: '<aqua><bold>放入鱼获</bold></aqua>'
+  name: '<aqua><bold>选择鱼获</bold></aqua>'
   # 支持amount/price/balance占位符。
   lore:
     - ''
-    - '<gray>点击背包鱼获，等待3秒估价</gray>'
-    - '<dark_gray>仅回收真实钓获</dark_gray>'
+    - '<gray>左键选一条  <dark_gray>·</dark_gray>  右键选同种</gray>'
+    - '<dark_gray>再次点击取消，点上方预览移除该格</dark_gray>'
     - ''
-    - '<aqua>➥ 点击鱼获估价</aqua>'
+    - '<aqua>➥ 选好后等待 3 秒估价</aqua>'
+# 全选按钮固定在第 40 格，扫描主背包和快捷栏共 36 格，含隐藏品质。
+select-all:
+  # 有效的原版物品材质 ID。
+  material: CHEST
+  # 单行 MiniMessage 显示名称。
+  name: '<#72ead4><bold>全选鱼获</bold>'
+  # 多行 MiniMessage，说明选择范围。支持 amount、hidden、price。
+  lore:
+    - '<#cbd5e1>选中背包和快捷栏的全部鱼获'
+    - '<#ffbd76>包含隐藏品质，确认前可逐格移除'
+# 清空按钮固定在第 42 格，仅撤销选择。
+clear:
+  # 有效的原版物品材质 ID。
+  material: BRUSH
+  # 单行 MiniMessage 显示名称。
+  name: '<#ffce93>清空选择'
+  # 多行 MiniMessage，amount 为选中条数。
+  lore:
+    - '<#cbd5e1>取消选择 <white><amount></white> 条鱼'
+    - '<#94a3b8>鱼获留在原位'
+# 上一页按钮，仅有上一页时显示。
+previous:
+  # 有效的原版物品材质 ID。
+  material: ARROW
+  # 单行 MiniMessage，page 为当前页，pages 为总页数，范围 1～2。
+  name: '<#8de6ff>上一页  <gray><page>/<pages>'
+  # 多行 MiniMessage，说明翻页行为，可设为空列表。
+  lore:
+    - '<#cbd5e1>查看上一页，保留整批报价'
+# 下一页按钮，仅有下一页时显示。
+next:
+  # 有效的原版物品材质 ID。
+  material: ARROW
+  # 单行 MiniMessage，page 为当前页，pages 为总页数，范围 1～2。
+  name: '<#8de6ff>下一页  <gray><page>/<pages>'
+  # 多行 MiniMessage，说明翻页行为，可设为空列表。
+  lore:
+    - '<#cbd5e1>查看下一页，保留整批报价'

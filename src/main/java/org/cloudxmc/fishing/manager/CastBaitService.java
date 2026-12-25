@@ -1,5 +1,6 @@
 package org.cloudxmc.fishing.manager;
 
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -7,45 +8,62 @@ import org.cloudxmc.fishing.api.CraftEngineAccess;
 import org.cloudxmc.fishing.config.ConfigurationManager;
 import org.cloudxmc.fishing.text.Messages;
 import org.cloudxmc.fishing.util.TaskScheduler;
-import java.util.*;
-import java.util.concurrent.*;
-import java.util.concurrent.atomic.*;
 
-/** 普通竿的鱼饵事务；不接管原版钓获、不修改原版鱼竿耐久。 */
+/** 原版抛竿、钓获和经验由核心处理。只检查换竿绕过及旧版本已装在普通竿上的一份饵。 */
 public final class CastBaitService implements AutoCloseable {
-    private final ConfigurationManager config;private final CraftEngineAccess ce;private final Messages messages;private final TaskScheduler tasks;
-    private final ConcurrentMap<UUID,Pending> pending=new ConcurrentHashMap<>();private final AtomicInteger count=new AtomicInteger();private volatile boolean closed;
-    private static final class Pending {final AtomicBoolean terminal=new AtomicBoolean();volatile TaskScheduler.Handle handle;}
-    public CastBaitService(ConfigurationManager config,CraftEngineAccess ce,Messages messages,TaskScheduler tasks){this.config=config;this.ce=ce;this.messages=messages;this.tasks=tasks;}
-    public void vanilla(PlayerFishEvent event){
-        var p=event.getPlayer();var cfg=config.current();if(!cfg.enabled()||closed)return;
-        if(!TaskScheduler.owns(p)){event.setCancelled(true);tasks.player(p,()->messages.send(p,"no-bait"));return;}
-        if(event.getHand()!=EquipmentSlot.HAND){event.setCancelled(true);messages.send(p,"no-bait");return;}
-        var inventory=p.getInventory();var bait=inventory.getItemInOffHand().clone();var rod=inventory.getItemInMainHand().clone();String id=ce.id(bait);
-        if(cfg.baits().stream().noneMatch(b->b.id().equals(id))){event.setCancelled(true);messages.send(p,"no-bait");return;}
-        var key=p.getUniqueId();var state=new Pending();
-        if(count.incrementAndGet()>cfg.maximum()){count.decrementAndGet();event.setCancelled(true);messages.send(p,"capacity");return;}
-        if(pending.putIfAbsent(key,state)!=null){count.decrementAndGet();event.setCancelled(true);messages.send(p,"busy");return;}
-        var hook=event.getHook();
-        state.handle=tasks.entity(p,()->{
-            if(!end(key,state))return;if(event.isCancelled())return;
-            if(config.current()!=cfg||!p.isOnline()||p.isDead()||!rod.equals(inventory.getItemInMainHand())||!bait.equals(inventory.getItemInOffHand())){
-                messages.send(p,"changed");tasks.later(hook,()->{if(hook.isValid())hook.remove();});return;
-            }
-        },()->end(key,state),1,0);
-        if(state.terminal.get())state.handle.cancel();
+    private final ConfigurationManager config;
+    private final CraftEngineAccess ce;
+    private final Messages messages;
+    private volatile boolean closed;
+
+    public CastBaitService(ConfigurationManager config, CraftEngineAccess ce, Messages messages, TaskScheduler tasks) {
+        this.config = config;
+        this.ce = ce;
+        this.messages = messages;
     }
-    public void validateCatch(PlayerFishEvent e){
-        if(e.getClass()!=PlayerFishEvent.class||e.getState()!=PlayerFishEvent.State.CAUGHT_FISH||e.isCancelled()||!config.current().enabled()||closed)return;
-        if(!TaskScheduler.owns(e.getPlayer())||!validBait(e.getPlayer())){e.setCancelled(true);e.setExpToDrop(0);}
+
+    public void vanilla(PlayerFishEvent event) {
+        if (event.getState() != PlayerFishEvent.State.FISHING || event.isCancelled() || closed) return;
+        // 主手白名单竿已经在 FishingManager 处理。副手普通竿放行，副手特殊竿不能绕过消耗。
+        if (event.getHand() == EquipmentSlot.OFF_HAND && specialInHand(event)) {
+            event.setCancelled(true);
+            messages.send(event.getPlayer(), "rod-main-hand");
+        }
     }
-    public void chargeCatch(PlayerFishEvent e){
-        if(e.getClass()!=PlayerFishEvent.class||e.getState()!=PlayerFishEvent.State.CAUGHT_FISH||e.isCancelled()||!config.current().enabled()||closed)return;
-        if(!TaskScheduler.owns(e.getPlayer())||!validBait(e.getPlayer()))return;
-        var p=e.getPlayer();var bait=p.getInventory().getItemInOffHand().clone();bait.setAmount(bait.getAmount()-1);p.getInventory().setItemInOffHand(bait.getAmount()>0?bait:null);
+
+    public void validateCatch(PlayerFishEvent event) {
+        if (!caught(event) || !specialInHand(event)) return;
+        // 其他插件直接换手时也不能拿特殊竿结算旧的原版鱼钩。
+        event.setCancelled(true);
+        event.setExpToDrop(0);
     }
-    private boolean validBait(Player p){String id=ce.id(p.getInventory().getItemInOffHand());return config.current().baits().stream().anyMatch(b->b.id().equals(id));}
-    private boolean end(UUID key,Pending state){if(!state.terminal.compareAndSet(false,true))return false;pending.remove(key,state);count.decrementAndGet();return true;}
-    public void quit(Player p){var state=pending.get(p.getUniqueId());if(state!=null&&end(p.getUniqueId(),state)&&state.handle!=null)state.handle.cancel();}
-    public void close(){closed=true;pending.forEach((key,state)->{if(end(key,state)&&state.handle!=null)state.handle.cancel();});pending.clear();}
+
+    private boolean specialInHand(PlayerFishEvent event) {
+        var hand = event.getHand();
+        var player = event.getPlayer();
+        if (hand == null || !TaskScheduler.owns(player)) return false;
+        var item = player.getInventory().getItem(hand);
+        return item.getType() == Material.FISHING_ROD && item.hasItemMeta()
+                && config.current().rods().containsKey(ce.id(item));
+    }
+
+    private boolean caught(PlayerFishEvent event) {
+        return !closed && !event.isCancelled() && event.getClass() == PlayerFishEvent.class
+                && event.getState() == PlayerFishEvent.State.CAUGHT_FISH && config.current().enabled();
+    }
+
+    public void chargeCatch(PlayerFishEvent event) {
+        if (!caught(event) || event.getHand() == null || !TaskScheduler.owns(event.getPlayer())) return;
+        var rod = event.getPlayer().getInventory().getItem(event.getHand());
+        if (rod.getType() != Material.FISHING_ROD || !rod.hasItemMeta()
+                || BaitItems.loaded(rod).isEmpty() || !ce.id(rod).isEmpty()) return;
+        // 仅清理旧版已挂饵的标记和对应说明，不替换核心正在结算耐久的手持物，不接触副手鱼饵。
+        rod.setItemMeta(BaitItems.unloaded(rod).getItemMeta());
+    }
+
+    /** 保留已有调用方的二进制入口。普通竿已无待提交的上饵事务。 */
+    @Deprecated
+    public void quit(Player player) {}
+
+    @Override public void close() { closed = true; }
 }

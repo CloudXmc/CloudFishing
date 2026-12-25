@@ -9,7 +9,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class FishingFeedback {
     public static final class State {
         private FishingAudio.Origin origin;
-        private boolean water,surge,sneaking,landing;private int nextAmbient=100,lastInput=-1000,lastReel=-1000,lastWarning=-1000,lastRelease=-1000,milestone,lastFast=-1000,encounterRevision;
+        private boolean water,surge,sneaking,landing;private int nextAmbient=100,lastInput=-1000,lastWarning=-1000,lastRelease=-1000,milestone,encounterRevision;
     }
     private final FishingAudio audio;
     public FishingFeedback(FishingAudio audio){this.audio=audio;}
@@ -26,10 +26,8 @@ public final class FishingFeedback {
             else audio.play(p,cfg,game.encounter().success()?"timing_hit":"timing_miss");
         }
         if(game.surge()&&!state.surge)audio.playAt(p,cfg,"run",state.origin);state.surge=game.surge();
-        if(game.surge()&&age-state.lastFast>=10){state.lastFast=age;audio.play(p,cfg,"wheel_fast");}
         if(game.tension()>=70&&age-state.lastWarning>=30){state.lastWarning=age;audio.play(p,cfg,"strain");audio.play(p,cfg,"line_creak");}
         if(state.sneaking&&!sneaking&&game.tension()>15&&age-state.lastRelease>=20){state.lastRelease=age;audio.play(p,cfg,"release");}state.sneaking=sneaking;
-        if(sneaking&&(game.type().equals("pole")||game.type().equals("surf"))&&age-state.lastReel>=12){state.lastReel=age;audio.play(p,cfg,"reel");}
         int milestone=game.progress()/25;if(milestone>state.milestone){state.milestone=milestone;audio.play(p,cfg,"progress");}
     }
     public void input(Player p,FishingSettings cfg,State state,GameState game,int beforeProgress,int beforeMistakes){

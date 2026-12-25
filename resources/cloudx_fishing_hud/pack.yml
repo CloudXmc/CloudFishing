@@ -1,0 +1,6 @@
+# 名称、作者、版本、命名空间；与鱼/竿/饵共享命名空间且资源路径不重叠。
+name: CloudFishing HUD and Audio
+author: xWtree / CloudXmc
+version: 1.9.0
+namespace: cloudx_fishing
+description: 准星下方鱼讯与五种事件倒计时、横向搏鱼、描边标题与原有动作音效

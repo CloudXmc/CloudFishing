@@ -1,0 +1,70 @@
+# CE物品浏览分类；主目录进入四类，每类3种，不添加合成配方。
+categories:
+  # 鱼饵总目录。
+  cloudx_fishing:baits:
+    # 仅从钓鱼系统目录进入。布尔值。
+    hidden: true
+    # 越大排序越靠前，整数。
+    priority: 9
+    # 总目录显示名，MiniMessage。
+    name: '<!i><green>钓鱼饵料</green>'
+    # 图标为本包物品ID。
+    icon: cloudx_fishing:bait_earthworm
+    # #开头表示子分类ID。
+    list:
+      - '#cloudx_fishing:baits_insects'
+      - '#cloudx_fishing:baits_natural'
+      - '#cloudx_fishing:baits_mixes'
+      - '#cloudx_fishing:baits_lures'
+  # 虫饵子分类。
+  cloudx_fishing:baits_insects:
+    # 分类显示名称。
+    name: '<!i><white>虫饵</white>'
+    # 子分类只从总目录进入。
+    hidden: true
+    # 当前分类物品图标。
+    icon: cloudx_fishing:bait_earthworm
+    # 本类鱼饵列表。
+    list:
+      - cloudx_fishing:bait_earthworm
+      - cloudx_fishing:bait_mealworm
+      - cloudx_fishing:bait_maggot
+  # 天然饵子分类。
+  cloudx_fishing:baits_natural:
+    # 分类显示名称。
+    name: '<!i><white>天然饵</white>'
+    # 子分类只从总目录进入。
+    hidden: true
+    # 当前分类物品图标。
+    icon: cloudx_fishing:bait_corn
+    # 本类鱼饵列表。
+    list:
+      - cloudx_fishing:bait_corn
+      - cloudx_fishing:bait_shrimp
+      - cloudx_fishing:bait_fish_strip
+  # 配方饵子分类。
+  cloudx_fishing:baits_mixes:
+    # 分类显示名称。
+    name: '<!i><white>配方饵</white>'
+    # 子分类只从总目录进入。
+    hidden: true
+    # 当前分类物品图标。
+    icon: cloudx_fishing:bait_wheat_dough
+    # 本类鱼饵列表。
+    list:
+      - cloudx_fishing:bait_wheat_dough
+      - cloudx_fishing:bait_krill_pellet
+      - cloudx_fishing:bait_aroma_boilie
+  # 拟饵子分类。
+  cloudx_fishing:baits_lures:
+    # 分类显示名称。
+    name: '<!i><white>拟饵</white>'
+    # 子分类只从总目录进入。
+    hidden: true
+    # 当前分类物品图标。
+    icon: cloudx_fishing:bait_spinner
+    # 本类鱼饵列表。
+    list:
+      - cloudx_fishing:bait_spinner
+      - cloudx_fishing:bait_minnow
+      - cloudx_fishing:bait_feather_fly
