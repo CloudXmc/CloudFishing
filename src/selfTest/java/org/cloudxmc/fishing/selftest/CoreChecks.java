@@ -166,10 +166,10 @@ public final class CoreChecks {
             for (int age=1; age<=50; age++) {
                 String cue=m.advance(age,0,0,false,false,false,false,false);
                 if ("rod_lock".equals(cue)) locks++;
-                if (age < 8 || age >= RodMotion.CAST_TICKS || kind.equals("pole"))
+                if (m.payout() == 0 || m.payout() == 1 || kind.equals("pole"))
                     check(m.wheel()==0, "waiting reel stationary");
             }
-            check(locks==(m.telescopic()?1:0) && m.tip()==0, "rod fully extended");
+            check(locks==0 && m.tip()==0, "constant length, no extension lock");
             for (int age=51;age<=60;age++) m.advance(age,25,0,false,true,false,false,false);
             check((m.wheel()==0)==kind.equals("pole"),"only equipped reels turn");
             int angle=m.wheel();

@@ -21,6 +21,7 @@ public final class FishingManager implements AutoCloseable {
     private final CastBaitService baitGate;
     private final VanillaHooks vanillaHooks = new VanillaHooks();
     private final FishingFeedback feedback;
+    private final HeldRods heldRods;
     private final ClickThrottle castClicks=new ClickThrottle(),actionClicks=new ClickThrottle();
     private static final long CAST_CLICK_NANOS=750_000_000L,ACTION_CLICK_NANOS=200_000_000L;
     private final ConcurrentMap<UUID,FishingSession> players=new ConcurrentHashMap<>(),hooks=new ConcurrentHashMap<>();
@@ -29,6 +30,7 @@ public final class FishingManager implements AutoCloseable {
         this.configuration=config;this.ce=ce;this.rods=rods;this.scheduler=scheduler;this.messages=messages;this.hud=hud;this.audio=audio;this.rewards=rewards;
         this.baitGate=baitGate;
         this.feedback=new FishingFeedback(audio);
+        this.heldRods=new HeldRods(config,ce,rods,scheduler);
     }
     public boolean special(ItemStack item){return configuration.current().rods().containsKey(ce.id(item));}
     public int activeCount(){return count.get();}
@@ -48,8 +50,27 @@ public final class FishingManager implements AutoCloseable {
         vanillaHooks.removed(hook.getUniqueId());
     }
 
+    public void refreshHeld(Player p) {
+        if (!closed && TaskScheduler.owns(p) && !active(p)) heldRods.refresh(p);
+    }
+
+    public boolean displayed(Player player,ItemStack item) {
+        return heldRods.showing(player,item);
+    }
+
+    /** 只供玩家物品离手的事件清理展示标记，不转移物品。 */
+    public ItemStack unmarkHeld(Player player, ItemStack item) {
+        if (item==null || item.getType()!=Material.FISHING_ROD || !TaskScheduler.owns(player)) return null;
+        var session = players.get(player.getUniqueId());
+        if (session==null) return heldRods.unmark(player,item);
+        if (session.spent || session.rodIdentity.isEmpty() || !session.rodIdentity.equals(rods.identity(item))) return null;
+        var clean = item.clone();
+        return RodPresentation.clearMarker(clean) ? clean : null;
+    }
+
     public void held(Player player, int slot) {
         if (!TaskScheduler.owns(player)) return;
+        heldRods.stop(player);
         if (active(player)) abort(player);
         else retractVanilla(player, slot);
     }
@@ -87,13 +108,15 @@ public final class FishingManager implements AutoCloseable {
         if (!BaitItems.loaded(original).isEmpty()) { reject(event,"tin.return-space"); return; }
         if(count.incrementAndGet()>cfg.maximum()){count.decrementAndGet();reject(event,"capacity");return;}
         if(!TaskScheduler.owns(event.getHook())){count.decrementAndGet();reject(event,"cancelled");return;}
-        var session=new FishingSession(p,event.getHook(),cfg,rod,hand,original,offhand,bait,scheduler);
-        if(players.putIfAbsent(p.getUniqueId(),session)!=null){count.decrementAndGet();reject(event,"busy");return;}
+        var display=heldRods.take(p,rod,original);
+        var session=new FishingSession(p,event.getHook(),cfg,rod,hand,original,offhand,bait,display);
+        if (RodPresentation.idleMarker(original)) session.rodIdentity=rods.identity(original);
+        if(players.putIfAbsent(p.getUniqueId(),session)!=null){display.close();count.decrementAndGet();reject(event,"busy");return;}
         // Paper 26.3 在 FISHING 事件之后才追踪鱼钩。只隐藏这一枚判定钩。
         try {
             event.getHook().setVisibleByDefault(false);
         } catch (RuntimeException failure) {
-            terminate(session);
+            finish(session,null,false);
             event.setCancelled(true);
             throw failure;
         }
@@ -102,13 +125,15 @@ public final class FishingManager implements AutoCloseable {
         // 等待事件派发结束，下一刻只提交耐久。副手饵在成功发鱼时才扣。
         session.commitTask=scheduler.entity(p,()->{
             if(session.terminated())return;
-            if(event.isCancelled()){finish(session,null,false);return;}
+            if(event.isCancelled()){rejectPending(session,null,false);return;}
             if(session.config!=configuration.current()){finish(session,"cancelled",true);return;}
             if(!p.isOnline()||p.isDead()||!p.getInventory().getItem(hand).equals(session.expectedRod)
-                    ||!session.expectedBait.equals(p.getInventory().getItemInOffHand())){finish(session,"changed",true);return;}
+                    ||!session.expectedBait.equals(p.getInventory().getItemInOffHand())){rejectPending(session,"changed",true);return;}
             int loss=RodWear.choose(cfg.wearRolls(),ThreadLocalRandom.current().nextDouble());
             var edited=rods.consume(session.expectedRod,loss);
-            if(!session.presentation.begin(session, edited, audio) || session.terminated()){
+            if(!session.presentation.begin(session, edited) || session.terminated()
+                    || !session.expectedRod.equals(p.getInventory().getItem(hand))
+                    || !session.expectedBait.equals(p.getInventory().getItemInOffHand())){
                 finish(session,"cancelled",true);
                 return;
             }
@@ -184,7 +209,7 @@ public final class FishingManager implements AutoCloseable {
         var p = s.player;
         // 首帧及后续逻辑仍遵循服主配置的步长，动作期间额外帧只做显示。
         boolean logic = s.frames++ % s.config.period() == 0;
-        if (!logic && s.frames > RodMotion.CAST_TICKS && !s.retrieving()) return;
+        // 即使服主将逻辑步长设为 10，换视角和转身也要每刻更新竿、线与漂。
         if (closed || s.config != configuration.current() || !p.isOnline() || p.isDead()
                 || !s.worldId.equals(p.getWorld().getUID())) { finish(s,null,true); return; }
         // 最后一次钓获可能已用完鱼竿，原槽此时可以是新鱼获。剩余帧只播放展示。
@@ -196,7 +221,10 @@ public final class FishingManager implements AutoCloseable {
             }
         }
         if (s.retrieving()) {
-            if (!s.presentation.wind(s)) finish(s,null,true);
+            if (s.presentation.returned()) {
+                if (s.spent || s.remaining <= 0) finish(s,null,true);
+                else completeStroke(s);
+            } else if (!s.presentation.wind(s)) finish(s,null,true);
             return;
         }
         var hook = s.hookView.get();
@@ -306,9 +334,47 @@ public final class FishingManager implements AutoCloseable {
         s.promptAt = s.age;
         FishingPrompts.show(s.player, messages, key, Map.of());
     }
-    private boolean terminate(FishingSession s){if(!s.terminate())return false;
-        players.remove(s.playerId,s);count.decrementAndGet();s.cancelTasks();s.display.close();return true;}
-    private void retired(FishingSession s){if(!terminate(s))return;removeHook(s);scheduler.player(s.player,()->cleanupPlayer(s));}
+    /** 末帧已完成一刻插值。保留竿身，在玩家所有者内交回待机并单独清理判定钩。 */
+    private void completeStroke(FishingSession s) {
+        if (!detach(s)) return;
+        removeHook(s);
+        if (!heldRods.hold(s.player,s.rod,s.display)) cleanupPlayer(s);
+    }
+
+    /** 提交前取消时，原主手没变就交还同一个待机实体。不会重新写回旧物品或扣损耐久。 */
+    private void rejectPending(FishingSession s,String reason,boolean remove) {
+        if (closed || s.config!=configuration.current() || !s.player.isOnline() || s.player.isDead()
+                || !RodPresentation.idleMarker(s.expectedRod)
+                || !s.expectedRod.equals(s.player.getInventory().getItem(s.hand))) {
+            finish(s,reason,remove);
+            return;
+        }
+        if (!detach(s)) return;
+        if (remove) removeHook(s);
+        else hooks.remove(s.hookId,s);
+        if (!heldRods.hold(s.player,s.rod,s.display)) cleanupPlayer(s);
+        finishFeedback(s,reason);
+    }
+
+    private boolean detach(FishingSession s) {
+        if (!s.terminate()) return false;
+        players.remove(s.playerId,s);
+        count.decrementAndGet();
+        s.cancelTasks();
+        return true;
+    }
+
+    private boolean terminate(FishingSession s) {
+        if (!detach(s)) return false;
+        s.display.close();
+        return true;
+    }
+    private void retired(FishingSession s) {
+        if (!detach(s)) return;
+        s.display.retire();
+        removeHook(s);
+        scheduler.later(s.player,()->cleanupPlayer(s));
+    }
     private void removeHook(FishingSession s){if(!scheduler.active()){hooks.remove(s.hookId,s);return;}
         scheduler.entity(s.hook,()->{try{if(s.hook.isValid())s.hook.remove();}finally{hooks.remove(s.hookId,s);}},()->hooks.remove(s.hookId,s),1,0);}
     private void clearHud(Player player) {
@@ -317,11 +383,11 @@ public final class FishingManager implements AutoCloseable {
     }
     private void cleanupPlayer(FishingSession s){
         if (!s.hudCleared) clearHud(s.player);
-        s.presentation.clear(s, rods, audio);
+        s.presentation.clear(s, rods);
         releaseExhausted(s);
     }
     private void releaseExhausted(FishingSession s) {
-        if (!s.spent && s.remaining == 0 && !s.rodIdentity.isEmpty() && rods.breakExhausted(s.player,s.rodIdentity)) {
+        if (s.committed && !s.spent && s.remaining == 0 && !s.rodIdentity.isEmpty() && rods.breakExhausted(s.player,s.rodIdentity)) {
             s.spent = true;
             messages.send(s.player,"rod-broken");
         }
@@ -343,12 +409,21 @@ public final class FishingManager implements AutoCloseable {
         var session = players.get(p.getUniqueId());
         if (session != null) finish(session,session.retrieving() ? null : "cancelled",true);
     }
-    public void forget(Player p){vanillaHooks.forget(p.getUniqueId());abort(p);castClicks.forget(p.getUniqueId());actionClicks.forget(p.getUniqueId());}
+    public void forget(Player p){heldRods.stop(p);vanillaHooks.forget(p.getUniqueId());abort(p);castClicks.forget(p.getUniqueId());actionClicks.forget(p.getUniqueId());}
     public void validateVanillaCatch(PlayerFishEvent event){if(!hooks.containsKey(event.getHook().getUniqueId()))baitGate.validateCatch(event);}
     public void chargeVanillaCatch(PlayerFishEvent event){if(!hooks.containsKey(event.getHook().getUniqueId()))baitGate.chargeCatch(event);}
     public void movement(org.bukkit.event.player.PlayerMoveEvent event){var s=players.get(event.getPlayer().getUniqueId());if(s!=null&&s.game!=null&&s.active())s.movement.move(event);}
-    public void cancelAll(){vanillaHooks.clear();castClicks.clear();actionClicks.clear();for(var s:players.values())scheduler.player(s.player,()->finish(s,"cancelled",true));}
-    public void close(){closed=true;vanillaHooks.clear();baitGate.close();for(var s:players.values())if(terminate(s)){
+    public void cancelAll() {
+        heldRods.reset(this::refreshHeld);
+        vanillaHooks.clear();
+        castClicks.clear();
+        actionClicks.clear();
+        for (var s:players.values()) scheduler.player(s.player,()->{
+            finish(s,"cancelled",true);
+            scheduler.later(s.player,()->refreshHeld(s.player));
+        });
+    }
+    public void close(){closed=true;heldRods.close();vanillaHooks.clear();baitGate.close();for(var s:players.values())if(terminate(s)){
         // 禁用不跨Region移除原版鱼钩；同owner可清理耗尽竿，其他在下一次登录/使用时处理。
         if(TaskScheduler.owns(s.player))cleanupPlayer(s);
         if(TaskScheduler.owns(s.hook) && s.hook.isValid())s.hook.remove();

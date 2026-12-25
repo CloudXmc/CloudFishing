@@ -11,16 +11,17 @@ public final class LineProjection {
                        float sagScale, float length, float thickness, boolean taut) {
         public Quaternionf rotation() { return new Quaternionf(qx, qy, qz, qw); }
         public Vector3f offset() { return new Vector3f(x, y, z); }
+        public Pose stowed() { return new Pose(x,y,z,qx,qy,qz,qw,0,0,0,taut); }
     }
 
-    /** 用水平距离限制弧高。收线以已显示的浮漂为起点，不会跳向隐藏的物理钩。 */
-    public static Vector3f travel(Vector3f tip, Vector3f target, float fraction, boolean retrieving) {
+    /** 出线时起点为发射瞬间的末环快照，收线时起点为当前竿尖、目标为冻结的最后漂位。 */
+    public static Vector3f travel(Vector3f origin, Vector3f target, float fraction, boolean retrieving) {
         float t = Math.clamp(fraction, 0f, 1f);
-        if (t == 0 || t == 1) return new Vector3f(t == 0 ? tip : target);
-        float span = (float)Math.hypot(target.x - tip.x, target.z - tip.z);
+        if (t == 0 || t == 1) return new Vector3f(t == 0 ? origin : target);
+        float span = (float)Math.hypot(target.x - origin.x, target.z - origin.z);
         // 抛出时有向上的初速度。回收时向末环拉近，水平跨度越小，弧高越低。
         float arc = retrieving ? -Math.min(.14f, span * .015f) : Math.min(1.15f, span * .12f);
-        return new Vector3f(tip).lerp(target,t).add(0,4 * t * (1 - t) * arc,0);
+        return new Vector3f(origin).lerp(target,t).add(0,4 * t * (1 - t) * arc,0);
     }
 
     public static Pose connect(Vector3f tip, Vector3f bobber, int tension) {

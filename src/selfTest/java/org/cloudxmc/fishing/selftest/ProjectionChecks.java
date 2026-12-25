@@ -12,19 +12,23 @@ final class ProjectionChecks {
     private static void checkRetrieval(String rod,boolean left,int end) {
         var motion = new RodMotion(rod);
         var target = new Vector3f(.8f,-1.6f,15);
-        var tip = CastPose.at(new Vector3f(),0,5,left,rod,0).tip();
+        Vector3f launch = null;
         int wheel = 0, released = 0, recalled = 0;
         for (int t=1;t<=end;t++) {
             motion.advance(t,0,0,false,false,false,false,false);
             int delta = Math.floorMod(wheel - motion.wheel(),12);
-            if (delta > 2 || (t < 8 && delta != 0)) throw new AssertionError("release direction");
+            if (launch == null && motion.payout()>0)
+                launch=CastPose.held(new Vector3f(),0,5,0,false,left,rod,motion).tip();
+            if (delta > 2 || (motion.payout()==0 && delta != 0)) throw new AssertionError("release direction");
             released += delta;
             wheel = motion.wheel();
         }
         if (end >= RodMotion.CAST_TICKS && released != (rod.equals("pole") ? 0 : 12))
             throw new AssertionError("full turn");
         float distance = motion.payout();
-        var from = LineProjection.travel(tip,target,distance,false);
+        if (launch == null) throw new AssertionError("not released");
+        var tip = CastPose.held(new Vector3f(),0,5,0,false,left,rod,motion).tip();
+        var from = LineProjection.travel(launch,target,distance,false);
         motion.retrieve();
         if (motion.payout()!=distance || !LineProjection.travel(tip,from,1,true).equals(from))
             throw new AssertionError("retrieval jumped");
@@ -36,7 +40,7 @@ final class ProjectionChecks {
             recalled += delta;
             wheel = motion.wheel();
             if(t==4) motion.retrieve();
-            var now = CastPose.at(new Vector3f(),t*8,5,left,rod,motion.lift()).tip();
+            var now = CastPose.held(new Vector3f(),t*8,5,t*8,false,left,rod,motion).tip();
             var bobber = LineProjection.travel(now,from,1-motion.wound(),true);
             var line = LineProjection.connect(now,bobber,55);
             if(t==RodMotion.RETRIEVE_TICKS) {
@@ -51,41 +55,32 @@ final class ProjectionChecks {
 
     static void run() {
         GripChecks.run();
+        CameraChecks.run();
+        StrokeChecks.run();
+        WireChecks.run();
         int count = 0;
         for (var rod : FishingSettings.TYPES) for (boolean left : new boolean[]{false,true}) {
             for (int period=1;period<=10;period++) {
                 var motion=new RodMotion(rod);
-                boolean locked=!motion.telescopic();
                 if (motion.payout()!=0) throw new AssertionError("cast");
                 float previous=0;
                 for(int age=1;age<=65;age+=period) {
                     String sound=motion.advance(age,age/4,age,age>31,age>20,false,false,false);
-                    if ((!locked || age<4) && motion.payout()!=0) throw new AssertionError("early line");
+                    if (age<13 && motion.payout()!=0) throw new AssertionError("early line");
                     if (motion.payout()<previous || motion.payout()>1) throw new AssertionError("retracted");
-                    if ("rod_lock".equals(sound)) locked=true;
-                    if (period == 1) {
-                        int release = 8;
-                        if ((age >= release) != (motion.payout() > 0)) throw new AssertionError("release");
-                        if (age == release && motion.payout() > .07f) throw new AssertionError("first jump");
-                        if (motion.payout()-previous > .22f) throw new AssertionError("payout jump");
-                        if (motion.telescopic() && age < 5 && motion.tip() != 6+age) throw new AssertionError("extension");
-                    }
+                    if ("rod_lock".equals(sound)) throw new AssertionError("unexpected extension");
+                    if (period == 1 && motion.payout()-previous > .16f)
+                        throw new AssertionError("payout jump");
                     previous=motion.payout();
                 }
                 if (motion.payout()!=1) throw new AssertionError("incomplete");
             }
-            for (int end : new int[]{9,13,17,30}) checkRetrieval(rod,left,end);
             var swing = new RodMotion(rod);
-            float[] angles = new float[17];
-            int sounds = 0;
-            for (int t=0;t<=16;t++) {
-                if ("cast".equals(swing.advance(t,0,0,false,false,false,false,false))) sounds++;
-                angles[t] = swing.lift();
-                if (t<8 && swing.payout()>0) throw new AssertionError("backswing released");
-                if (t==5 && swing.drawBack()!=1f) throw new AssertionError("grip");
+            for (int t=1;t<=RodMotion.CAST_TICKS+1;t++) {
+                swing.advance(t,0,0,false,false,false,false,false);
+                if (swing.payout() > 0) checkRetrieval(rod,left,t);
             }
-            if (angles[0]!=0 || angles[5]<30 || angles[9]>=0 || angles[12]<=0 || angles[16]!=0 || sounds!=1)
-                throw new AssertionError("cast phases");
+            checkRetrieval(rod,left,47);
             for (int yaw : new int[]{-180,-90,0,45,90,180})
             for (int pitch : new int[]{-90,-45,0,10,45,90})
             for (float lift : new float[]{-7,0,2.8f,10,31,35}) {

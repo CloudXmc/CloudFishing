@@ -49,8 +49,10 @@ public final class RodLoreListener implements Listener {
                     if (clean == item) continue;
                     item = clean;
                 }
+                if (slot==p.getInventory().getHeldItemSlot() && fishing.displayed(p,item)) continue;
                 var updated=rods.initialize(item);if(!updated.equals(item))p.getInventory().setItem(slot,updated);
             }
+            fishing.refreshHeld(p);
         },()->pending.remove(id),1,0);
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
@@ -63,6 +65,40 @@ public final class RodLoreListener implements Listener {
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void swapped(PlayerSwapHandItemsEvent event) { refresh(event.getPlayer()); }
     @EventHandler public void joined(PlayerJoinEvent e){refresh(e.getPlayer());}
+
+    /** 在背包事务前还原参与移动的主手竿，避免将隐藏标志带进箱子或留在光标上。 */
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
+    public void moveRod(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player p) || !TaskScheduler.owns(p)) return;
+        if (event.getAction()==InventoryAction.NOTHING || event.getClick()==ClickType.DROP
+                || event.getClick()==ClickType.CONTROL_DROP) return;
+        var inv=p.getInventory();
+        int slot=inv.getHeldItemSlot();
+        if (inv.equals(event.getClickedInventory()) && event.getSlot()==slot) {
+            var clean=fishing.unmarkHeld(p,event.getCurrentItem());
+            if (clean!=null) event.setCurrentItem(clean);
+        } else if (event.getHotbarButton()==slot) {
+            var clean=fishing.unmarkHeld(p,inv.getItem(slot));
+            if (clean!=null) inv.setItem(slot,clean);
+        }
+    }
+
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void swim(org.bukkit.event.entity.EntityToggleSwimEvent e) {
+        if (!e.isSwimming() && e.getEntity() instanceof Player p) refresh(p);
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void glide(org.bukkit.event.entity.EntityToggleGlideEvent e) {
+        if (!e.isGliding() && e.getEntity() instanceof Player p) refresh(p);
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void dismount(org.bukkit.event.entity.EntityDismountEvent e) {
+        if (e.getEntity() instanceof Player p) refresh(p);
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void wake(PlayerBedLeaveEvent e) { refresh(e.getPlayer()); }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void mode(PlayerGameModeChangeEvent e) { refresh(e.getPlayer()); }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void held(PlayerItemHeldEvent e){refresh(e.getPlayer());}
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void click(InventoryClickEvent e){if(e.getWhoClicked() instanceof Player p)refresh(p);}
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void drag(InventoryDragEvent e){if(e.getWhoClicked() instanceof Player p)refresh(p);}

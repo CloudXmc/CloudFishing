@@ -5,6 +5,7 @@ import org.cloudxmc.fishing.util.TaskScheduler;
 import org.bukkit.event.*;
 import org.bukkit.entity.FishHook;
 import org.bukkit.event.entity.EntityRemoveEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.EquipmentSlot;
 
@@ -53,7 +54,28 @@ public final class FishingListener implements Listener {
         if (event.getPreviousSlot() != event.getNewSlot()) manager.held(event.getPlayer(), event.getNewSlot());
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
-    public void swap(PlayerSwapHandItemsEvent event){if(manager.active(event.getPlayer()))event.setCancelled(true);}
+    public void swap(PlayerSwapHandItemsEvent event) {
+        if (manager.active(event.getPlayer())) { event.setCancelled(true); return; }
+        var clean=manager.unmarkHeld(event.getPlayer(),event.getOffHandItem());
+        if (clean!=null) event.setOffHandItem(clean);
+    }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
-    public void drop(PlayerDropItemEvent event){if(manager.active(event.getPlayer()))event.setCancelled(true);}
+    public void drop(PlayerDropItemEvent event) {
+        if (manager.active(event.getPlayer())) { event.setCancelled(true); return; }
+        var drop=event.getItemDrop();
+        if (!TaskScheduler.owns(drop)) return;
+        var clean=manager.unmarkHeld(event.getPlayer(),drop.getItemStack());
+        if (clean!=null) drop.setItemStack(clean);
+    }
+
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
+    public void death(PlayerDeathEvent event) {
+        var p=event.getEntity();
+        if (!TaskScheduler.owns(p)) return;
+        for (var items=event.getDrops().listIterator();items.hasNext();) {
+            var clean=manager.unmarkHeld(p,items.next());
+            if (clean!=null) items.set(clean);
+        }
+        manager.forget(p);
+    }
 }

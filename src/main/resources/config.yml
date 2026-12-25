@@ -187,7 +187,7 @@ audio:
       key: cloudx_fishing_tutorial:starlit_cove
       # 音量 0～2，0 仅关闭教程配乐。
       volume: 0.48
-    # 伸缩竿收回时的滑动声。仅当前玩家可听。
+    # 兼容旧配置的收节声。定长竿不触发。
     rod_fold:
       # 声音事件，填写有效的命名空间和路径。
       key: minecraft:item.spyglass.stop_using
@@ -195,7 +195,7 @@ audio:
       volume: 0.19
       # 音高 0.5～2。
       pitch: 1.34
-    # 竿节完全伸展后的锁止声。仅当前玩家可听。
+    # 兼容旧配置的锁止声。定长竿不触发。
     rod_lock:
       # 声音事件，填写有效的命名空间和路径。
       key: minecraft:block.tripwire.click_on
@@ -203,7 +203,7 @@ audio:
       volume: 0.17
       # 音高 0.5～2。
       pitch: 1.27
-    # 伸缩竿抛出时的滑动声。仅当前玩家可听。
+    # 兼容旧配置的伸展声。定长竿不触发。
     rod_extend:
       # 声音事件，填写有效的命名空间和路径。
       key: minecraft:item.spyglass.use

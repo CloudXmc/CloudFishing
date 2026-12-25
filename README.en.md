@@ -7,7 +7,7 @@
 <p align="center"><strong>Fishing for Minecraft Java Edition · Server plugin · No client mod required</strong></p>
 
 <p align="center">
-  <img src="docs/assets/version.svg" alt="Version 0.1.42">
+  <img src="docs/assets/version.svg" alt="Version 0.1.46">
   <img src="docs/assets/minecraft.svg" alt="Minecraft 26.3">
   <img src="docs/assets/craftengine.svg" alt="CraftEngine 26.9.2">
   <img src="docs/assets/java.svg" alt="Java 25">
@@ -71,7 +71,7 @@ Catch **five different species** to claim your first 100 coins from the career m
 
 ## Installation and upgrades
 
-Use **Java 25**, a **Minecraft 26.3** server and **CraftEngine**. Sales and coin rewards also require a Vault-compatible bridge and an economy provider. Server tests used Paper 26.3-278 and CraftEngine 26.9.2. Folia 26.3 has had a static review only. Multi-region testing is still pending. [Validation notes (Chinese)](docs/validation.md)
+Use **Java 25**, a **Minecraft 26.3** server and **CraftEngine**. Sales and coin rewards also require a Vault-compatible bridge and an economy provider. Casting and retrieval were tested with CraftEngine 26.9.2 on Paper 26.3-278 and Folia 26.3-31. The Folia test ran two simulated anglers in separate regions at the same time. [Validation notes (Chinese)](docs/validation.md)
 
 1. [Build the installation ZIP](#build-from-source) from the [source archive](https://github.com/CloudXmc/CloudFishing/archive/refs/heads/main.zip). Stop the server and install the dependencies.
 2. Merge the ZIP's `plugins/` directory into the server root. Start the server, wait for CraftEngine to finish initializing, then run `ce reload all` in the console.
@@ -82,7 +82,7 @@ Use **Java 25**, a **Minecraft 26.3** server and **CraftEngine**. Sales and coin
 /cf bait Alex feather_fly
 ```
 
-**Back up before upgrading.** From 0.1.41, replace only the Jar. From 0.1.40, also replace the entire bait resource directory and update the first tutorial page. Owners and admins can right-click old bait tins to recover the bait inside. The [upgrade guide](docs/operations.md#旧服升级), [audio settings](docs/operations.md#配置与声音) and [sales ledger guide](docs/operations.md#回收与核账) are available in Chinese.
+**Back up before upgrading.** From versions 0.1.41 through 0.1.45, replace the Jar and `cloudx_fishing_rods` (2.7.8), restart the server and run `ce reload all`. From 0.1.40, also replace the entire bait resource directory and update the first tutorial page. Owners and admins can right-click old bait tins to recover the bait inside. The [upgrade guide](docs/operations.md#旧服升级), [audio settings](docs/operations.md#配置与声音) and [sales ledger guide](docs/operations.md#回收与核账) are available in Chinese.
 
 ## Build from source
 
@@ -95,14 +95,22 @@ python package_release.py
 
 | Output | Contents |
 | --- | --- |
-| `build/libs/CloudFishing-0.1.42.jar` | Plugin only, for servers that already have the matching assets |
-| `build/distributions/CloudFishing-0.1.42.zip` | Plugin, seven CraftEngine resource directories and documentation |
+| `build/libs/CloudFishing-0.1.46.jar` | Plugin only, for servers that already have the matching assets |
+| `build/distributions/CloudFishing-0.1.46.zip` | Plugin, seven CraftEngine resource directories and documentation |
 
-## What changed
+## Casting and retrieval
 
-The rod tip, line and float now share world coordinates. A cast starts with a backswing and releases line on the forward stroke. Retrieval starts from the last visible float position. Fish rarity affects speed changes, sharp turns and the size of the hit zone. Batch sales recheck each fish’s ID and price before payment.
+<p align="center">
+  <img src="docs/assets/rod-motion.webp" width="740" alt="A surf rod viewed from first person on the left and from the side on the right.">
+</p>
 
-Read the [new features](CHANGELOG.md#新增), [fixes](CHANGELOG.md#修复), [refactoring notes](CHANGELOG.md#重构) and [server guide](docs/operations.md) in Chinese.
+<p align="center"><sub>Model preview of a single cast from two angles. The wait for a bite is shortened for the preview.</sub></p>
+
+All five rod types keep their length from the first swing through retrieval. The wrist leads the backswing, the rod flexes under load, and the line pays out on the forward stroke. Reel in early and the float carries its momentum into the return. The hook settles below the last guide.
+
+Press <kbd>F5</kbd> to see the same rod from a different angle. As you turn your head, the grip stays with the hand and the rod follows your horizontal aim. The rod can briefly leave the first-person view during an overhead cast. [Rod lengths and release timing (Chinese)](docs/operations.md#竿长与抛收节奏)
+
+Read the [changelog](CHANGELOG.md), [validation notes](docs/validation.md) and [server guide](docs/operations.md) in Chinese.
 
 ## Contributors
 

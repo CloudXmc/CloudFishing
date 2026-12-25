@@ -7,7 +7,7 @@
 <p align="center"><strong>Minecraft Java 版钓鱼插件 · 纯服务端 · 客户端免装模组</strong></p>
 
 <p align="center">
-  <img src="docs/assets/version.svg" alt="Version 0.1.42">
+  <img src="docs/assets/version.svg" alt="Version 0.1.46">
   <img src="docs/assets/minecraft.svg" alt="Minecraft 26.3">
   <img src="docs/assets/craftengine.svg" alt="CraftEngine 26.9.2">
   <img src="docs/assets/java.svg" alt="Java 25">
@@ -71,7 +71,7 @@
 
 ## 安装与升级
 
-使用 **Java 25**、**Minecraft 26.3** 服务端和 **CraftEngine**。卖鱼和领取金币还需要 Vault 兼容接口与经济插件。隔离服使用 Paper 26.3-278 和 CraftEngine 26.9.2。Folia 26.3 已做静态复核，真实多区域运行仍待验证。[查看验证记录](docs/validation.md)
+使用 **Java 25**、**Minecraft 26.3** 服务端和 **CraftEngine**。卖鱼和领取金币还需要 Vault 兼容接口与经济插件。已在 Paper 26.3-278 与 Folia 26.3-31 上使用 CraftEngine 26.9.2 测试抛竿和收竿。Folia 测试覆盖两个区域的并发抛收。[查看验证记录](docs/validation.md)
 
 1. 下载[源码](https://github.com/CloudXmc/CloudFishing/archive/refs/heads/main.zip)并[构建安装包](#从源码构建)。停服后安装前置插件。
 2. 把安装包里的 `plugins/` 合并到服务器目录。启动并等待 CraftEngine 初始化完成，在控制台执行 `ce reload all`。
@@ -82,7 +82,7 @@
 /cf bait Alex feather_fly
 ```
 
-**旧服请先备份。** 从 0.1.41 升级只需替换 Jar。从 0.1.40 升级还要完整替换鱼饵资源目录和更新教程首页。已放置的旧饵罐可以右键取回余量。[备份与迁移步骤](docs/operations.md#旧服升级) · [配置与声音](docs/operations.md#配置与声音) · [交易核账](docs/operations.md#回收与核账)
+**旧服请先备份。** 从 0.1.41～0.1.45 升级时，同步更换 Jar 和 `cloudx_fishing_rods` 2.7.8，重启后执行 `ce reload all`。从 0.1.40 升级还要完整替换鱼饵资源目录和更新教程首页。已放置的旧饵罐可以右键取回余量。[备份与迁移步骤](docs/operations.md#旧服升级) · [配置与声音](docs/operations.md#配置与声音) · [交易核账](docs/operations.md#回收与核账)
 
 ## 从源码构建
 
@@ -95,14 +95,22 @@ python package_release.py
 
 | 输出 | 内容 |
 | --- | --- |
-| `build/libs/CloudFishing-0.1.42.jar` | 第一步生成的插件，适合已安装配套资源的服务器 |
-| `build/distributions/CloudFishing-0.1.42.zip` | 第二步生成的安装包，含插件、七套 CraftEngine 资源和文档 |
+| `build/libs/CloudFishing-0.1.46.jar` | 第一步生成的插件，适合已安装配套资源的服务器 |
+| `build/distributions/CloudFishing-0.1.46.zip` | 第二步生成的安装包，含插件、七套 CraftEngine 资源和文档 |
 
-## 本次重构
+## 抛竿与收竿
 
-竿尖、鱼线和浮漂共用世界坐标。抛竿时先后摆，再前甩放线。收竿时从最后可见的漂位开始回收。鱼的品级决定变速幅度、急转频率和命中范围。批量卖鱼会在付款前复核每条鱼的编号和报价。
+<p align="center">
+  <img src="docs/assets/rod-motion.webp" width="740" alt="海竿抛收的双视角模型预览。左侧为第一人称，右侧为第三人称侧视。">
+</p>
 
-[新增功能](CHANGELOG.md#新增) · [问题修复](CHANGELOG.md#修复) · [重构说明](CHANGELOG.md#重构) · [服主手册](docs/operations.md)
+<p align="center"><sub>同一次抛投的模型轨迹预览 · 左侧第一人称，右侧侧视 · 演示缩短了候鱼时间</sub></p>
+
+五种特殊竿从拿起到收回都保持原长。手腕先带竿后摆，竿尖弯曲蓄力，前送时才放线。收竿时先提起竿尖，接着卷回余线，最后让鱼钩垂在末环下。中途收竿会从当前漂位接着走。
+
+按 <kbd>F5</kbd> 切换视角时，两个视角看到的是同一根竿。原地转头时，握把留在手掌处，竿身跟随视线水平转动。过肩时竿尖会暂时离开第一人称画面。[查看五种竿的长度和放线时机](docs/operations.md#竿长与抛收节奏)
+
+[本次重构与修复](CHANGELOG.md) · [验证记录](docs/validation.md) · [服主手册](docs/operations.md)
 
 ## Contributors
 

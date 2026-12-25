@@ -69,6 +69,7 @@ public final class FishingCommand implements CommandExecutor {
                     item.setAmount(1);if(action.equals("give"))item=rods.initialize(item);else rods.styleBait(item);
                     if(target.getInventory().firstEmpty()<0){reply(sender,"full",Map.of());return;}
                     target.getInventory().addItem(item);
+                    if (action.equals("give")) game.refreshHeld(target);
                     String itemName=action.equals("give")?org.cloudxmc.fishing.text.RodNames.display(config.current().rods().get(id),messages):config.current().baits().stream().filter(b->b.id().equals(id)).map(FishingSettings.Bait::name).findFirst().orElse(id);
                     reply(sender,action.equals("give")?"given":"bait-given",Map.of("rod",itemName,"bait",itemName));
                 });

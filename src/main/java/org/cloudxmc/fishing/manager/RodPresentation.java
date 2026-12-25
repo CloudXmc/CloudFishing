@@ -4,9 +4,10 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.cloudxmc.fishing.model.RodMotion;
+import org.cloudxmc.fishing.model.TackleMotion;
 import org.cloudxmc.fishing.text.FishingAudio;
 import java.util.List;
-import org.cloudxmc.fishing.model.LineProjection;
+import org.cloudxmc.fishing.model.WireProjection;
 import org.cloudxmc.fishing.model.CastPose;
 import org.bukkit.inventory.MainHand;
 import org.joml.Vector3f;
@@ -14,23 +15,38 @@ import org.joml.Vector3f;
 /** 只在已持有玩家的实体上下文读写当前竿，保留 CE 自身的数据及其他插件字段。 */
 final class RodPresentation {
     private static final int BASE = 210;
+    private static final List<Float> IDLE = List.of(0f,209f,210f);
+
+    static boolean markIdle(ItemStack copy) {
+        var meta = copy.getItemMeta();
+        var data = meta.getCustomModelDataComponent();
+        if (!data.getFloats().isEmpty() && !ours(data.getFloats())) return false;
+        data.setFloats(IDLE);
+        meta.setCustomModelDataComponent(data);
+        return copy.setItemMeta(meta);
+    }
+
+    static boolean idleMarker(ItemStack item) {
+        return item.getType() == Material.FISHING_ROD
+            && IDLE.equals(item.getItemMeta().getCustomModelDataComponent().getFloats());
+    }
     private final RodMotion motion;
-    // 只在玩家所有者保存本次展示的相对坐标，收线阶段不再读取物理钩。
-    private Vector3f lastBobber;
-    private Vector3f retrieveFrom;
+    private final TackleMotion tackle;
+    private WireProjection wire;
 
-    RodPresentation(String type) { motion = new RodMotion(type); }
+    RodPresentation(String type) {
+        motion = new RodMotion(type);
+        tackle = new TackleMotion(motion.drop());
+    }
 
-    boolean begin(FishingSession s, ItemStack edited, FishingAudio audio) {
+    boolean begin(FishingSession s, ItemStack edited) {
         var meta = edited.getItemMeta();
         var data = meta.getCustomModelDataComponent();
         if (!data.getFloats().isEmpty() && !ours(data.getFloats())) return false;
         // 只在开始和结束修改手持标记。动作帧由无身份数据的展示竿承担。
         data.setFloats(List.of(0f, (float)BASE, (float)BASE));
         meta.setCustomModelDataComponent(data);
-        if (!edited.setItemMeta(meta) || !draw(s,null)) return false;
-        if (motion.telescopic()) audio.play(s.player, s.config, "rod_extend");
-        return true;
+        return edited.setItemMeta(meta) && draw(s,null);
     }
 
     boolean update(FishingSession s, FishingSession.HookView hook, FishingAudio audio) {
@@ -46,13 +62,13 @@ final class RodPresentation {
     boolean paidOut() { return motion.payout() >= 1f; }
 
     void startRetrieval() {
-        // 最后一帧已经是收线起点。即使还没出线，也让已伸出的竿身顺势回手。
-        retrieveFrom = lastBobber;
+        tackle.retrieve();
         motion.retrieve();
     }
 
+    boolean returned() { return motion.wound() >= 1f; }
+
     boolean wind(FishingSession s) {
-        // 逐刻绘制 1 至 12，既不重复起点，也不遗漏最后一帧。
         return motion.wind() && draw(s,null);
     }
 
@@ -62,25 +78,24 @@ final class RodPresentation {
         var origin = new Vector3f((float)(eye.getX()-s.anchorX), (float)(eye.getY()-s.anchorY),
                 (float)(eye.getZ()-s.anchorZ));
         var pose = CastPose.held(origin,eye.getYaw(),eye.getPitch(),s.player.getBodyYaw(),
-                s.player.isSneaking(),s.player.getMainHand()==MainHand.LEFT,s.rod.type(),
-                motion.lift(),motion.drawBack(),motion.rest());
-        boolean winding = retrieveFrom != null;
-        if (!winding && (hook == null || motion.payout() == 0))
-            return s.display.update(anchor,pose,motion.rest(),motion.tip(),motion.wheel(),null,null);
-        var target = winding ? retrieveFrom : new Vector3f((float)(hook.x()-s.anchorX),
+                s.player.isSneaking(),s.player.getMainHand()==MainHand.LEFT,s.rod.type(),motion);
+        if (wire == null) {
+            pose = s.display.firstPose(pose);
+            wire = new WireProjection(eye.getYaw());
+        } else {
+            pose = s.display.follow(pose);
+        }
+        var target = hook == null ? null : new Vector3f((float)(hook.x()-s.anchorX),
                 (float)(hook.y()+.29-s.anchorY), (float)(hook.z()-s.anchorZ));
-        float fraction = winding ? 1 - motion.wound() : motion.payout();
         var tip = pose.tip();
-        var bobber = LineProjection.travel(tip,target,fraction,winding);
+        var bobber = tackle.sample(tip,target,motion);
         int tension = s.game == null ? 0 : s.game.tension();
-        var line = LineProjection.connect(tip,bobber,tension);
-        if (line == null && tip.distanceSquared(bobber) > .000001f) return false;
-        lastBobber = bobber;
-        return s.display.update(anchor,pose,motion.rest(),motion.tip(),motion.wheel(),line,bobber);
+        var line = wire.project(tip,bobber,tension);
+        return line != null && s.display.update(anchor,pose,motion.tip(),motion.wheel(),wire,line,bobber,tackle.hanging());
     }
 
     private static boolean ours(List<Float> values) {
-        return values.size() == 3 && values.get(0) == 0f && values.get(1) >= BASE
+        return IDLE.equals(values) || values.size() == 3 && values.get(0) == 0f && values.get(1) >= BASE
             && values.get(1) <= BASE + 10 && values.get(2) >= BASE && values.get(2) <= BASE + 11;
     }
 
@@ -98,17 +113,16 @@ final class RodPresentation {
         return true;
     }
 
-    void clear(FishingSession s, RodService rods, FishingAudio audio) {
-        if (!s.committed || s.rodIdentity.isEmpty()) return;
-        if (motion.telescopic() && s.player.isOnline() && !s.player.isDead()) {
-            audio.play(s.player, s.config, "rod_fold");
-        }
+    void clear(FishingSession s, RodService rods) {
+        if (s.rodIdentity.isEmpty()) return;
         if (s.spent) return;
         var inventory = s.player.getInventory();
         for (int slot = 0; slot < inventory.getSize(); slot++) {
             var item = inventory.getItem(slot);
             if (item == null || item.getType() != Material.FISHING_ROD || !s.rodIdentity.equals(rods.identity(item))) continue;
-            if (clearMarker(item)) inventory.setItem(slot,item);
+            if (!s.committed && !idleMarker(item)) return;
+            var clean = item.clone();
+            if (clearMarker(clean)) inventory.setItem(slot,clean);
             return;
         }
     }

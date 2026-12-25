@@ -34,6 +34,7 @@ DOCS = (
     "docs/assets/waters.svg",
     "docs/assets/species.svg",
     "docs/assets/tutorial.png",
+    "docs/assets/rod-motion.webp",
     "docs/assets/baits.png",
     "lib/DEPENDENCIES.md",
     "lib/JOML-LICENSE.txt",

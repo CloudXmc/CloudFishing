@@ -1,134 +1,170 @@
 package org.cloudxmc.fishing.model;
 
-/** 单次抛竿的外观状态，独立于咬钩计时、进度与耐久。 */
-public final class RodMotion {
-    private final boolean telescopic, reel;
-    private int tip, wheel, lastStep, pullUntil, previousProgress, previousAge;
-    private int nextSound;
-    private boolean locked;
-    private int releasedAt = -1;
-    private static final int PAYOUT_TICKS = 10;
-    public static final int CAST_TICKS = 8 + PAYOUT_TICKS - 1;
-    public static final int RETRIEVE_TICKS = 12;
-    private int windTicks = -1;
-    private int initialWheel, initialTip;
-    private float initialLift, initialDraw, initialPayout, initialRest;
+import static org.cloudxmc.fishing.model.CastStroke.ease;
 
-    /** 从当前放线帧接手，快速收竿也不会跳到满线。 */
+/** 单次动作的数值状态。与咬钩时钟、鱼获和实际耐久完全分开。 */
+public final class RodMotion {
+    private static final int PAYOUT_TICKS = 11;
+    public static final int CAST_TICKS = CastStroke.ISO.finish;
+    public static final int RETRIEVE_TICKS = 16;
+
+    private final CastStroke stroke;
+    private final boolean telescopic, reel;
+    private int tip, wheel, lastStep, pullUntil, previousProgress, previousAge, nextSound;
+    private int releasedAt = -1, lastPull = -100, windTicks = -1;
+    private int initialWheel, initialTip, initialFlex, turns;
+    private float initialPayout;
+
+    public RodMotion(String kind) {
+        stroke = CastStroke.of(kind);
+        telescopic = telescopic(kind);
+        reel = !kind.equals("pole");
+    }
+
+    /** 取消或钓获都只接管一次。已经转动过的轮组沿收线方向回到静止模型的相位。 */
     public void retrieve() {
         if (windTicks >= 0) return;
-        initialLift = lift();
-        initialDraw = drawBack();
         initialPayout = payout();
-        initialRest = rest();
         initialWheel = wheel;
         initialTip = tip;
+        initialFlex = flex();
+        turns = Math.round(12 * initialPayout);
+        int residual = Math.floorMod(-initialWheel - turns + 6, 12) - 6;
+        turns += residual;
         windTicks = 0;
     }
 
+    private float windTime() { return Math.max(windTicks,0) / (float)RETRIEVE_TICKS; }
+
+    /** 先提竿绷紧线，再在放低竿尖的同时收紧余线。尾段减速，保留竿尖下的垂线。 */
     public float wound() {
-        return ease((float)windTicks / RETRIEVE_TICKS);
+        float t = windTime();
+        return ease(t * (.60f + .40f*t));
     }
 
-    // 四次曲线的首尾速度为零，抬腕与放平连续衔接，收回时不额外停一刻。
-    private float raising() {
-        float t = (float) windTicks / RETRIEVE_TICKS;
-        float pulse = 4f * t * (1f - t);
-        return pulse * pulse;
+    private float returnGrip() {
+        if (windTicks <= 0) return 0;
+        return ease((windTicks - (releasedAt < 0 ? 0f : 1f)) / (releasedAt < 0 ? RETRIEVE_TICKS : RETRIEVE_TICKS-1f));
     }
 
-    /** 0 为伸展持竿，1 对应资源包的静止握姿。提前取消时沿当前姿势返回。 */
+    private float pump() {
+        return windTicks <= 0 || releasedAt < 0 ? 0 : StrokeProfile.PUMP.at(windTime()) * initialPayout;
+    }
+
+    /** 只控制待机外展角与出手外展角的过渡，竿身始终等长。 */
     public float rest() {
-        if (windTicks < 0) return 1f - ease(previousAge / 6f);
-        return initialRest + (1f - initialRest) * ease((windTicks - 2f) / (RETRIEVE_TICKS - 2));
+        return 1f - stroke.aim(strokeAge()) * (1f - returnGrip());
     }
 
     public boolean wind() {
         if (windTicks < 0 || windTicks >= RETRIEVE_TICKS) return false;
         windTicks++;
-        if (reel) wheel = Math.floorMod(initialWheel + Math.round(12 * initialPayout * wound()), 12);
-        // 锁节前取消时按套节逆序缩回，不经过搏鱼的弯曲帧。
-        tip = initialTip>=6 ? 6+Math.round((initialTip-6)*(1-wound()))
-                : Math.round(initialTip*(1-wound()));
+        if (reel) wheel = Math.floorMod(initialWheel + Math.round(turns * wound()), 12);
+        tip = Math.round(initialTip * (1 - ease(windTicks / 7f)));
         return true;
     }
-    private final float backswing;
-    // 起手、回拉蓄力、甩出、微过冲与衰减回弹。以游戏刻为时间轴，前甩经过竿身中线后才出线。
-    private float castAngle() {
-        int t = previousAge;
-        if (t <= 5) return backswing * ease(t / 5f);
-        if (t <= 9) return backswing - (backswing + 7f) * ease((t - 5) / 4f);
-        if (t <= 12) return -7f + 9f * ease((t - 9) / 3f);
-        return 2f * (1 - ease((t - 12) / 4f));
+
+    // 已出手时先完成前送。出手前中断时只保留短暂惯性，不能突然反向或继续放线。
+    private float strokeAge() {
+        if (windTicks <= 0 || previousAge == 0) return previousAge;
+        if (releasedAt >= 0) return previousAge + windTicks;
+        float t = Math.min(1,windTicks / 4f);
+        float age = previousAge + 2*t*(2-t);
+        return previousAge <= stroke.apex ? Math.min(age,stroke.apex) : age;
     }
 
     public float drawBack() {
-        if (windTicks >= 0) return initialDraw * (1 - wound()) + .18f * raising();
-        return previousAge <= 5 ? ease(previousAge / 5f) : 1f - ease((previousAge - 5) / 4f);
+        return stroke.draw(strokeAge()) * (1 - returnGrip()) + .32f * pump();
     }
-    private int lastPull = -100;
 
-    /** 伸缩竿先锁节，前甩到达出线点才开始放线。 */
+    float handRise() { return stroke.hand(strokeAge()) * (1 - returnGrip()) + .054f * pump(); }
+
+    float sweep() { return stroke.sweep(strokeAge()) * (1 - returnGrip()) + 1.8f * pump(); }
+
+    public boolean primingLine() {
+        return windTicks < 0 && previousAge == stroke.release - 1;
+    }
+
+    /** 从实际放线刻开始，前送中着力，落水前收速。线轮与漂用相同的放线进度。 */
     public float payout() {
         if (releasedAt < 0) return 0;
-        // 首帧只伸出一小段，随后平滑加速并跟上物理钩。
         if (windTicks >= 0) return initialPayout * (1 - wound());
-        return ease((float)(previousAge - releasedAt + 1) / PAYOUT_TICKS);
+        float t = (float)(previousAge - releasedAt + 1) / PAYOUT_TICKS;
+        return t >= 1f ? 1f : t * (.88f + t * (1.24f - 1.12f * t));
     }
 
-    private static float ease(float progress) {
-        float t = Math.clamp(progress, 0f, 1f);
-        return t * t * (3f - 2f * t);
+    public float drop() { return stroke.drop; }
+
+    private float pull() {
+        return Math.max(0f,1f-(previousAge-lastPull)/5f) * 2.8f;
     }
 
-    public float lift() {
-        if (windTicks >= 0) return initialLift * (1 - wound()) + 4.5f * raising();
-        float cast = castAngle();
-        float pull = Math.max(0f, 1f - (previousAge - lastPull) / 5f);
-        return cast + pull * 2.8f;
+    public float lift() { return elevation(0,0,-90); }
+
+    float elevation(float held, float target, float floor) {
+        if (windTicks >= RETRIEVE_TICKS) return held;
+        // 前送没有结束时，先随原动作走到最低点。只在这个区间逐渐收掉下压幅度。
+        int followTicks = Math.max(0,stroke.stop-previousAge);
+        if (releasedAt < 0 || windTicks <= followTicks) {
+            float angle = stroke.elevation(strokeAge(),held,target,floor) + pull();
+            return held + (angle-held)*(1-returnGrip());
+        }
+        float blend = ease((followTicks-1f)/(RETRIEVE_TICKS-1));
+        float start = stroke.elevation(previousAge+followTicks,held,target,floor) + pull();
+        start += (held-start)*blend;
+
+        // 近岸的低角度需要较长上升段。以一个峰值连接提竿和卸力，避免回正与提竿彼此抵消。
+        float near = ease((held-start)/25f);
+        float crest = Math.max(start + stroke.pump, held + .55f*stroke.pump);
+        float peakTime = .395f + .13f*near;
+        float t = (windTicks-followTicks)/(float)(RETRIEVE_TICKS-followTicks);
+        float lifted;
+        if (t <= peakTime) lifted = start + (crest-start)*StrokeProfile.PUMP.at(.375f*t/peakTime);
+        else lifted = held + (crest-held)*StrokeProfile.PUMP.at(.375f+.625f*(t-peakTime)/(1-peakTime));
+
+        // 刚出手时还没有足够张力，直接平滑收回。落水后才使用完整提竿曲线。
+        float strength = ease((previousAge-stroke.stop+4f)/5f)*initialPayout;
+        float rest = start+(held-start)*ease(t);
+        return rest+(lifted-rest)*strength;
     }
 
-    public RodMotion(String kind) {
-        telescopic = telescopic(kind);
-        backswing = telescopic ? 31f : 35f;
-        reel = !kind.equals("pole");
-        tip = telescopic ? 6 : 0;
+    private int flex() {
+        if (windTicks >= 0) {
+            if (releasedAt < 0) return Math.round(initialFlex * (1f - ease(windTicks / 4f)));
+            if (previousAge >= stroke.finish && tip == 0) {
+                // 拉起时末节先受线的牵制，卸力过程中回直。搏鱼帧优先自然释放。
+                return -Math.round(1.7f * pump());
+            }
+        }
+        return stroke.flex((int)strokeAge());
     }
 
-    public int tip() { return tip; }
+    // 0～5 为搏鱼帧，分体长竿保留 6～10 的旧索引。其后是三档正弯与两档反弯。
+    public int tip() {
+        int bend = flex();
+        return bend == 0 ? tip : (telescopic ? 10 : 5) + (bend > 0 ? bend : 3 - bend);
+    }
+
     public int wheel() { return wheel; }
     public boolean telescopic() { return telescopic; }
     public static boolean telescopic(String kind) {
         return kind.equals("pole") || kind.equals("iso") || kind.equals("surf");
     }
 
-    // 返回当帧的声音事件；每次最多触发一次。轮轴停止后保持原角度。
     public String advance(int age, int progress, int tension, boolean surge, boolean fighting,
                           boolean interrupted, boolean landing, boolean tracking) {
         if (windTicks >= 0 || age < previousAge) return null;
         previousAge = age;
-        if (releasedAt < 0 && age >= 8 && (!telescopic || locked)) {
-            releasedAt = age;
-            return "cast";
+        if (progress > previousProgress && !interrupted) {
+            lastPull = age;
+            pullUntil = age + (tracking ? 4 : 12);
         }
-        if (progress > previousProgress && !interrupted) lastPull = age;
-        if (progress > previousProgress && !interrupted) pullUntil = age + (tracking ? 4 : 12);
         previousProgress = progress;
-        // 套节逐刻展开，轮组及受力帧仍按两刻更新。
-        if (telescopic && !locked) {
-            lastStep = age;
-            if (age < 5) {
-                tip = 6 + age;
-                return null;
-            }
-            locked = true;
-            tip = 0;
-            return "rod_lock";
-        }
-        // 轮轴和浮漂共用同一放线曲线。手竿只放线，无轮组模型。
+        boolean release = releasedAt < 0 && age >= stroke.release;
+        if (release) releasedAt = age;
         if (releasedAt >= 0 && age - releasedAt < PAYOUT_TICKS) {
             if (reel) wheel = Math.floorMod(-Math.round(payout() * 12), 12);
-            return null;
+            return release ? "cast" : null;
         }
         if (age - lastStep < 2) return null;
         lastStep = age;

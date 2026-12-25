@@ -7,7 +7,7 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Transformation;
 import org.cloudxmc.fishing.model.CastPose;
-import org.cloudxmc.fishing.model.LineProjection;
+import org.cloudxmc.fishing.model.WireProjection;
 import org.cloudxmc.fishing.util.TaskScheduler;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -17,17 +17,27 @@ import java.util.concurrent.atomic.AtomicReference;
 /** 固定竿最多三个、伸缩竿最多四个非持久展示。所有模型使用同一出生坐标，局部变换不移动实体。 */
 final class CastDisplay implements AutoCloseable {
     private final TaskScheduler scheduler;
-    private final String kind, rodId, gripId;
+    private final String kind, tackleId, rodId, gripId, heldId;
+    final double x, y, z;
+    private final java.util.UUID world;
+    private boolean idle;
     private final AtomicReference<Parts> parts = new AtomicReference<>();
     private record Parts(ItemDisplay rod, ItemDisplay grip, ItemDisplay line, ItemDisplay bobber) {}
     private static final Parts CLOSED = new Parts(null,null,null,null);
     private int lastTip = -1, lastWheel = -1;
     private CastPose previousRod;
-    private LineProjection.Pose previousLine;
+    private WireProjection.Span previousLine;
+    private boolean previousHanging;
 
-    CastDisplay(TaskScheduler scheduler, String kind, String tier) {
+    CastDisplay(TaskScheduler scheduler, String kind, String tier, Location at) {
         this.scheduler = scheduler;
         this.kind = kind;
+        x = at.getX();
+        y = at.getY();
+        z = at.getZ();
+        world = at.getWorld().getUID();
+        heldId = "held/" + kind + "/" + tier;
+        tackleId = "tackle/" + kind + "/" + tier;
         boolean split = org.cloudxmc.fishing.model.RodMotion.telescopic(kind);
         String root = "rig/" + kind + "/" + tier;
         rodId = split ? root + "_shaft" : "rod_" + kind + "_" + tier;
@@ -46,6 +56,16 @@ final class CastDisplay implements AutoCloseable {
         }
         stack.setItemMeta(meta);
         return stack;
+    }
+
+    private static ItemStack wireModel(WireProjection.Span wire) {
+        var item = model(wire.taut() ? "leader_taut" : "leader",-1,0);
+        var meta = item.getItemMeta();
+        var data = meta.getCustomModelDataComponent();
+        data.setFloats(List.of((float)wire.gauge()));
+        meta.setCustomModelDataComponent(data);
+        item.setItemMeta(meta);
+        return item;
     }
 
     private static ItemDisplay spawn(Location anchor, ItemStack item, boolean rod, Transformation pose) {
@@ -70,43 +90,95 @@ final class CastDisplay implements AutoCloseable {
         d.setInterpolationDelay(0);
     }
 
-    private Parts open(Location anchor, int tip, int wheel, Transformation shaft, Transformation grip) {
-        var rod = spawn(anchor,model(rodId,tip,gripId==null ? wheel : 0),true,shaft);
+    boolean near(Location eye) {
+        if (!world.equals(eye.getWorld().getUID())) return false;
+        double dx=eye.getX()-x, dy=eye.getY()-y, dz=eye.getZ()-z;
+        return dx*dx + dy*dy + dz*dz < 100 && TaskScheduler.owns(new Location(eye.getWorld(),x,y,z));
+    }
+
+    private static Transformation shaft(CastPose pose) {
+        return new Transformation(pose.tip(),pose.rotation(),new Vector3f(pose.scale()),new Quaternionf());
+    }
+
+    /** 待机只有完整竿。进出动作时原地换模型，保留实体编号和插值的上一帧。 */
+    boolean hold(Location eye, CastPose pose) {
+        var current = parts.get();
+        if (current == CLOSED || !near(eye)) return false;
+        if (current == null) {
+            var at = new Location(eye.getWorld(),x,y,z);
+            var rod = spawn(at,model(heldId,-1,0),true,shaft(pose));
+            if (!owned(rod) || !parts.compareAndSet(null,new Parts(rod,null,null,null))) {
+                remove(rod);
+                return false;
+            }
+        } else {
+            if (!owned(current.rod)) return false;
+            if (!idle) {
+                current.rod.setItemStack(model(heldId,-1,0));
+                if (!parts.compareAndSet(current,new Parts(current.rod,null,null,null))) return false;
+                remove(current.bobber);
+                remove(current.line);
+                remove(current.grip);
+                previousLine = null;
+            }
+            if (!pose.equals(previousRod)) move(current.rod,shaft(pose));
+        }
+        previousRod = pose;
+        idle = true;
+        return true;
+    }
+
+    private Parts open(Parts prior, Location anchor, int tip, int wheel, Transformation shaft) {
+        var item=model(rodId,tip,gripId==null ? wheel : 0);
+        var rod = prior==null ? spawn(anchor,item,true,shaft) : prior.rod;
         ItemDisplay handle = null;
         boolean published = false;
         try {
             if (!owned(rod)) return null;
             if (gripId!=null) {
-                handle = spawn(anchor,model(gripId,0,wheel),true,grip);
+                handle = spawn(anchor,model(gripId,0,wheel),true,shaft);
                 if (!owned(handle)) return null;
             }
             var group = new Parts(rod,handle,null,null);
-            published = parts.compareAndSet(null,group);
+            if (prior!=null) {
+                rod.setItemStack(item);
+            }
+            published = parts.compareAndSet(prior,group);
+            idle = false;
             return published ? group : null;
         } finally {
             if (!published) {
-                remove(rod);
+                if (prior==null) remove(rod);
                 remove(handle);
             }
         }
     }
 
-    boolean update(Location anchor, CastPose pose, float rest, int tip, int wheel, LineProjection.Pose line, Vector3f bobber) {
+    CastPose follow(CastPose target) {
+        return target.follow(previousRod, kind);
+    }
+
+    /** 拆分时沿用待机竿的最后一个已发姿态，新部件从同一点开始下一刻的插值。 */
+    CastPose firstPose(CastPose fallback) {
+        return idle && previousRod!=null ? previousRod : fallback;
+    }
+
+    boolean update(Location anchor, CastPose pose, int tip, int wheel, WireProjection basis, WireProjection.Span line,
+                   Vector3f bobber, boolean hanging) {
         Parts current = parts.get();
         if (current == CLOSED || !TaskScheduler.owns(anchor)) return false;
         if (current!=null && (!owned(current.rod) || current.grip!=null && !owned(current.grip))) return false;
-        if (!pose.equals(previousRod)) {
-            var shaft = new Transformation(pose.tip(),pose.rotation(),pose.shaftScale(kind,rest),new Quaternionf());
-            var grip = gripId==null ? null : new Transformation(pose.handleOrigin(kind,rest),pose.rotation(),
-                    new Vector3f(pose.scale()),new Quaternionf());
-            if (current == null) {
-                current = open(anchor,tip,wheel,shaft,grip);
+        if (idle || !pose.equals(previousRod)) {
+            // 同一个末环变换驱动握把与竿身，客户端逐帧插值时两件也保持对齐。
+            var shaft = shaft(pose);
+            if (current == null || idle) {
+                current = open(current,anchor,tip,wheel,shaft);
                 if (current == null) return false;
                 lastTip = tip;
                 lastWheel = wheel;
             } else {
                 move(current.rod,shaft);
-                if (current.grip!=null) move(current.grip,grip);
+                if (current.grip!=null) move(current.grip,shaft);
             }
             previousRod = pose;
         }
@@ -116,30 +188,19 @@ final class CastDisplay implements AutoCloseable {
             current.grip.setItemStack(model(gripId,0,wheel));
         lastTip = tip;
         lastWheel = wheel;
-        if (line == null) {
-            if (current.line == null) return true;
-            // 零长度帧让浮漂与线在同一刻缩到末环，再清理整组展示。
-            if (!owned(current.line) || !owned(current.bobber)) return false;
-            // 最后一次插值沿原线方向缩回，避免零长帧绕回单位旋转而横扫。
-            var rotation = previousLine==null ? new Quaternionf() : previousLine.rotation();
-            move(current.line,new Transformation(pose.tip(),rotation,new Vector3f(0),new Quaternionf()));
-            move(current.bobber,new Transformation(pose.tip(),new Quaternionf(),new Vector3f(0),new Quaternionf()));
-            previousLine = null;
-            return true;
-        }
         if (current.line != null && (!owned(current.line) || !owned(current.bobber))) return false;
-        if (line.equals(previousLine)) return true;
-        // 线的起点与竿尖逐帧共用同一平移，收至末环前逐渐缩小浮漂。
-        var leader = new Transformation(pose.tip(),line.rotation(),
-                new Vector3f(line.sagScale(),line.length(),line.thickness()),new Quaternionf());
-        var floatPose = new Transformation(bobber,new Quaternionf(),new Vector3f(.78f*Math.min(1f,line.length()/.52f)),new Quaternionf());
-        String name = line.taut() ? "leader_taut" : "leader";
+        if (line.equals(previousLine) && hanging == previousHanging) return true;
+        // 由同一对展示实体承载短线挂钩和远处浮漂，交接时只切换模型。
+        var leader = new Transformation(line.offset(),basis.rotation(),line.scale(),new Quaternionf());
+        String markerId = hanging ? tackleId : "float";
+        float size = hanging ? 1f : .78f*Math.min(1f,line.length()/.65f);
+        var floatPose = new Transformation(bobber,new Quaternionf(),new Vector3f(size),new Quaternionf());
         if (current.line == null) {
-            var wire = spawn(anchor,model(name,-1,0),false,leader);
+            var wire = spawn(anchor,wireModel(line),false,leader);
             ItemDisplay marker = null;
             boolean published = false;
             try {
-                marker = spawn(anchor,model("float",-1,0),false,floatPose);
+                marker = spawn(anchor,model(markerId,-1,0),false,floatPose);
                 if (!owned(wire) || !owned(marker)) return false;
                 published = parts.compareAndSet(current,new Parts(current.rod,current.grip,wire,marker));
                 if (!published) return false;
@@ -150,10 +211,13 @@ final class CastDisplay implements AutoCloseable {
                 }
             }
         } else {
-            if (previousLine == null || line.taut() != previousLine.taut()) current.line.setItemStack(model(name,-1,0));
+            if (previousHanging != hanging) current.bobber.setItemStack(model(markerId,-1,0));
+            if (previousLine == null || line.taut() != previousLine.taut() || line.gauge() != previousLine.gauge())
+                current.line.setItemStack(wireModel(line));
             move(current.line,leader);
             move(current.bobber,floatPose);
         }
+        previousHanging = hanging;
         previousLine = line;
         return true;
     }
@@ -162,6 +226,19 @@ final class CastDisplay implements AutoCloseable {
         if (d == null) return;
         if (TaskScheduler.owns(d)) d.remove();
         else scheduler.later(d,d::remove);
+    }
+
+    /** 退休回调只撤销引用。实际移除由各展示实体的所有者执行。 */
+    void retire() {
+        Parts current = parts.getAndSet(CLOSED);
+        if (current == null || current == CLOSED) return;
+        for (var entity : new ItemDisplay[]{current.rod,current.grip,current.line,current.bobber})
+            if (entity != null) scheduler.later(entity,entity::remove);
+    }
+
+    boolean holding() {
+        Parts current = parts.get();
+        return idle && current != null && current != CLOSED && owned(current.rod);
     }
 
     @Override public void close() {

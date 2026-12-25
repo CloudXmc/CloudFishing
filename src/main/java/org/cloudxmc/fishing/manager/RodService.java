@@ -39,7 +39,7 @@ public final class RodService {
         data.set(uses, PersistentDataType.INTEGER, left);
         if (descriptions != null) descriptions.rod(item, meta, left);
         updated.setItemMeta(meta);
-        return updated;
+        return CraftEngineAccess.prepareRodAnimation(updated);
     }
 
     public boolean styleBait(ItemStack item) { return descriptions != null && descriptions.bait(item); }

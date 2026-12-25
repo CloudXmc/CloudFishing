@@ -16,11 +16,11 @@ def transform(rotation, position, scale):
 LENGTH={"lure":2.10,"fly":2.74,"surf":3.90,"pole":4.50,"iso":5.30}
 UNIT={"lure":.028,"fly":.027,"surf":.030,"pole":.026,"iso":.028}
 SEAT={"lure":4.1,"fly":4.0,"surf":4.85,"pole":3.45,"iso":4.37}
-CLOSED={"lure":2.10,"fly":2.74,"surf":1.48,"pole":1.28,"iso":1.38}
+DROP={"lure":.38,"fly":.29,"surf":.44,"pole":.47,"iso":.46}
 
 
 # 与 CastPose 的站立握姿一致。先给竿轴仰角和外展角，再求客户端 XYZ 欧拉角。
-HELD={"lure":(35,10),"fly":(31,12),"surf":(47,5),"pole":(51,4),"iso":(49,5)}
+HELD={"lure":(35,10),"fly":(31,12),"surf":(27,9),"pole":(25,8),"iso":(24,9)}
 OPEN={"lure":(30,6),"fly":(24,8),"surf":(19,10),"pole":(17,11),"iso":(15,12)}
 
 
@@ -46,7 +46,7 @@ def hand_mount(kind, hand, cast, third=False):
         translation=[x/.9375,y/.9375,z/.9375]
         scale/=.9375
     else:
-        translation=[.356+x-.56,-.805+y+.52,-.286+z+.72]
+        translation=[.366+x-.56,-.805+y+.52,-.175+z+.72]
     return transform([round(math.degrees(v),6) for v in (rx,ry,rz)],
                      [round(v*16,6) for v in translation],scale)
 
@@ -78,12 +78,11 @@ class Rod:
     def __init__(self, kind, tier, cast):
         self.kind, self.tier, self.cast = kind, tier, cast
         self.parts = []
-        self.length=(LENGTH[kind] if cast else CLOSED[kind])/UNIT[kind]
+        self.length=LENGTH[kind]/UNIT[kind]
         self.side = -1 if kind == "lure" else 1
         self.surf = kind == "surf"
         self.phase = 0
         self.flex = .08 if cast else 0
-        self.extension = 1 if cast else 0
         self.telescopic = kind in ("pole","iso","surf")
         self.grip = {"lure": 1.18, "pole": 1.31, "iso": 1.22, "surf": 1.46, "fly": 1.22}[kind]
 
@@ -334,7 +333,7 @@ class Rod:
 
     def spine(self, y):
         if not self.cast:
-            return .16*max(0,(y-12)/(self.length-12))**2
+            return 0  # 与展示竿的直竿帧共用轴线和末环。
         # 沿握把到末端的弦线给出单向浅弧。靠尖端的细节弯曲较多，
         # 两端位移为零，避免收线换帧把导环从出线点上带走。
         base = self.shaft_base()
@@ -390,7 +389,7 @@ class Rod:
         k=self.kind
         diameter={"lure":.81,"pole":1.03,"iso":.91,"surf":1.04,"fly":.78}[k]
         base=self.shaft_base()
-        # 出线后滑动中间套节，末端导环始终落在同一屏幕位置。
+        # 手持与展示使用相同的节长，鱼线由末环放出。
         span = (self.length-base)/(26-base)
         def width(y):
             return diameter*(1-.765*(y-base)/((26-base)*span))
@@ -410,8 +409,6 @@ class Rod:
             line.append((gx,gy))
         for n,level in enumerate(levels):
             high=base+(level-base)*span
-            if self.telescopic and self.cast:
-                high-=(1-self.extension)*(1.03,1.98,1.42,.78,0)[n]*span
             mat = (3 if n!=1 else 0) if k=="pole" else (1 if n==0 else 0)
             if n==0 and k!="pole":
                 joint=low+1.68
@@ -446,15 +443,16 @@ class Rod:
             start=pt
         return start
 
-    def tackle(self,tip):
+    def tackle(self,tip, *, detached=False):
         x,y=tip
         # 将竖直向下转回局部坐标。外展仅绕世界 Y 轴，因而左右手共用同一根垂线。
-        a=math.radians(HELD[self.kind][0]-90)
+        a=0 if detached else math.radians(HELD[self.kind][0]-90)
         down=(0,-math.cos(a),math.sin(a))
-        drop=min(.47,.182*CLOSED[self.kind])/UNIT[self.kind]
+        drop=0 if detached else DROP[self.kind]/UNIT[self.kind]
         def pt(t,side=0):
             return x+side,y+(drop+t)*down[1],(drop+t)*down[2]
-        self.wire((x,y,0),pt(0),.049,"line")
+        if not detached:
+            self.wire((x,y,0),pt(0),.049,"line")
         def section(start,end,width,mat):
             self.wire(pt(start),pt(end),width,mat)
         if self.kind=="lure":
@@ -485,6 +483,17 @@ class Rod:
             self.wire(start,end,.060 if step<8 else .042,"steel")
             start=end
         self.wire(start,pt(bottom-.26,.49),.032,"bright")
+
+    def hanging_model(self):
+        # 垂挂小钩的原点放在线结上，NONE 展示模式下每 16 个模型单位为一格。
+        self.tackle((0,0), detached=True)
+        def local(p):
+            return [round(8+(v-o)*16*UNIT[self.kind],6) for v,o in zip(p,(8,-5,8))]
+        for elem in self.parts:
+            for key in ("from","to"):
+                elem[key]=local(elem[key])
+            elem["rotation"]["origin"]=local(elem["rotation"]["origin"])
+        return {"ambientocclusion":False,"textures":self.model([])["textures"],"elements":self.parts}
 
     def build(self):
         self.handle()

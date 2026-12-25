@@ -6,14 +6,14 @@ import org.joml.Vector3f;
 /** 展示原点为导环，持竿的旋转支点在手心。长度、握点和导环偏移与 rod_geometry 同步。 */
 public record CastPose(float x, float y, float z, float qx, float qy, float qz, float qw, float scale) {
     private static final float RAD = (float)(Math.PI / 180);
-    private record Mount(float length, float folded, float seat, float guideX, float guideEnd,
-                         float base, float openPitch, float openSide, float heldPitch, float heldSide) {}
+    private record Mount(float length, float seat, float guideX, float guideEnd,
+                         float openPitch, float openSide, float heldPitch, float heldSide) {}
     private static final java.util.Map<String, Mount> MOUNTS = java.util.Map.of(
-        "lure", new Mount(2.10f,2.10f,.1148f,-.010206f,-.00364f,.18312f,30,6,35,10),
-        "pole", new Mount(4.50f,1.28f,.08970f,0,.00156f,.16302f,17,11,51,4),
-        "iso",  new Mount(5.30f,1.38f,.12236f,.010535f,-.00364f,.19404f,15,12,49,5),
-        "surf", new Mount(3.90f,1.48f,.14550f,.0140421f,-.00390f,.22830f,19,10,47,5),
-        "fly",  new Mount(2.74f,2.74f,.10800f,.009746325f,-.00351f,.16281f,24,8,31,12));
+        "lure", new Mount(2.10f,.1148f,-.010206f,-.00364f,30,6,35,10),
+        "pole", new Mount(4.50f,.08970f,0,.00156f,17,11,25,8),
+        "iso",  new Mount(5.30f,.12236f,.010535f,-.00364f,15,12,24,9),
+        "surf", new Mount(3.90f,.14550f,.0140421f,-.00390f,19,10,27,9),
+        "fly",  new Mount(2.74f,.10800f,.009746325f,-.00351f,24,8,31,12));
 
     public Vector3f tip() { return new Vector3f(x,y,z); }
     public Quaternionf rotation() { return new Quaternionf(qx,qy,qz,qw); }
@@ -29,36 +29,69 @@ public record CastPose(float x, float y, float z, float qx, float qy, float qz, 
     public static CastPose held(Vector3f eye, float yaw, float pitch, float bodyYaw, boolean crouched,
                                 boolean left, String kind, float lift, float drawBack, float rest) {
         Mount m = MOUNTS.get(kind);
+        float home = Math.clamp(rest,0f,1f);
+        float incline = m.openPitch + home*(m.heldPitch-m.openPitch);
+        return pose(eye,yaw,bodyYaw,crouched,left,m,drawBack,.045f*drawBack,home,0,
+                Math.clamp(incline+lift-pitch*(1-home),-78f,81f));
+    }
+
+    public static CastPose held(Vector3f eye, float yaw, float pitch, float bodyYaw, boolean crouched,
+                                boolean left, String kind, RodMotion motion) {
+        Mount m = MOUNTS.get(kind);
+        // 俯视近岸时限制竿尖下扎，仰视时仍留出前甩余量。下压角随长度及潜行眼高变化。
+        float floor = (crouched ? -8f : -16f) / m.length;
+        // 近岸仍给竿尖留出回正空间，避免下压和候鱼两个角度被夹成同一个值。
+        float target = Math.clamp(m.openPitch - pitch, floor + 5f, 55f);
+        return pose(eye,yaw,bodyYaw,crouched,left,m,motion.drawBack(),motion.handRise(),
+                motion.rest(),motion.sweep(),motion.elevation(m.heldPitch,target,floor));
+    }
+
+    private static CastPose pose(Vector3f eye, float yaw, float bodyYaw, boolean crouched, boolean left,
+                                 Mount m, float drawBack, float handRise, float home, float sweep, float angle) {
         float sign = left ? -1 : 1;
         // 角色手臂由躯干方向控制，头部俯仰仅作用在手腕前面的竿。潜行时手臂更靠近身体。
         float handYaw = -bodyYaw * RAD;
-        var grip = new Vector3f(-sign*(.356f+.018f*drawBack), -.805f+.045f*drawBack,
-                (crouched ? .10f : .286f) - .075f*drawBack).rotateY(handYaw).add(eye);
-        float home = Math.clamp(rest,0f,1f);
-        float incline = m.openPitch + home*(m.heldPitch-m.openPitch);
-        float side = m.openSide + home*(m.heldSide-m.openSide);
-        float turn = (float)Math.IEEEremainder(yaw-bodyYaw,360.0);
-        float aim = handYaw - turn*(1-home)*RAD;
-        // 保留向前的分量，避免仰头蓄力时长竿翻到头后。回手逐渐对齐静止持物角。
-        float elevation = Math.clamp(incline+lift-pitch*(1-home),-78f,81f);
-        var q = new Quaternionf().rotationY(aim-sign*side*RAD).rotateX((90f-elevation)*RAD);
+        // 26.3 手掌距肩约 8.5 像素。握点落在掌心内，扣掉物品层额外的 2 像素前移。
+        var grip = new Vector3f(-sign*(.366f+.012f*drawBack), -.805f+.72f*handRise,
+                (crouched ? -.014f : .175f) - .047f*drawBack).rotateY(handYaw).add(eye);
+        // 末环跟随瞄准方向，手心留在躯干旁。抬竿时先略向外带，再沿弧线送回。
+        float side = m.openSide + home*(m.heldSide-m.openSide) + sweep;
+        // 原地转头时躯干可与视线相差 50°。只让握点跟躯干走，竿轴全程跟随水平视线。
+        float aim = -yaw * RAD;
+        var q = new Quaternionf().rotationY(aim-sign*side*RAD).rotateX((90f-angle)*RAD);
         // 物品渲染的 Y 轴半周已将局部导环 X 取反。
         var axis = new Vector3f(0,1,0).rotate(q);
-        float reach = m.length-m.seat + home*(m.folded-m.length);
+        float reach = m.length-m.seat;
 
         var tip = axis.mul(reach+m.guideEnd).add(new Vector3f(-m.guideX,0,0).rotate(q)).add(grip);
         return new CastPose(tip.x,tip.y,tip.z,q.x,q.y,q.z,q.w,m.length*16/26);
     }
 
-    /** 伸缩竿只改变竿身的轴向长度，握把以完整模型的原点定位。 */
-    public Vector3f handleOrigin(String kind, float rest) {
+    /**
+     * 客户端在两刻之间对末环位置做直线插值，对朝向做球面插值。急转时二者的差值
+     * 会把长竿握把带离掌心。限制弧与弦在中点的偏差，并以本刻掌心重建末环。
+     * 普通抛投直接返回目标姿态，转向追上目标后无需继续发帧。
+     */
+    public CastPose follow(CastPose previous, String kind) {
+        if (previous == null || equals(previous)) return this;
         Mount m = MOUNTS.get(kind);
-        return new Vector3f(0,(m.length-m.folded)*rest,0).rotate(rotation()).add(tip());
+        float cosine = Math.abs(qx*previous.qx + qy*previous.qy + qz*previous.qz + qw*previous.qw);
+        float limit = 1f - .043f / m.length;
+        if (cosine >= limit) return this;
+        float ratio = (float)(Math.acos(limit) / Math.acos(cosine));
+        var next = previous.rotation().slerp(rotation(), ratio).normalize();
+        var tip = new Vector3f(-m.guideX, m.length + m.guideEnd - m.seat, 0).rotate(next).add(palm(kind));
+        return new CastPose(tip.x,tip.y,tip.z,next.x,next.y,next.z,next.w,scale);
     }
 
-    public Vector3f shaftScale(String kind, float rest) {
+    /** 同一个竿尖原点反推当前掌心，包含握柄留在掌心之后的部分。 */
+    public Vector3f palm(String kind) {
         Mount m = MOUNTS.get(kind);
-        float fraction = 1f-(m.length-m.folded)*rest/(m.length+m.guideEnd-m.base);
-        return new Vector3f(scale,scale*fraction,scale);
+        return new Vector3f(m.guideX, m.seat - m.length - m.guideEnd, 0).rotate(rotation()).add(tip());
     }
+
+    /** 兼容已有调用。分体竿的两件共用末环原点和相同的等比变换。 */
+    public Vector3f handleOrigin(String kind, float rest) { return tip(); }
+
+    public Vector3f shaftScale(String kind, float rest) { return new Vector3f(scale); }
 }

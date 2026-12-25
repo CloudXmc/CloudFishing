@@ -12,6 +12,14 @@ items:
       max_stack_size: 1
       # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
       unbreakable: true
+      # 原版数据组件，仅更改本竿的右键动作，左键攻击保持原样。
+      components:
+        # 26.3 将交互动作和攻击动作分开。保留 minecraft 命名空间。
+        minecraft:interact_animation:
+          # none 交给插件甩竿，whack 使用原版挥手，stab 为刺击。
+          type: none
+          # 单位为刻，允许非负整数。使用 1 避免右键重复甩动手臂。
+          duration: 1
     # 禁止模型帧变化时客户端重复压低手臂。布尔值。
     hand-animation-on-swap: false
     # 背包与快捷栏固定使用单独的 48 像素图标。
@@ -36,13 +44,17 @@ items:
             fallback:
               type: minecraft:model
               path: cloudx_fishing:item/rods/gui/lure/platinum
-        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        # 手持索引 209 为已接管的待机竿，210 至 220 为动作。其他值回退到原握姿。
         - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
           model:
             type: minecraft:range_dispatch
             property: minecraft:custom_model_data
             index: 1
             entries:
+              - threshold: 209
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
               - threshold: 210
                 model:
                   type: minecraft:model
@@ -63,7 +75,7 @@ items:
           - threshold: 210
             model:
               type: minecraft:composite
-              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              # 浮点索引 1 控制竿梢弯曲，2 控制轮轴角度。
               models:
                 - type: minecraft:model
                   path: cloudx_fishing:item/rods/lure/platinum_cast
@@ -98,6 +110,26 @@ items:
                       model:
                         type: minecraft:model
                         path: cloudx_fishing:item/rods/lure/platinum_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/platinum_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/platinum_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/platinum_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/platinum_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/platinum_tip10
                 - type: minecraft:range_dispatch
                   property: minecraft:custom_model_data
                   index: 2
@@ -173,6 +205,14 @@ items:
       max_stack_size: 1
       # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
       unbreakable: true
+      # 原版数据组件，仅更改本竿的右键动作，左键攻击保持原样。
+      components:
+        # 26.3 将交互动作和攻击动作分开。保留 minecraft 命名空间。
+        minecraft:interact_animation:
+          # none 交给插件甩竿，whack 使用原版挥手，stab 为刺击。
+          type: none
+          # 单位为刻，允许非负整数。使用 1 避免右键重复甩动手臂。
+          duration: 1
     # 禁止模型帧变化时客户端重复压低手臂。布尔值。
     hand-animation-on-swap: false
     # 背包与快捷栏固定使用单独的 48 像素图标。
@@ -197,13 +237,17 @@ items:
             fallback:
               type: minecraft:model
               path: cloudx_fishing:item/rods/gui/lure/gold
-        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        # 手持索引 209 为已接管的待机竿，210 至 220 为动作。其他值回退到原握姿。
         - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
           model:
             type: minecraft:range_dispatch
             property: minecraft:custom_model_data
             index: 1
             entries:
+              - threshold: 209
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
               - threshold: 210
                 model:
                   type: minecraft:model
@@ -224,7 +268,7 @@ items:
           - threshold: 210
             model:
               type: minecraft:composite
-              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              # 浮点索引 1 控制竿梢弯曲，2 控制轮轴角度。
               models:
                 - type: minecraft:model
                   path: cloudx_fishing:item/rods/lure/gold_cast
@@ -259,6 +303,26 @@ items:
                       model:
                         type: minecraft:model
                         path: cloudx_fishing:item/rods/lure/gold_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/gold_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/gold_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/gold_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/gold_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/gold_tip10
                 - type: minecraft:range_dispatch
                   property: minecraft:custom_model_data
                   index: 2
@@ -334,6 +398,14 @@ items:
       max_stack_size: 1
       # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
       unbreakable: true
+      # 原版数据组件，仅更改本竿的右键动作，左键攻击保持原样。
+      components:
+        # 26.3 将交互动作和攻击动作分开。保留 minecraft 命名空间。
+        minecraft:interact_animation:
+          # none 交给插件甩竿，whack 使用原版挥手，stab 为刺击。
+          type: none
+          # 单位为刻，允许非负整数。使用 1 避免右键重复甩动手臂。
+          duration: 1
     # 禁止模型帧变化时客户端重复压低手臂。布尔值。
     hand-animation-on-swap: false
     # 背包与快捷栏固定使用单独的 48 像素图标。
@@ -358,13 +430,17 @@ items:
             fallback:
               type: minecraft:model
               path: cloudx_fishing:item/rods/gui/lure/diamond
-        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        # 手持索引 209 为已接管的待机竿，210 至 220 为动作。其他值回退到原握姿。
         - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
           model:
             type: minecraft:range_dispatch
             property: minecraft:custom_model_data
             index: 1
             entries:
+              - threshold: 209
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
               - threshold: 210
                 model:
                   type: minecraft:model
@@ -385,7 +461,7 @@ items:
           - threshold: 210
             model:
               type: minecraft:composite
-              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              # 浮点索引 1 控制竿梢弯曲，2 控制轮轴角度。
               models:
                 - type: minecraft:model
                   path: cloudx_fishing:item/rods/lure/diamond_cast
@@ -420,6 +496,26 @@ items:
                       model:
                         type: minecraft:model
                         path: cloudx_fishing:item/rods/lure/diamond_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/diamond_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/diamond_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/diamond_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/diamond_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/diamond_tip10
                 - type: minecraft:range_dispatch
                   property: minecraft:custom_model_data
                   index: 2
@@ -495,6 +591,14 @@ items:
       max_stack_size: 1
       # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
       unbreakable: true
+      # 原版数据组件，仅更改本竿的右键动作，左键攻击保持原样。
+      components:
+        # 26.3 将交互动作和攻击动作分开。保留 minecraft 命名空间。
+        minecraft:interact_animation:
+          # none 交给插件甩竿，whack 使用原版挥手，stab 为刺击。
+          type: none
+          # 单位为刻，允许非负整数。使用 1 避免右键重复甩动手臂。
+          duration: 1
     # 禁止模型帧变化时客户端重复压低手臂。布尔值。
     hand-animation-on-swap: false
     # 背包与快捷栏固定使用单独的 48 像素图标。
@@ -519,13 +623,17 @@ items:
             fallback:
               type: minecraft:model
               path: cloudx_fishing:item/rods/gui/lure/alloy
-        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        # 手持索引 209 为已接管的待机竿，210 至 220 为动作。其他值回退到原握姿。
         - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
           model:
             type: minecraft:range_dispatch
             property: minecraft:custom_model_data
             index: 1
             entries:
+              - threshold: 209
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
               - threshold: 210
                 model:
                   type: minecraft:model
@@ -546,7 +654,7 @@ items:
           - threshold: 210
             model:
               type: minecraft:composite
-              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              # 浮点索引 1 控制竿梢弯曲，2 控制轮轴角度。
               models:
                 - type: minecraft:model
                   path: cloudx_fishing:item/rods/lure/alloy_cast
@@ -581,6 +689,26 @@ items:
                       model:
                         type: minecraft:model
                         path: cloudx_fishing:item/rods/lure/alloy_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/alloy_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/alloy_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/alloy_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/alloy_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/alloy_tip10
                 - type: minecraft:range_dispatch
                   property: minecraft:custom_model_data
                   index: 2
@@ -656,6 +784,14 @@ items:
       max_stack_size: 1
       # 仅禁用原版耐久，避免与插件随机耐久重复扣损；布尔值。
       unbreakable: true
+      # 原版数据组件，仅更改本竿的右键动作，左键攻击保持原样。
+      components:
+        # 26.3 将交互动作和攻击动作分开。保留 minecraft 命名空间。
+        minecraft:interact_animation:
+          # none 交给插件甩竿，whack 使用原版挥手，stab 为刺击。
+          type: none
+          # 单位为刻，允许非负整数。使用 1 避免右键重复甩动手臂。
+          duration: 1
     # 禁止模型帧变化时客户端重复压低手臂。布尔值。
     hand-animation-on-swap: false
     # 背包与快捷栏固定使用单独的 48 像素图标。
@@ -680,13 +816,17 @@ items:
             fallback:
               type: minecraft:model
               path: cloudx_fishing:item/rods/gui/lure/crystal
-        # 两只手的抛竿图像由世界展示实体绘制。未抛竿显示原握持模型。
+        # 手持索引 209 为已接管的待机竿，210 至 220 为动作。其他值回退到原握姿。
         - when: [firstperson_righthand, firstperson_lefthand, thirdperson_righthand, thirdperson_lefthand]
           model:
             type: minecraft:range_dispatch
             property: minecraft:custom_model_data
             index: 1
             entries:
+              - threshold: 209
+                model:
+                  type: minecraft:model
+                  path: cloudx_fishing:item/rod_hidden
               - threshold: 210
                 model:
                   type: minecraft:model
@@ -707,7 +847,7 @@ items:
           - threshold: 210
             model:
               type: minecraft:composite
-              # 浮点索引 1 控制弯曲或伸缩，2 控制轮轴角度。
+              # 浮点索引 1 控制竿梢弯曲，2 控制轮轴角度。
               models:
                 - type: minecraft:model
                   path: cloudx_fishing:item/rods/lure/crystal_cast
@@ -742,6 +882,26 @@ items:
                       model:
                         type: minecraft:model
                         path: cloudx_fishing:item/rods/lure/crystal_tip5
+                    - threshold: 216
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/crystal_tip6
+                    - threshold: 217
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/crystal_tip7
+                    - threshold: 218
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/crystal_tip8
+                    - threshold: 219
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/crystal_tip9
+                    - threshold: 220
+                      model:
+                        type: minecraft:model
+                        path: cloudx_fishing:item/rods/lure/crystal_tip10
                 - type: minecraft:range_dispatch
                   property: minecraft:custom_model_data
                   index: 2
