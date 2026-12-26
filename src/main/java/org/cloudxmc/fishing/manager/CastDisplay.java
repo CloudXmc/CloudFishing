@@ -129,7 +129,9 @@ final class CastDisplay implements AutoCloseable {
             if(previousHanging!=hanging)current.bobber.setItemStack(model(markerId));
             if(previousLine==null||wire.taut()!=previousLine.taut()||wire.gauge()!=previousLine.gauge())
                 current.line.setItemStack(wireModel(wire));
-            move(current.rod,shaft);
+            // 浮漂随水面上下移动时，静止竿不重复重置客户端插值。
+            // 末环移动时竿和线仍在同一刻提交。
+            if (!pose.equals(previousRod)) move(current.rod,shaft);
             move(current.line,leader);
             move(current.bobber,markerPose);
         }

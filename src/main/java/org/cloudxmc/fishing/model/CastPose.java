@@ -59,7 +59,15 @@ public record CastPose(float x, float y, float z, float qx, float qy, float qz, 
         float sign = left ? -1 : 1;
         float side = m.openSide + motion.rest()*(m.heldSide-m.openSide) + motion.sweep();
         float angle = elevation(m,pitch,crouched,motion);
-        var q = new Quaternionf().rotationY((-yaw-sign*side)*RAD).rotateX((90-angle)*RAD);
+        // 待机模型相对镜头抬起，转入世界模型时逐渐交给抛投轨迹。
+        // 手腕仍在躯干上，补偿有限制，防止极端俯仰把竿柄翻到脸前。
+        float handoff = motion.handoff();
+        angle -= Math.clamp(pitch,-32f,32f) * handoff;
+        float turn = (bodyYaw-yaw) % 360f;
+        if (turn > 180) turn -= 360;
+        if (turn < -180) turn += 360;
+        float heading = yaw + Math.clamp(turn,-24f,24f) * handoff;
+        var q = new Quaternionf().rotationY((-heading-sign*side)*RAD).rotateX((90-angle)*RAD);
         return fromPalm(grip,q,m);
     }
 

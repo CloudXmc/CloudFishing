@@ -52,6 +52,7 @@ public final class CoreChecks {
     }
     public static void main(String[] args){
         ProjectionChecks.run();
+        CastAimChecks.run();
         for (long start : new long[]{0,79,3999,23999,24000,82949910437L}) {
             int gate = TutorialPlayback.stamp(start,0) + TutorialPlayback.STAMPS;
             check(TutorialPlayback.controlPage(start+500,gate)==3,"guided practice waits");

@@ -13,7 +13,8 @@ public final class RodMotion {
     private int tip, wheel, lastStep, pullUntil, previousProgress, previousAge, nextSound;
     private int releasedAt = -1, lastPull = -100, windTicks = -1;
     private int initialWheel, initialTip, initialFlex, turns;
-    private float initialPayout;
+    private float initialPayout, pullAngle;
+    private int pendingBend, bendSince, lastMotionAge;
 
     public RodMotion(String kind) {
         stroke = CastStroke.of(kind);
@@ -73,6 +74,13 @@ public final class RodMotion {
         return previousAge <= stroke.apex ? Math.min(age,stroke.apex) : age;
     }
 
+    /** 只在起竿前几刻和收竿末段衔接手持模型，避免把瞄准补偿叠到整个后摆上。 */
+    float handoff() {
+        float start = 1 - ease(strokeAge() / (stroke.apex * .75f));
+        float end = ease((windTicks - (RETRIEVE_TICKS - 6)) / 6f);
+        return start + (1-start)*end;
+    }
+
     public float drawBack() {
         return stroke.draw(strokeAge()) * (1 - returnGrip()) + .32f * pump();
     }
@@ -96,7 +104,7 @@ public final class RodMotion {
     public float drop() { return stroke.drop; }
 
     private float pull() {
-        return Math.max(0f,1f-(previousAge-lastPull)/5f) * 2.8f;
+        return pullAngle;
     }
 
     public float lift() { return elevation(0,0,-90); }
@@ -159,6 +167,13 @@ public final class RodMotion {
             lastPull = age;
             pullUntil = age + (tracking ? 4 : 12);
         }
+        // 连续进度只延长受力时间。以当前抬角为起点，逐刻提竿与卸力。
+        if (age > lastMotionAge) {
+            float goal = age-lastPull < 4 ? 1.65f : 0;
+            pullAngle += Math.clamp((goal-pullAngle)*.32f,-.26f,.42f);
+            if (Math.abs(goal-pullAngle)<.015f) pullAngle = goal;
+            lastMotionAge = age;
+        }
         previousProgress = progress;
         boolean release = releasedAt < 0 && age >= stroke.release;
         if (release) releasedAt = age;
@@ -171,7 +186,14 @@ public final class RodMotion {
         boolean drag = fighting && !landing && !interrupted && surge;
         boolean pull = fighting && !interrupted && (age < pullUntil || landing);
         int bend = !fighting ? 0 : landing ? 1 : Math.min(5, 1 + tension / 27 + (drag ? 2 : pull ? 1 : 0));
-        tip += Integer.compare(bend, tip);
+        // 张力在分档边缘来回跳动时，等同一档持续两次采样再切换。
+        // 明显受力或卸力仍逐档跟进。
+        if (pendingBend != bend) {
+            pendingBend = bend;
+            bendSince = age;
+        }
+        if (Math.abs(bend-tip)>1 || age-bendSince>=2 || drag || landing)
+            tip += Integer.compare(bend, tip);
         if (!reel || !(drag || pull)) return null;
         wheel = Math.floorMod(wheel + (drag ? -2 : 1), 12);
         if (age < nextSound) return null;

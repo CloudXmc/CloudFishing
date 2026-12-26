@@ -7,7 +7,7 @@
 <p align="center"><strong>Minecraft Java 版钓鱼插件 · 纯服务端 · 客户端免装模组</strong></p>
 
 <p align="center">
-  <img src="docs/assets/version.svg" alt="Version 0.1.48">
+  <img src="docs/assets/version.svg" alt="Version 0.1.50">
   <img src="docs/assets/minecraft.svg" alt="Minecraft 26.3">
   <img src="docs/assets/craftengine.svg" alt="CraftEngine 26.9.2">
   <img src="docs/assets/java.svg" alt="Java 25">
@@ -17,7 +17,7 @@
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-**0.1.48** 修复坐船抛竿后左右转头、抬头时鱼线偏离竿尖的问题。升级时请同时安装鱼竿资源包 2.7.10。
+**0.1.50** 修复坐船钓鱼时握把偏离手掌的问题，减轻等待咬钩与连续拉鱼时的竿身抽动。
 
 [下载源码](https://github.com/CloudXmc/CloudFishing/archive/refs/heads/main.zip) · [安装与升级](#安装与升级) · [第一次钓鱼](#第一次钓鱼) · [鱼类图鉴](#鱼类图鉴) · [常用指令](#常用指令) · [更新日志](CHANGELOG.md) · [构建](#从源码构建) · [反馈](https://github.com/CloudXmc/CloudFishing/issues)
 
@@ -84,7 +84,7 @@
 /cf bait Alex feather_fly
 ```
 
-**旧服请先备份。** 从 0.1.41～0.1.47 升级时，同时更新插件 Jar 和 `cloudx_fishing_rods` 2.7.10，重启后执行 `ce reload all` 并让玩家接受资源包。旧鱼竿沿用原 ID，插件会给旧版鱼竿补回本插件的物品模型。从 0.1.40 升级还须核对该版本对应的鱼饵和教程文件。已放置的旧饵罐可以右键取回余量。[备份与迁移步骤](docs/operations.md#旧服升级) · [配置与声音](docs/operations.md#配置与声音) · [交易核账](docs/operations.md#回收与核账)
+**旧服请先备份。** 已使用 0.1.48 或 0.1.49 和鱼竿资源包 2.7.10 的服务器，停服后只需替换插件 Jar 并重启。从 0.1.41～0.1.47 升级时，同时更新插件 Jar 和 `cloudx_fishing_rods` 2.7.10，重启后执行 `ce reload all` 并让玩家接受资源包。旧鱼竿沿用原 ID，插件会给旧版鱼竿补回本插件的物品模型。从 0.1.40 升级还须核对该版本对应的鱼饵和教程文件。已放置的旧饵罐可以右键取回余量。[备份与迁移步骤](docs/operations.md#旧服升级) · [配置与声音](docs/operations.md#配置与声音) · [交易核账](docs/operations.md#回收与核账)
 
 ## 从源码构建
 
@@ -97,8 +97,8 @@ python package_release.py
 
 | 输出 | 内容 |
 | --- | --- |
-| `build/libs/CloudFishing-0.1.48.jar` | 第一步生成的插件，适合已安装配套资源的服务器 |
-| `build/distributions/CloudFishing-0.1.48.zip` | 第二步生成的安装包，含插件、七套 CraftEngine 资源和文档 |
+| `build/libs/CloudFishing-0.1.50.jar` | 第一步生成的插件，适合已安装配套资源的服务器 |
+| `build/distributions/CloudFishing-0.1.50.zip` | 第二步生成的安装包，含插件、七套 CraftEngine 资源和文档 |
 
 ## 抛竿与收竿
 
@@ -110,7 +110,7 @@ python package_release.py
 
 五种特殊竿从拿起到收回都保持原长。手腕先带竿后摆，竿尖弯曲蓄力，前送时才放线。收竿时先提起竿尖，接着卷回余线，最后让鱼钩垂在末环下。中途收竿会从当前漂位接着走。
 
-待机时，鱼竿随手臂移动。从抛竿到收线结束，竿身、鱼线与钓组都在世界里绘制。切换视角或调整 FOV 时，竿尖和线头使用同一个投影。握把位置仍由服务端估算。[验证记录与限制](docs/validation.md#0148--竿尖与鱼线)
+待机时，鱼竿随手臂移动。从抛竿到收线结束，竿身、鱼线与钓组都在世界里绘制。切换视角或调整 FOV 时，竿尖和线头使用同一个投影。握把位置仍由服务端估算。[验证记录与限制](docs/validation.md#0150--乘船握点与钓鱼动作)
 
 [本次重构与修复](CHANGELOG.md) · [验证记录](docs/validation.md) · [服主手册](docs/operations.md)
 

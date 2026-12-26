@@ -12,6 +12,7 @@ import org.cloudxmc.fishing.text.FishingAudio;
 import java.util.List;
 import org.cloudxmc.fishing.model.WireProjection;
 import org.cloudxmc.fishing.model.CastPose;
+import org.cloudxmc.fishing.model.CastAim;
 import org.joml.Vector3f;
 
 /** 只在已持有玩家的实体上下文读写当前竿，保留 CE 自身的数据及其他插件字段。 */
@@ -22,6 +23,7 @@ final class RodPresentation {
     private static final List<Float> CROUCHED = List.of(0f,0f,0f,0f,423f);
     // 只在提交时占用第六个数。动作帧写给展示物，避免每刻刷新玩家背包。
     private static final List<Float> CAST = List.of(0f,210f,210f,0f,0f,748f);
+    private final CastAim aim = new CastAim();
     private CastPose previous;
     private final RodMotion motion;
     private final TackleMotion tackle;
@@ -70,10 +72,15 @@ final class RodPresentation {
         var at = s.player.getLocation();
         if (!s.worldId.equals(at.getWorld().getUID()) || hook != null && !s.worldId.equals(hook.world())) return false;
         var anchor = new org.bukkit.Location(at.getWorld(),s.anchorX,s.anchorY,s.anchorZ);
+        var vehicle = s.player.getVehicle();
+        boolean onBoat = vehicle instanceof org.bukkit.entity.Boat;
+        float bodyYaw = vehicle instanceof org.bukkit.entity.Boat boat
+                ? BoatSeat.align(s.player,boat,at) : s.player.getBodyYaw();
         var origin = new Vector3f((float)(at.getX()-s.anchorX), (float)(at.getY()-s.anchorY),
                 (float)(at.getZ()-s.anchorZ));
-        var pose = CastPose.casting(origin,at.getYaw(),at.getPitch(),s.player.getBodyYaw(),
-                s.player.isInsideVehicle(),s.player.getPose()==Pose.SNEAKING,
+        aim.update(at.getYaw(),at.getPitch(),bodyYaw);
+        var pose = CastPose.casting(origin,aim.yaw(),aim.pitch(),onBoat ? bodyYaw : aim.body(),
+                vehicle != null,s.player.getPose()==Pose.SNEAKING,
                 s.player.getMainHand()==MainHand.LEFT,s.rod.type(),motion).follow(previous,s.rod.type());
         previous = pose;
         if (wire == null) wire = new WireProjection(at.getYaw());
