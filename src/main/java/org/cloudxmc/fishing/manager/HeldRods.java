@@ -8,7 +8,7 @@ import org.cloudxmc.fishing.config.ConfigurationManager;
 import org.cloudxmc.fishing.config.FishingSettings;
 import org.cloudxmc.fishing.util.TaskScheduler;
 
-/** 静止与活动钓鱼姿态均由客户端当前主手模型跟随手臂和相机渲染。 */
+/** 待机由主手物品渲染，每次抛投单独管理竿、线和漂。 */
 final class HeldRods implements AutoCloseable {
     private final ConfigurationManager config;
     private final CraftEngineAccess ce;
@@ -21,7 +21,7 @@ final class HeldRods implements AutoCloseable {
         this.tasks = tasks;
     }
 
-    /** 仅创建鱼线、浮漂的世界展示，不创建鱼竿实体。 */
+    /** 只预留锚点，确认有效抛投后再创建展示。 */
     CastDisplay take(Player player, FishingSettings.Rod rod) {
         return new CastDisplay(tasks, rod.type(), rod.tier(), player.getLocation());
     }

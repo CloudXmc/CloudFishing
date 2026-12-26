@@ -4,7 +4,7 @@ from functools import lru_cache
 
 import numpy as np
 from rod_flex import rotation
-from rod_geometry import HELD, LENGTH, UNIT, SEAT, camera_angles
+from rod_geometry import LENGTH, UNIT, SEAT
 
 
 def model(path):
@@ -18,24 +18,12 @@ def dispatch(index, fallback, choices):
 
 
 @lru_cache(maxsize=3200)
-def frame(kind, first, delta, left=False):
+def frame(kind, delta):
     # ItemTransform.apply 已执行中心平移，localTransform 作用在尚未减 0.5 的顶点上。
     # 左右手的局部 X 轴相同，镜像交给原生 display，不能再次翻转握点。
     seat = SEAT[kind] * UNIT[kind] * 26 / LENGTH[kind]
     pivot = np.array([.5, (seat - 5) / 16, .5])
-    if first:
-        # 第一人称相机离握把更远，按导环射线重算俯仰，过顶后仍保留后摆方向。
-        home = HELD[kind][0]
-        start, side = camera_angles(kind, home)
-        pitch, target_side = camera_angles(kind, home + delta)
-        # 客户端仅镜像 display，不会再镜像复合模型的局部矩阵。
-        if left:
-            side, target_side = -side, -target_side
-        initial = rotation(1, math.radians(-side)) @ rotation(0, math.radians(start - 90))
-        target = rotation(1, math.radians(-target_side)) @ rotation(0, math.radians(pitch - 90))
-        turn = initial.T @ target
-    else:
-        turn = rotation(0, math.radians(delta))
+    turn = rotation(0, math.radians(delta))
     matrix = np.eye(4)
     matrix[:3, :3] = turn
     matrix[:3, 3] = pivot - turn @ pivot
@@ -43,9 +31,16 @@ def frame(kind, first, delta, left=False):
     return [round(float(v), 7) for v in matrix.ravel()]
 
 
-def hand_item(kind, tier):
+def cast_item(kind, tier):
+    # NONE 场景下物品顶点先经局部变换再减去半格。将末环移到模型中心，
+    # 使整个复合竿旋转、弯曲和换帧时都绕鱼线起点旋转。
+    from rod_geometry import Rod
+    rod = Rod(kind, tier, True)
+    gx, gy = rod.shaft()
+    scale = UNIT[kind] * 26 / (16 * LENGTH[kind])
+    move = np.eye(4)
+    move[:3, 3] = [-gx * scale, 13 / 16 - gy * scale, 0]
     base = f"cloudx_fishing:item/rods/{kind}/{tier}"
-    gui = base.replace("rods/", "rods/gui/")
     normal = 11 if kind in ("pole", "iso", "surf") else 6
 
     def part(name, index, values):
@@ -55,23 +50,22 @@ def hand_item(kind, tier):
     parts = [model(base + "_cast"), part("tip", 1, [*range(6), *range(normal, normal+5)])]
     if kind != "pole":
         parts.append(part("wheel", 2, range(12)))
-    contexts = [{"when": ["gui"], "model": dispatch(1, model(gui), [(210, model(gui + "_cast"))])}]
-    # 两个第一人称视角有各自的水平投影。第三人称只有俯仰变化，左右手共用同一棵模型树。
-    for views, index, start, low, high in [
-            (["firstperson_righthand"], 3, 300, -95, 125),
-            (["firstperson_lefthand"], 3, 300, -95, 125),
-            (["thirdperson_righthand", "thirdperson_lefthand"], 4, 600, -65, 100)]:
-        first = index == 3
-        left = views[0] == "firstperson_lefthand"
-        choices = []
-        if not first:
-            # 坐姿待机仍用带垂钩的整竿，18° 为乘坐角经过 ITEM 持物姿势折半后的差值。
-            choices.append((418, {**model(base), "transformation": frame(kind, False, -18)}))
-            choices.append((423, {**model(base), "transformation": frame(kind, False, 23)}))
-        choices.extend((start+n, {"type": "composite", "transformation": frame(kind, first, n, left),
-                                  "models": parts}) for n in range(low, high+1))
-        contexts.append({"when": views,
-                         "model": dispatch(index, model(base), choices)})
+    return {"model": {"type": "composite", "models": parts,
+                      "transformation": [round(float(v), 8) for v in move.ravel()]}}
+
+
+def hand_item(kind, tier):
+    base = f"cloudx_fishing:item/rods/{kind}/{tier}"
+    gui = base.replace("rods/", "rods/gui/")
+    # 第六个数仅在三件展示均成功创建后写入，旧版姿态或背包图标不隐藏。
+    idle = model(base)
+    third = dispatch(4, idle, [(418, {**idle, "transformation": frame(kind, -18)}),
+                               (423, {**idle, "transformation": frame(kind, 23)})])
+    hidden = [(748, {"type": "empty"}), (749, idle)]
+    contexts = [
+        {"when": ["gui"], "model": dispatch(1, model(gui), [(210, model(gui + "_cast"))])},
+        {"when": ["firstperson_righthand", "firstperson_lefthand"], "model": dispatch(5, idle, hidden)},
+        {"when": ["thirdperson_righthand", "thirdperson_lefthand"], "model": dispatch(5, third, hidden)}]
     return {"hand_animation_on_swap": False, "oversized_in_gui": True,
             "model": {"type": "select", "property": "display_context", "cases": contexts,
-                      "fallback": model(base)}}
+                      "fallback": idle}}

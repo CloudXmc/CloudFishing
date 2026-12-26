@@ -6,7 +6,7 @@ import sys
 from rod_materials import FINISH, KINDS, metal_atlas
 from rod_surfaces import surfaces, machine_faces
 from rod_geometry import Rod
-from rod_hand import hand_item
+from rod_hand import cast_item, hand_item
 from rod_flex import BENDS, bend_shaft
 from rod_icons import icon
 from line_assets import build_line
@@ -97,6 +97,9 @@ def build(root):
             key=f"rod_{kind}_{tier}"
             assert "minecraft:item_model: cloudx_fishing:"+key in s
             (assets/"items").mkdir(parents=True,exist_ok=True)
+            cast_dir = assets/"items/cast"/kind
+            cast_dir.mkdir(parents=True, exist_ok=True)
+            (cast_dir/(tier+".json")).write_text(json.dumps(cast_item(kind,tier),separators=(",",":")),"utf-8")
             item_model=hand_item(kind,tier)
             (assets/"items"/(key+".json")).write_text(json.dumps(item_model,separators=(",",":")),"utf-8")
             # 抛投前与回收末段复用静止竿的小钩造型，线长和方向由服务端驱动。
@@ -125,8 +128,8 @@ def build(root):
                 (models/kind/(name+".json")).write_text(json.dumps(model,separators=(",",":")),"utf-8")
     build_line(assets)
     meta = root/"pack.yml"
-    s = re.sub(r"(?m)^version: .*","version: 2.7.9",meta.read_text("utf-8"))
-    meta.write_text(re.sub(r"(?m)^description: .*","description: 五类手持竿跟随人物手臂，第一、第三人称独立校准握点与抛收角度",s),"utf-8")
+    s = re.sub(r"(?m)^version: .*","version: 2.7.10",meta.read_text("utf-8"))
+    meta.write_text(re.sub(r"(?m)^description: .*","description: 待机竿随手臂，出竿期间鱼竿末环与鱼线共用世界坐标",s),"utf-8")
 
 
 if __name__=="__main__":

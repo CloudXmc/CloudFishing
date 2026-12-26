@@ -105,7 +105,7 @@ public final class FishingManager implements AutoCloseable {
         if(count.incrementAndGet()>cfg.maximum()){count.decrementAndGet();reject(event,"capacity");return;}
         if(!TaskScheduler.owns(event.getHook())){count.decrementAndGet();reject(event,"cancelled");return;}
         var display=heldRods.take(p,rod);
-        var session=new FishingSession(p,event.getHook(),cfg,rod,hand,original,offhand,bait,display,rods);
+        var session=new FishingSession(p,event.getHook(),cfg,rod,hand,original,offhand,bait,display);
         session.rodIdentity=rods.identity(original);
         if(players.putIfAbsent(p.getUniqueId(),session)!=null){display.close();count.decrementAndGet();reject(event,"busy");return;}
         // Paper 26.3 在 FISHING 事件之后才追踪鱼钩。只隐藏这一枚判定钩。
@@ -381,7 +381,7 @@ public final class FishingManager implements AutoCloseable {
     }
     private void cleanupPlayer(FishingSession s){
         if (!s.hudCleared) clearHud(s.player);
-        s.presentation.clear(s);
+        s.presentation.clear(s,rods);
         releaseExhausted(s);
         if (!closed && !s.spent && s.player.isOnline() && !s.player.isDead() && !active(s.player)
                 && (s.player.isInsideVehicle() || s.player.getPose()==org.bukkit.entity.Pose.SNEAKING))

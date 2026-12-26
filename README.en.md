@@ -7,7 +7,7 @@
 <p align="center"><strong>Fishing for Minecraft Java Edition · Server plugin · No client mod required</strong></p>
 
 <p align="center">
-  <img src="docs/assets/version.svg" alt="Version 0.1.47">
+  <img src="docs/assets/version.svg" alt="Version 0.1.48">
   <img src="docs/assets/minecraft.svg" alt="Minecraft 26.3">
   <img src="docs/assets/craftengine.svg" alt="CraftEngine 26.9.2">
   <img src="docs/assets/java.svg" alt="Java 25">
@@ -17,7 +17,7 @@
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-**0.1.47** attaches all five special rods to the player arm pose. First-person left and right hands and third-person casting are calibrated separately. Seated casts now align the grip and the point where the line leaves the rod.
+**0.1.48** fixes line drift when looking sideways or up after casting from a boat. Install rod pack 2.7.10 with this update.
 
 [Download source](https://github.com/CloudXmc/CloudFishing/archive/refs/heads/main.zip) · [Install](#installation-and-upgrades) · [First catch](#your-first-catch) · [Fish journal](#fish-journal) · [Commands](#commands) · [Changelog](CHANGELOG.md) · [Build](#build-from-source) · [Issues](https://github.com/CloudXmc/CloudFishing/issues)
 
@@ -84,7 +84,7 @@ Use **Java 25**, a **Minecraft 26.3** server and **CraftEngine**. Sales and coin
 /cf bait Alex feather_fly
 ```
 
-**Back up before upgrading.** From 0.1.41 through 0.1.46, replace the Jar and `cloudx_fishing_rods` (2.7.9), restart the server, run `ce reload all` and have players accept the new pack. Existing rods keep their IDs. The plugin restores its item model on older rods. From 0.1.40, check the matching bait and tutorial resource instructions. Owners and admins can right-click old bait tins to recover the bait inside. The [upgrade guide](docs/operations.md#旧服升级), [audio settings](docs/operations.md#配置与声音) and [sales ledger guide](docs/operations.md#回收与核账) are available in Chinese.
+**Back up before upgrading.** From 0.1.41 through 0.1.47, replace the Jar and `cloudx_fishing_rods` (2.7.10), restart the server, run `ce reload all` and have players accept the new pack. Existing rods keep their IDs. The plugin restores its item model on older rods. From 0.1.40, check the matching bait and tutorial resource instructions. Owners and admins can right-click old bait tins to recover the bait inside. The [upgrade guide](docs/operations.md#旧服升级), [audio settings](docs/operations.md#配置与声音) and [sales ledger guide](docs/operations.md#回收与核账) are available in Chinese.
 
 ## Build from source
 
@@ -97,8 +97,8 @@ python package_release.py
 
 | Output | Contents |
 | --- | --- |
-| `build/libs/CloudFishing-0.1.47.jar` | Plugin only, for servers that already have the matching assets |
-| `build/distributions/CloudFishing-0.1.47.zip` | Plugin, seven CraftEngine resource directories and documentation |
+| `build/libs/CloudFishing-0.1.48.jar` | Plugin only, for servers that already have the matching assets |
+| `build/distributions/CloudFishing-0.1.48.zip` | Plugin, seven CraftEngine resource directories and documentation |
 
 ## Casting and retrieval
 
@@ -110,7 +110,7 @@ python package_release.py
 
 All five rod types keep their length from the first swing through retrieval. The wrist leads the backswing, the rod flexes under load, and the line pays out on the forward stroke. Reel in early and the float carries its momentum into the return. The hook settles below the last guide.
 
-The rendered hold pose is driven by the player item model, with separate transforms for first-person left and right hands. Turning the camera moves the rod with the arm and keeps the line attached. Boat seating uses the seated hand position. With the midpoint for standard and slim arm models, the calculated line-end difference stays within 0.015 blocks. [Validation details and limits](docs/validation.md#0147--手持姿态与坐姿出线)
+Idle rods follow the player’s arm. During a cast, the rod, line and tackle share the world camera. The line starts at the final guide as the view or FOV changes. The server estimates grip position. [Validation and limits](docs/validation.md#0148--竿尖与鱼线)
 
 Read the [changelog](CHANGELOG.md), [validation notes](docs/validation.md) and [server guide](docs/operations.md) in Chinese.
 

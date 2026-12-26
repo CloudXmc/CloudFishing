@@ -3,8 +3,8 @@ name: CloudFishing Special Rods
 # 资源作者。
 author: xWtree / CloudXmc
 # 独立资源版本。
-version: 2.7.9
+version: 2.7.10
 # 内容用途。
-description: 五类手持竿跟随人物手臂，第一、第三人称独立校准握点与抛收角度
+description: 待机竿随手臂，出竿期间鱼竿末环与鱼线共用世界坐标
 # 与鱼类共享命名空间，但物品ID全部带rod_前缀以避免冲突。
 namespace: cloudx_fishing

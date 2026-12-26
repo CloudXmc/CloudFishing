@@ -20,14 +20,14 @@ final class RodPresentation {
     private static final int FIRST_HAND = 300, THIRD_HAND = 600;
     private static final List<Float> SEATED = List.of(0f,0f,0f,0f,418f);
     private static final List<Float> CROUCHED = List.of(0f,0f,0f,0f,423f);
-    private final RodService rods;
-    private List<Float> frame;
+    // 只在提交时占用第六个数。动作帧写给展示物，避免每刻刷新玩家背包。
+    private static final List<Float> CAST = List.of(0f,210f,210f,0f,0f,748f);
+    private CastPose previous;
     private final RodMotion motion;
     private final TackleMotion tackle;
     private WireProjection wire;
 
-    RodPresentation(String type, RodService rods) {
-        this.rods = rods;
+    RodPresentation(String type) {
         motion = new RodMotion(type);
         tackle = new TackleMotion(motion.drop());
     }
@@ -37,7 +37,7 @@ final class RodPresentation {
         var data = meta.getCustomModelDataComponent();
         if (!data.getFloats().isEmpty() && !ours(data.getFloats())) return false;
         if (!draw(s,null)) return false;
-        data.setFloats(frame);
+        data.setFloats(CAST);
         meta.setCustomModelDataComponent(data);
         return edited.setItemMeta(meta);
     }
@@ -49,7 +49,7 @@ final class RodPresentation {
             game != null && game.encounter().active(), game != null && game.landing(),
             game != null && game.line().tracking());
         if (cue != null) audio.play(s.player, s.config, cue);
-        return draw(s,hook) && syncHand(s);
+        return draw(s,hook);
     }
 
     boolean paidOut() { return motion.payout() >= 1f; }
@@ -62,25 +62,7 @@ final class RodPresentation {
     boolean returned() { return motion.wound() >= 1f; }
 
     boolean wind(FishingSession s) {
-        return motion.wind() && draw(s,null) && syncHand(s);
-    }
-
-    /** 每次姿态或线轮档位变化时更新主手物品，让两种视角走原生手臂模型。 */
-    private boolean syncHand(FishingSession s) {
-        if (s.spent || s.terminated() || !TaskScheduler.owns(s.player)) return false;
-        ItemStack current=s.player.getInventory().getItem(s.hand);
-        if (current.getType()!=Material.FISHING_ROD) return false;
-        var meta=current.getItemMeta();
-        if (!s.rodIdentity.equals(rods.identityOf(meta))) return false;
-        var data=meta.getCustomModelDataComponent();
-        if (!activeMarker(data.getFloats())) return false;
-        if (data.getFloats().equals(frame)) return true;
-        data.setFloats(frame);
-        meta.setCustomModelDataComponent(data);
-        ItemStack updated=current.clone();
-        if (!updated.setItemMeta(meta)) return false;
-        s.player.getInventory().setItem(s.hand,updated);
-        return true;
+        return motion.wind() && draw(s,null);
     }
 
     private boolean draw(FishingSession s, FishingSession.HookView hook) {
@@ -90,14 +72,10 @@ final class RodPresentation {
         var anchor = new org.bukkit.Location(at.getWorld(),s.anchorX,s.anchorY,s.anchorZ);
         var origin = new Vector3f((float)(at.getX()-s.anchorX), (float)(at.getY()-s.anchorY),
                 (float)(at.getZ()-s.anchorZ));
-        var pose = CastPose.handFrame(origin,s.player.getBodyYaw(),at.getPitch(),s.player.isInsideVehicle(),
-                s.player.getPose()==Pose.SNEAKING,s.player.getMainHand()==MainHand.LEFT,
-                s.rod.type(),motion);
-        float first = FIRST_HAND + pose.first(), third = THIRD_HAND + pose.third();
-        float tipFrame = BASE + motion.tip(), wheelFrame = BASE + motion.wheel();
-        boolean turning = frame != null && frame.get(4) != third;
-        if (frame == null || turning || frame.get(3) != first || frame.get(1) != tipFrame || frame.get(2) != wheelFrame)
-            frame = List.of(0f,tipFrame,wheelFrame,first,third);
+        var pose = CastPose.casting(origin,at.getYaw(),at.getPitch(),s.player.getBodyYaw(),
+                s.player.isInsideVehicle(),s.player.getPose()==Pose.SNEAKING,
+                s.player.getMainHand()==MainHand.LEFT,s.rod.type(),motion).follow(previous,s.rod.type());
+        previous = pose;
         if (wire == null) wire = new WireProjection(at.getYaw());
         var target = hook == null ? null : new Vector3f((float)(hook.x()-s.anchorX),
                 (float)(hook.y()+.29-s.anchorY), (float)(hook.z()-s.anchorZ));
@@ -105,11 +83,11 @@ final class RodPresentation {
         var bobber = tackle.sample(tip,target,motion);
         int tension = s.game == null ? 0 : s.game.tension();
         var line = wire.project(tip,bobber,tension);
-        return line != null && s.display.update(anchor,wire,line,bobber,tackle.hanging(),turning);
+        return line != null && s.display.update(anchor,pose,motion.tip(),motion.wheel(),wire,line,bobber,tackle.hanging());
     }
 
     private static boolean ours(List<Float> values) {
-        return SEATED.equals(values) || CROUCHED.equals(values) || activeMarker(values);
+        return CAST.equals(values) || SEATED.equals(values) || CROUCHED.equals(values) || activeMarker(values);
     }
 
     private static boolean activeMarker(List<Float> values) {
@@ -152,7 +130,7 @@ final class RodPresentation {
         return true;
     }
 
-    void clear(FishingSession s) {
+    void clear(FishingSession s, RodService rods) {
         if (s.rodIdentity.isEmpty()) return;
         if (s.spent) return;
         var inventory = s.player.getInventory();

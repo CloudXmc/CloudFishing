@@ -50,6 +50,33 @@ public record CastPose(float x, float y, float z, float qx, float qy, float qz, 
         return motion.elevation(m.heldPitch,target,floor);
     }
 
+    /** 抛收时只保留世界投影。握点以躯干为基准，竿轴随视线转动，坐船时两者可以独立。 */
+    public static CastPose casting(Vector3f feet, float yaw, float pitch, float bodyYaw, boolean seated,
+                                   boolean crouched, boolean left, String kind, RodMotion motion) {
+        Mount m = MOUNTS.get(kind);
+        crouched &= !seated;
+        var grip = palmAt(feet,bodyYaw,seated,crouched,left);
+        float sign = left ? -1 : 1;
+        float side = m.openSide + motion.rest()*(m.heldSide-m.openSide) + motion.sweep();
+        float angle = elevation(m,pitch,crouched,motion);
+        var q = new Quaternionf().rotationY((-yaw-sign*side)*RAD).rotateX((90-angle)*RAD);
+        return fromPalm(grip,q,m);
+    }
+
+    private static CastPose fromPalm(Vector3f grip, Quaternionf q, Mount m) {
+        var guide = new Vector3f(-m.guideX,m.length-m.seat+m.guideEnd,0).rotate(q).add(grip);
+        return new CastPose(guide.x,guide.y,guide.z,q.x,q.y,q.z,q.w,m.length*16/26);
+    }
+
+    private static Vector3f palmAt(Vector3f feet,float bodyYaw,boolean seated,boolean crouched,boolean left) {
+        float sign = left ? -1 : 1;
+        float unit = .9375f / 16;
+        float shoulder = (1.501f - (crouched ? 5.2f : 2f)/16) * .9375f - (crouched ? .125f : 0f);
+        float correction = seated ? -18*RAD : crouched ? .4f : 0;
+        return new Vector3f(-sign*unit,-8.5f*unit,0).rotateX(correction-18*RAD)
+                .rotateZ(-sign*.05f).add(-sign*4.75f*unit,shoulder,0).rotateY(-bodyYaw*RAD).add(feet);
+    }
+
     /** 与原生手持模型同步的一帧。保留有符号的过顶角，不能用 asin 从竿轴倒推。 */
     public record HandFrame(Vector3f tip, int first, int third) {}
 
@@ -95,11 +122,7 @@ public record CastPose(float x, float y, float z, float qx, float qy, float qz, 
         float aim = -yaw * RAD;
         var q = new Quaternionf().rotationY(aim-sign*side*RAD).rotateX((90f-angle)*RAD);
         // 物品渲染的 Y 轴半周已将局部导环 X 取反。
-        var axis = new Vector3f(0,1,0).rotate(q);
-        float reach = m.length-m.seat;
-
-        var tip = axis.mul(reach+m.guideEnd).add(new Vector3f(-m.guideX,0,0).rotate(q)).add(grip);
-        return new CastPose(tip.x,tip.y,tip.z,q.x,q.y,q.z,q.w,m.length*16/26);
+        return fromPalm(grip,q,m);
     }
 
     /**
@@ -115,8 +138,7 @@ public record CastPose(float x, float y, float z, float qx, float qy, float qz, 
         if (cosine >= limit) return this;
         float ratio = (float)(Math.acos(limit) / Math.acos(cosine));
         var next = previous.rotation().slerp(rotation(), ratio).normalize();
-        var tip = new Vector3f(-m.guideX, m.length + m.guideEnd - m.seat, 0).rotate(next).add(palm(kind));
-        return new CastPose(tip.x,tip.y,tip.z,next.x,next.y,next.z,next.w,scale);
+        return fromPalm(palm(kind),next,m);
     }
 
     /** 同一个竿尖原点反推当前掌心，包含握柄留在掌心之后的部分。 */
